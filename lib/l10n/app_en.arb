@@ -1,0 +1,112 @@
+{
+  "@@locale": "en",
+
+  "appName": "Manâra",
+
+  "navHome": "Home",
+  "navQuran": "Quran",
+  "navPrayer": "Prayer",
+  "navDua": "Du'a",
+  "navLearn": "Learn",
+
+  "homeGreeting": "As Salamou'alaykoum",
+  "homeNextPrayer": "Next prayer",
+  "homeHadithOfDay": "Hadith of the day",
+  "homeResume": "Resume",
+
+  "profile": "Profile",
+  "settings": "Settings",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeReading": "Reading",
+  "themeSystem": "System",
+  "themeLabel": "Theme",
+  "languageLabel": "Language",
+
+  "search": "Search",
+  "favorites": "Favorites",
+  "download": "Download",
+  "share": "Share",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "retry": "Retry",
+  "close": "Close",
+  "next": "Next",
+  "previous": "Previous",
+  "seeAll": "See all",
+
+  "quranSurah": "Surah",
+  "quranJuz": "Juz",
+  "quranPage": "Page",
+  "quranMushafMode": "Mushaf",
+  "quranVerseMode": "Verse by verse",
+  "quranBookmark": "Bookmark",
+  "quranTafsir": "Tafsir",
+  "quranReciter": "Reciter",
+  "quranTranslation": "Translation",
+
+  "prayerTimes": "Prayer times",
+  "prayerFajr": "Fajr",
+  "prayerChourouq": "Sunrise",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "prayerQibla": "Qibla",
+  "prayerCalendar": "Hijri calendar",
+  "prayerSettings": "Settings",
+  "prayerNextIn": "{name} in",
+  "@prayerNextIn": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "prayerCountdownH": "{h}h {m}min",
+  "@prayerCountdownH": {
+    "placeholders": { "h": { "type": "int" }, "m": { "type": "String" } }
+  },
+  "prayerCountdownM": "{m}min",
+  "@prayerCountdownM": {
+    "placeholders": { "m": { "type": "int" } }
+  },
+  "prayerLocationAuto": "Auto or manual location",
+  "prayerMethodLabel": "Calculation method",
+  "prayerSchoolLabel": "School (Asr)",
+  "prayerSchoolStandard": "Standard",
+  "prayerSchoolHanafi": "Hanafi",
+  "prayerAdhanSettings": "Adhan settings",
+  "prayerReminderBefore": "Remind before",
+  "prayerQiblaDirection": "{degrees}° {direction}",
+  "@prayerQiblaDirection": {
+    "placeholders": { "degrees": { "type": "String" }, "direction": { "type": "String" } }
+  },
+  "prayerQiblaInstruction": "Hold your phone flat",
+  "prayerAllPassed": "All prayers have passed",
+  "trackingTitle": "Tracking",
+  "trackingFasting": "Fasting",
+  "trackingFastRecorded": "Fasting day recorded",
+  "trackingFastTap": "Tap to mark fasting",
+  "trackingToday": "Today",
+  "trackingStreak": "Streak",
+  "trackingDays": "{n} d",
+  "@trackingDays": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+
+  "duaThemes": "Supplication themes",
+  "duaMornEvn": "Morning & evening",
+  "duaTasbih": "Tasbih",
+  "duaNamesOfAllah": "99 names of Allah",
+  "duaDhikr": "Dhikr",
+
+  "learnCourses": "Courses",
+  "learnFiqh": "Fiqh",
+  "learnAqida": "Creed",
+  "learnHistory": "History",
+  "learnArabic": "Arabic",
+  "learnSunnah": "Sunnah",
+  "learnQuiz": "Assessment",
+  "learnProgress": "Progress",
+  "learnDiscover": "Discover",
+  "learnLocked": "Locked",
+  "learnValidated": "Validated",
+  "learnInProgress": "In progress"
+}
