@@ -138,5 +138,25 @@
   "reglagesContrasteEleve": "High contrast",
   "reglagesAPropos": "About",
   "reglagesAProposSousTitre": "Open source · licences · report a bug",
-  "reglagesLecteurEcran": "Screen reader"
+  "reglagesLecteurEcran": "Screen reader",
+
+  "priereChangerLieu": "Change location",
+  "priereCalendrierNote": "Hijri dates are calculated and may differ by ±1 day from local moon sighting.",
+  "priereEvenementRamadan": "Ramadan (draft)",
+  "priereEvenementAidFitr": "Eid al-Fitr (draft)",
+  "priereEvenementAidAdha": "Eid al-Adha (draft)",
+  "priereEvenementAchoura": "Ashura (draft)",
+  "priereEvenementMawlid": "Mawlid (draft)",
+  "priereMoisPrecedent": "Previous month",
+  "priereMoisSuivant": "Next month",
+  "priereNotificationsActives": "Prayer notifications enabled",
+  "priereNotificationsDesactivees": "Notifications disabled",
+  "priereAucunRappel": "No reminder",
+  "priereRappelMinutes": "{m} min before",
+  "@priereRappelMinutes": {
+    "placeholders": { "m": { "type": "int" } }
+  },
+  "priereAdhanDefaut": "Default",
+  "priereNotifParPriere": "Per-prayer notification",
+  "priereChourouqNote": "Sunrise"
 }

@@ -746,6 +746,102 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Lecteur d\'écran'**
   String get reglagesLecteurEcran;
+
+  /// No description provided for @priereChangerLieu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le lieu'**
+  String get priereChangerLieu;
+
+  /// No description provided for @priereCalendrierNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les dates hégiriennes sont calculées et peuvent varier de ±1 jour selon l\'observation locale de la lune.'**
+  String get priereCalendrierNote;
+
+  /// No description provided for @priereEvenementRamadan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ramadan (brouillon)'**
+  String get priereEvenementRamadan;
+
+  /// No description provided for @priereEvenementAidFitr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aïd al-Fitr (brouillon)'**
+  String get priereEvenementAidFitr;
+
+  /// No description provided for @priereEvenementAidAdha.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aïd al-Adha (brouillon)'**
+  String get priereEvenementAidAdha;
+
+  /// No description provided for @priereEvenementAchoura.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achoura (brouillon)'**
+  String get priereEvenementAchoura;
+
+  /// No description provided for @priereEvenementMawlid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mawlid (brouillon)'**
+  String get priereEvenementMawlid;
+
+  /// No description provided for @priereMoisPrecedent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois précédent'**
+  String get priereMoisPrecedent;
+
+  /// No description provided for @priereMoisSuivant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant'**
+  String get priereMoisSuivant;
+
+  /// No description provided for @priereNotificationsActives.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications de prière activées'**
+  String get priereNotificationsActives;
+
+  /// No description provided for @priereNotificationsDesactivees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications désactivées'**
+  String get priereNotificationsDesactivees;
+
+  /// No description provided for @priereAucunRappel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rappel'**
+  String get priereAucunRappel;
+
+  /// No description provided for @priereRappelMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{m} min avant'**
+  String priereRappelMinutes(int m);
+
+  /// No description provided for @priereAdhanDefaut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par défaut'**
+  String get priereAdhanDefaut;
+
+  /// No description provided for @priereNotifParPriere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notification par prière'**
+  String get priereNotifParPriere;
+
+  /// No description provided for @priereChourouqNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chourouq (lever du soleil)'**
+  String get priereChourouqNote;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

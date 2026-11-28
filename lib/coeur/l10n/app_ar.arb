@@ -138,5 +138,25 @@
   "reglagesContrasteEleve": "تباين عالي",
   "reglagesAPropos": "حول التطبيق",
   "reglagesAProposSousTitre": "مفتوح المصدر · تراخيص · الإبلاغ عن خطأ",
-  "reglagesLecteurEcran": "قارئ الشاشة"
+  "reglagesLecteurEcran": "قارئ الشاشة",
+
+  "priereChangerLieu": "تغيير الموقع",
+  "priereCalendrierNote": "التواريخ الهجرية محسوبة وقد تختلف بيوم ±١ حسب رؤية الهلال المحلية.",
+  "priereEvenementRamadan": "رمضان (مسوّدة)",
+  "priereEvenementAidFitr": "عيد الفطر (مسوّدة)",
+  "priereEvenementAidAdha": "عيد الأضحى (مسوّدة)",
+  "priereEvenementAchoura": "عاشوراء (مسوّدة)",
+  "priereEvenementMawlid": "المولد النبوي (مسوّدة)",
+  "priereMoisPrecedent": "الشهر السابق",
+  "priereMoisSuivant": "الشهر التالي",
+  "priereNotificationsActives": "تنبيهات الصلاة مفعّلة",
+  "priereNotificationsDesactivees": "التنبيهات معطّلة",
+  "priereAucunRappel": "بدون تذكير",
+  "priereRappelMinutes": "{m} د قبل",
+  "@priereRappelMinutes": {
+    "placeholders": { "m": { "type": "int" } }
+  },
+  "priereAdhanDefaut": "افتراضي",
+  "priereNotifParPriere": "تنبيه لكل صلاة",
+  "priereChourouqNote": "الشروق"
 }

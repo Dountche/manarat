@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:manarat/modules/priere/ecrans/horaires.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
+import 'package:manarat/modules/priere/ecrans/horaires.dart';
 
 class EcranPriere extends StatelessWidget {
   const EcranPriere({super.key});
@@ -10,9 +10,7 @@ class EcranPriere extends StatelessWidget {
     final s = S.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(s.navPriere),
-      ),
+      appBar: AppBar(title: Text(s.priereHoraires)),
       body: const VueHoraires(),
     );
   }

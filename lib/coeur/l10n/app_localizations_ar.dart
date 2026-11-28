@@ -345,4 +345,55 @@ class SAr extends S {
 
   @override
   String get reglagesLecteurEcran => 'قارئ الشاشة';
+
+  @override
+  String get priereChangerLieu => 'تغيير الموقع';
+
+  @override
+  String get priereCalendrierNote =>
+      'التواريخ الهجرية محسوبة وقد تختلف بيوم ±١ حسب رؤية الهلال المحلية.';
+
+  @override
+  String get priereEvenementRamadan => 'رمضان (مسوّدة)';
+
+  @override
+  String get priereEvenementAidFitr => 'عيد الفطر (مسوّدة)';
+
+  @override
+  String get priereEvenementAidAdha => 'عيد الأضحى (مسوّدة)';
+
+  @override
+  String get priereEvenementAchoura => 'عاشوراء (مسوّدة)';
+
+  @override
+  String get priereEvenementMawlid => 'المولد النبوي (مسوّدة)';
+
+  @override
+  String get priereMoisPrecedent => 'الشهر السابق';
+
+  @override
+  String get priereMoisSuivant => 'الشهر التالي';
+
+  @override
+  String get priereNotificationsActives => 'تنبيهات الصلاة مفعّلة';
+
+  @override
+  String get priereNotificationsDesactivees => 'التنبيهات معطّلة';
+
+  @override
+  String get priereAucunRappel => 'بدون تذكير';
+
+  @override
+  String priereRappelMinutes(int m) {
+    return '$m د قبل';
+  }
+
+  @override
+  String get priereAdhanDefaut => 'افتراضي';
+
+  @override
+  String get priereNotifParPriere => 'تنبيه لكل صلاة';
+
+  @override
+  String get priereChourouqNote => 'الشروق';
 }

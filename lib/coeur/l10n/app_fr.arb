@@ -138,5 +138,25 @@
   "reglagesContrasteEleve": "Contraste élevé",
   "reglagesAPropos": "À propos",
   "reglagesAProposSousTitre": "Open source · licences · signaler une erreur",
-  "reglagesLecteurEcran": "Lecteur d'écran"
+  "reglagesLecteurEcran": "Lecteur d'écran",
+
+  "priereChangerLieu": "Changer le lieu",
+  "priereCalendrierNote": "Les dates hégiriennes sont calculées et peuvent varier de ±1 jour selon l'observation locale de la lune.",
+  "priereEvenementRamadan": "Ramadan (brouillon)",
+  "priereEvenementAidFitr": "Aïd al-Fitr (brouillon)",
+  "priereEvenementAidAdha": "Aïd al-Adha (brouillon)",
+  "priereEvenementAchoura": "Achoura (brouillon)",
+  "priereEvenementMawlid": "Mawlid (brouillon)",
+  "priereMoisPrecedent": "Mois précédent",
+  "priereMoisSuivant": "Mois suivant",
+  "priereNotificationsActives": "Notifications de prière activées",
+  "priereNotificationsDesactivees": "Notifications désactivées",
+  "priereAucunRappel": "Aucun rappel",
+  "priereRappelMinutes": "{m} min avant",
+  "@priereRappelMinutes": {
+    "placeholders": { "m": { "type": "int" } }
+  },
+  "priereAdhanDefaut": "Par défaut",
+  "priereNotifParPriere": "Notification par prière",
+  "priereChourouqNote": "Chourouq (lever du soleil)"
 }

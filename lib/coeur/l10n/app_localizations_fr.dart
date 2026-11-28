@@ -345,4 +345,55 @@ class SFr extends S {
 
   @override
   String get reglagesLecteurEcran => 'Lecteur d\'écran';
+
+  @override
+  String get priereChangerLieu => 'Changer le lieu';
+
+  @override
+  String get priereCalendrierNote =>
+      'Les dates hégiriennes sont calculées et peuvent varier de ±1 jour selon l\'observation locale de la lune.';
+
+  @override
+  String get priereEvenementRamadan => 'Ramadan (brouillon)';
+
+  @override
+  String get priereEvenementAidFitr => 'Aïd al-Fitr (brouillon)';
+
+  @override
+  String get priereEvenementAidAdha => 'Aïd al-Adha (brouillon)';
+
+  @override
+  String get priereEvenementAchoura => 'Achoura (brouillon)';
+
+  @override
+  String get priereEvenementMawlid => 'Mawlid (brouillon)';
+
+  @override
+  String get priereMoisPrecedent => 'Mois précédent';
+
+  @override
+  String get priereMoisSuivant => 'Mois suivant';
+
+  @override
+  String get priereNotificationsActives => 'Notifications de prière activées';
+
+  @override
+  String get priereNotificationsDesactivees => 'Notifications désactivées';
+
+  @override
+  String get priereAucunRappel => 'Aucun rappel';
+
+  @override
+  String priereRappelMinutes(int m) {
+    return '$m min avant';
+  }
+
+  @override
+  String get priereAdhanDefaut => 'Par défaut';
+
+  @override
+  String get priereNotifParPriere => 'Notification par prière';
+
+  @override
+  String get priereChourouqNote => 'Chourouq (lever du soleil)';
 }

@@ -345,4 +345,55 @@ class SEn extends S {
 
   @override
   String get reglagesLecteurEcran => 'Screen reader';
+
+  @override
+  String get priereChangerLieu => 'Change location';
+
+  @override
+  String get priereCalendrierNote =>
+      'Hijri dates are calculated and may differ by ±1 day from local moon sighting.';
+
+  @override
+  String get priereEvenementRamadan => 'Ramadan (draft)';
+
+  @override
+  String get priereEvenementAidFitr => 'Eid al-Fitr (draft)';
+
+  @override
+  String get priereEvenementAidAdha => 'Eid al-Adha (draft)';
+
+  @override
+  String get priereEvenementAchoura => 'Ashura (draft)';
+
+  @override
+  String get priereEvenementMawlid => 'Mawlid (draft)';
+
+  @override
+  String get priereMoisPrecedent => 'Previous month';
+
+  @override
+  String get priereMoisSuivant => 'Next month';
+
+  @override
+  String get priereNotificationsActives => 'Prayer notifications enabled';
+
+  @override
+  String get priereNotificationsDesactivees => 'Notifications disabled';
+
+  @override
+  String get priereAucunRappel => 'No reminder';
+
+  @override
+  String priereRappelMinutes(int m) {
+    return '$m min before';
+  }
+
+  @override
+  String get priereAdhanDefaut => 'Default';
+
+  @override
+  String get priereNotifParPriere => 'Per-prayer notification';
+
+  @override
+  String get priereChourouqNote => 'Sunrise';
 }
