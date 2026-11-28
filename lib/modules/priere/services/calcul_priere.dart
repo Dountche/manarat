@@ -27,6 +27,7 @@ class ResultatHoraires {
   final DateTime asr;
   final DateTime maghrib;
   final DateTime isha;
+  final HorairePriere? _fajrDemain;
 
   const ResultatHoraires({
     required this.fajr,
@@ -35,7 +36,8 @@ class ResultatHoraires {
     required this.asr,
     required this.maghrib,
     required this.isha,
-  });
+    HorairePriere? fajrDemain,
+  }) : _fajrDemain = fajrDemain;
 
   List<HorairePriere> get obligatoires => [
         HorairePriere('fajr', fajr),
@@ -45,11 +47,20 @@ class ResultatHoraires {
         HorairePriere('isha', isha),
       ];
 
-  HorairePriere? prochainePriere(DateTime maintenant) {
+  List<HorairePriere> get toutesAvecChourouq => [
+        HorairePriere('fajr', fajr),
+        HorairePriere('chourouq', chourouq),
+        HorairePriere('dhuhr', dhuhr),
+        HorairePriere('asr', asr),
+        HorairePriere('maghrib', maghrib),
+        HorairePriere('isha', isha),
+      ];
+
+  HorairePriere prochainePriere(DateTime maintenant) {
     for (final entree in obligatoires) {
       if (entree.heure.isAfter(maintenant)) return entree;
     }
-    return null;
+    return _fajrDemain ?? HorairePriere('fajr', fajr.add(const Duration(days: 1)));
   }
 }
 
@@ -76,6 +87,10 @@ class CalculPriere {
     final composantsDate = DateComponents.from(date);
     final horaires = PrayerTimes(coordonnees, composantsDate, params);
 
+    final demain = date.add(const Duration(days: 1));
+    final composantsDemain = DateComponents.from(demain);
+    final horairesDemain = PrayerTimes(coordonnees, composantsDemain, params);
+
     return ResultatHoraires(
       fajr: horaires.fajr,
       chourouq: horaires.sunrise,
@@ -83,6 +98,7 @@ class CalculPriere {
       asr: horaires.asr,
       maghrib: horaires.maghrib,
       isha: horaires.isha,
+      fajrDemain: HorairePriere('fajr', horairesDemain.fajr),
     );
   }
 

@@ -107,6 +107,7 @@ class PaletteManarat {
 
 class CouleursManarat extends ThemeExtension<CouleursManarat> {
   const CouleursManarat({
+    required this.surface,
     required this.gold,
     required this.onGold,
     required this.texteOr,
@@ -115,8 +116,11 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
     required this.texteSecondaire,
     required this.texteMarque,
     required this.surfaceHaut,
+    required this.gradientHero,
+    required this.surGradientHero,
   });
 
+  final Color surface;
   final Color gold;
   final Color onGold;
   final Color texteOr;
@@ -125,8 +129,17 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
   final Color texteSecondaire;
   final Color texteMarque;
   final Color surfaceHaut;
+  final LinearGradient gradientHero;
+  final Color surGradientHero;
+
+  static const _gradientMarque = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0F3D3E), Color(0xFF1F7A6B)],
+  );
 
   factory CouleursManarat.depuisPalette(PaletteManarat p) => CouleursManarat(
+        surface: p.surface,
         gold: p.gold,
         onGold: p.onGold,
         texteOr: p.texteOr,
@@ -135,6 +148,8 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
         texteSecondaire: p.texteSecondaire,
         texteMarque: p.texteMarque,
         surfaceHaut: p.surfaceHaut,
+        gradientHero: _gradientMarque,
+        surGradientHero: const Color(0xFFF4EBDD),
       );
 
   static final clair = CouleursManarat.depuisPalette(PaletteManarat.clair);
@@ -143,6 +158,7 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
 
   @override
   CouleursManarat copyWith({
+    Color? surface,
     Color? gold,
     Color? onGold,
     Color? texteOr,
@@ -151,8 +167,11 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
     Color? texteSecondaire,
     Color? texteMarque,
     Color? surfaceHaut,
+    LinearGradient? gradientHero,
+    Color? surGradientHero,
   }) =>
       CouleursManarat(
+        surface: surface ?? this.surface,
         gold: gold ?? this.gold,
         onGold: onGold ?? this.onGold,
         texteOr: texteOr ?? this.texteOr,
@@ -161,12 +180,15 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
         texteSecondaire: texteSecondaire ?? this.texteSecondaire,
         texteMarque: texteMarque ?? this.texteMarque,
         surfaceHaut: surfaceHaut ?? this.surfaceHaut,
+        gradientHero: gradientHero ?? this.gradientHero,
+        surGradientHero: surGradientHero ?? this.surGradientHero,
       );
 
   @override
   CouleursManarat lerp(CouleursManarat? other, double t) {
     if (other is! CouleursManarat) return this;
     return CouleursManarat(
+      surface: Color.lerp(surface, other.surface, t)!,
       gold: Color.lerp(gold, other.gold, t)!,
       onGold: Color.lerp(onGold, other.onGold, t)!,
       texteOr: Color.lerp(texteOr, other.texteOr, t)!,
@@ -175,6 +197,8 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
       texteSecondaire: Color.lerp(texteSecondaire, other.texteSecondaire, t)!,
       texteMarque: Color.lerp(texteMarque, other.texteMarque, t)!,
       surfaceHaut: Color.lerp(surfaceHaut, other.surfaceHaut, t)!,
+      gradientHero: LinearGradient.lerp(gradientHero, other.gradientHero, t)!,
+      surGradientHero: Color.lerp(surGradientHero, other.surGradientHero, t)!,
     );
   }
 }

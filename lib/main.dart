@@ -4,7 +4,11 @@ import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/app/routeur.dart';
 import 'package:manarat/coeur/theme/theme.dart';
 
-void main() {
+import 'package:manarat/coeur/appli.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ouvrirServices();
   runApp(const AppManarat());
 }
 
