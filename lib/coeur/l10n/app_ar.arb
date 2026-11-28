@@ -158,5 +158,6 @@
   },
   "priereAdhanDefaut": "افتراضي",
   "priereNotifParPriere": "تنبيه لكل صلاة",
-  "priereChourouqNote": "الشروق"
+  "priereChourouqNote": "الشروق",
+  "priereQiblaNonDisponible": "البوصلة غير متوفّرة على هذا الجهاز"
 }

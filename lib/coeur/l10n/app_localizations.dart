@@ -842,6 +842,12 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Chourouq (lever du soleil)'**
   String get priereChourouqNote;
+
+  /// No description provided for @priereQiblaNonDisponible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boussole non disponible sur cet appareil'**
+  String get priereQiblaNonDisponible;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

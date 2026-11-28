@@ -15,4 +15,5 @@
 | 11 | Aperçu thème (debug) | `/apercu-theme` | `lib/coeur/theme/apercu_theme.dart` | ✅ Debug |
 | 12 | Calendrier hégirien | `/priere/calendrier` | `lib/modules/priere/ecrans/calendrier_hegirien.dart` | ✅ Step 4 |
 | 13 | Réglages adhan | `/priere/reglages-adhan` | `lib/modules/priere/ecrans/reglages_adhan.dart` | ✅ Step 4 |
-| 14–34 | Sourate, Lecteur, Tafsir, Recherche, Favoris, Tasbih, Qibla… | — | — | ⬜ À venir |
+| 14 | Boussole Qibla | `/qibla` | `lib/modules/priere/ecrans/qibla.dart` | ✅ Step 5 |
+| 15–34 | Sourate, Lecteur, Tafsir, Recherche, Favoris, Tasbih… | — | — | ⬜ À venir |

@@ -396,4 +396,7 @@ class SAr extends S {
 
   @override
   String get priereChourouqNote => 'الشروق';
+
+  @override
+  String get priereQiblaNonDisponible => 'البوصلة غير متوفّرة على هذا الجهاز';
 }

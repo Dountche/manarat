@@ -256,7 +256,7 @@ class _GrilleRaccourcis extends StatelessWidget {
     final raccourcis = [
       _DonneesRaccourci(Icones.navQuran, s.navCoran, () => context.go('/coran')),
       _DonneesRaccourci(Icones.tasbih, 'Tasbih', () => context.go('/dua')),
-      _DonneesRaccourci(Icones.qibla, s.priereQibla, () => context.go('/priere')),
+      _DonneesRaccourci(Icones.qibla, s.priereQibla, () => context.push('/qibla')),
       _DonneesRaccourci(Icones.dua, s.navDua, () => context.go('/dua')),
       _DonneesRaccourci(Icones.courses, s.apprendreCours, () => context.go('/apprendre')),
       _DonneesRaccourci(Icones.discover, s.apprendreDecouvrir, () {}),

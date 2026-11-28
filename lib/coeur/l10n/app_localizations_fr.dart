@@ -396,4 +396,8 @@ class SFr extends S {
 
   @override
   String get priereChourouqNote => 'Chourouq (lever du soleil)';
+
+  @override
+  String get priereQiblaNonDisponible =>
+      'Boussole non disponible sur cet appareil';
 }

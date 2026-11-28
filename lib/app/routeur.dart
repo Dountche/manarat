@@ -13,6 +13,7 @@ import 'package:manarat/modules/suivi/ecrans/suivi.dart';
 import 'package:manarat/modules/suivi/ecrans/plan_lecture.dart';
 import 'package:manarat/modules/priere/ecrans/calendrier_hegirien.dart';
 import 'package:manarat/modules/priere/ecrans/reglages_adhan.dart';
+import 'package:manarat/modules/priere/ecrans/qibla.dart';
 import 'package:manarat/coeur/theme/apercu_theme.dart';
 
 final GlobalKey<NavigatorState> _cleNavigateurRacine = GlobalKey<NavigatorState>();
@@ -81,6 +82,11 @@ final GoRouter routeur = GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/qibla',
+      parentNavigatorKey: _cleNavigateurRacine,
+      builder: (context, state) => const EcranQibla(),
     ),
     GoRoute(
       path: '/profil',

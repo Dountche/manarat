@@ -396,4 +396,7 @@ class SEn extends S {
 
   @override
   String get priereChourouqNote => 'Sunrise';
+
+  @override
+  String get priereQiblaNonDisponible => 'Compass not available on this device';
 }
