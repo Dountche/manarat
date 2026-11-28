@@ -3,7 +3,7 @@
 | # | Maquette | Route | Fichier | Statut |
 |---|----------|-------|---------|--------|
 | 1 | Accueil | `/accueil` | `lib/modules/accueil/ecrans/accueil.dart` | ✅ Step 1 |
-| 2 | Coran | `/coran` | `lib/modules/coran/ecrans/coran.dart` | 🟡 Placeholder |
+| 2 | Coran | `/coran` | `lib/modules/coran/ecrans/coran.dart` | ✅ Step 3 (bientôt dispo) |
 | 3 | Prière / Horaires | `/priere` | `lib/modules/priere/ecrans/priere.dart` | 🟡 Placeholder |
 | 4 | Du'a | `/dua` | `lib/modules/dua/ecrans/dua.dart` | 🟡 Placeholder |
 | 5 | Apprendre | `/apprendre` | `lib/modules/apprendre/ecrans/apprendre.dart` | 🟡 Placeholder |

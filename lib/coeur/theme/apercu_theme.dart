@@ -78,7 +78,7 @@ class _ApercuThemeState extends State<ApercuTheme> {
                 Text('Label Large', style: text.labelLarge),
                 const SizedBox(height: 8),
                 Text(
-                  'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                  'هذا نص عربي لاختبار الخطوط',
                   style: const TextStyle(
                     fontFamily: 'Amiri',
                     fontSize: 24,

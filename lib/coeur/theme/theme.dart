@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'couleurs.dart';
+import 'couleurs_coran.dart';
 import 'typographie.dart';
 
 enum ChoixTheme { systeme, clair, sombre, lecture }
@@ -8,12 +9,12 @@ enum ChoixTheme { systeme, clair, sombre, lecture }
 class ThemeManarat {
   ThemeManarat._();
 
-  static ThemeData clair = _construire(PaletteManarat.clair, Brightness.light);
-  static ThemeData sombre = _construire(PaletteManarat.sombre, Brightness.dark);
+  static ThemeData clair = _construire(PaletteManarat.clair, Brightness.light, CouleursCoran.clair);
+  static ThemeData sombre = _construire(PaletteManarat.sombre, Brightness.dark, CouleursCoran.sombre);
   static ThemeData lecture =
-      _construire(PaletteManarat.lecture, Brightness.light);
+      _construire(PaletteManarat.lecture, Brightness.light, CouleursCoran.lecture);
 
-  static ThemeData _construire(PaletteManarat p, Brightness brightness) {
+  static ThemeData _construire(PaletteManarat p, Brightness brightness, CouleursCoran couleursCoran) {
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: p.primary,
@@ -51,7 +52,7 @@ class ThemeManarat {
       colorScheme: colorScheme,
       textTheme: text,
       scaffoldBackgroundColor: p.fond,
-      extensions: [CouleursManarat.depuisPalette(p)],
+      extensions: [CouleursManarat.depuisPalette(p), couleursCoran],
 
       appBarTheme: AppBarTheme(
         backgroundColor: p.fond,
