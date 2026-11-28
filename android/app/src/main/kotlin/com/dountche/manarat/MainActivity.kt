@@ -1,4 +1,4 @@
-package com.example.manarat
+package com.dountche.manarat
 
 import io.flutter.embedding.android.FlutterActivity
 
