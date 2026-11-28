@@ -276,4 +276,73 @@ class SEn extends S {
 
   @override
   String get apprendreEnCours => 'In progress';
+
+  @override
+  String get profilTitre => 'My profile';
+
+  @override
+  String get profilInvite => 'Guest';
+
+  @override
+  String get profilCreerCompte => 'Create an account';
+
+  @override
+  String get profilExporterDonnees => 'Export my data';
+
+  @override
+  String get profilSupprimerCompte => 'Delete my account';
+
+  @override
+  String get profilSuivi => 'Fasting & prayer tracking';
+
+  @override
+  String get profilPlanLecture => 'Reading plan';
+
+  @override
+  String get suiviPrieresDuJour => 'Today\'s prayers';
+
+  @override
+  String suiviPrieresSur(int fait, int total) {
+    return '$fait / $total';
+  }
+
+  @override
+  String get suiviJeuneRamadan => 'Ramadan';
+
+  @override
+  String get suiviJeuneSurerogatoires => 'Supererogatory';
+
+  @override
+  String get suiviJeuneARattraper => 'To make up';
+
+  @override
+  String get suiviCetteSemaine => 'This week';
+
+  @override
+  String get suiviPlanLectureTitre => 'Reading plan';
+
+  @override
+  String get reglagesLangue => 'Language';
+
+  @override
+  String get reglagesTheme => 'Theme';
+
+  @override
+  String get reglagesTailleTexte => 'Text size';
+
+  @override
+  String get reglagesNotifications => 'Notifications';
+
+  @override
+  String get reglagesContrasteEleve => 'High contrast';
+
+  @override
+  String get reglagesAPropos => 'About';
+
+  @override
+  String get reglagesAProposSousTitre =>
+      'Open source · licences · report a bug';
+
+  @override
+  String get reglagesLecteurEcran => 'Screen reader';
 }

@@ -110,5 +110,33 @@
   "apprendreDecouvrir": "Découvrir",
   "apprendreVerrouille": "Verrouillé",
   "apprendreValide": "Validé",
-  "apprendreEnCours": "En cours"
+  "apprendreEnCours": "En cours",
+
+  "profilTitre": "Mon profil",
+  "profilInvite": "Invité",
+  "profilCreerCompte": "Créer un compte",
+  "profilExporterDonnees": "Exporter mes données",
+  "profilSupprimerCompte": "Supprimer mon compte",
+  "profilSuivi": "Suivi du jeûne & des prières",
+  "profilPlanLecture": "Plan de lecture",
+
+  "suiviPrieresDuJour": "Prières du jour",
+  "suiviPrieresSur": "{fait} / {total}",
+  "@suiviPrieresSur": {
+    "placeholders": { "fait": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "suiviJeuneRamadan": "Ramadan",
+  "suiviJeuneSurerogatoires": "Surérogatoires",
+  "suiviJeuneARattraper": "À rattraper",
+  "suiviCetteSemaine": "Cette semaine",
+  "suiviPlanLectureTitre": "Plan de lecture",
+
+  "reglagesLangue": "Langue",
+  "reglagesTheme": "Thème",
+  "reglagesTailleTexte": "Taille du texte",
+  "reglagesNotifications": "Notifications",
+  "reglagesContrasteEleve": "Contraste élevé",
+  "reglagesAPropos": "À propos",
+  "reglagesAProposSousTitre": "Open source · licences · signaler une erreur",
+  "reglagesLecteurEcran": "Lecteur d'écran"
 }

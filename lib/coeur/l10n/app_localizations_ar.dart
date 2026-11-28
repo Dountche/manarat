@@ -276,4 +276,73 @@ class SAr extends S {
 
   @override
   String get apprendreEnCours => 'قيد التقدّم';
+
+  @override
+  String get profilTitre => 'ملفي الشخصي';
+
+  @override
+  String get profilInvite => 'زائر';
+
+  @override
+  String get profilCreerCompte => 'إنشاء حساب';
+
+  @override
+  String get profilExporterDonnees => 'تصدير بياناتي';
+
+  @override
+  String get profilSupprimerCompte => 'حذف حسابي';
+
+  @override
+  String get profilSuivi => 'متابعة الصيام والصلاة';
+
+  @override
+  String get profilPlanLecture => 'خطة القراءة';
+
+  @override
+  String get suiviPrieresDuJour => 'صلوات اليوم';
+
+  @override
+  String suiviPrieresSur(int fait, int total) {
+    return '$fait / $total';
+  }
+
+  @override
+  String get suiviJeuneRamadan => 'رمضان';
+
+  @override
+  String get suiviJeuneSurerogatoires => 'نوافل';
+
+  @override
+  String get suiviJeuneARattraper => 'قضاء';
+
+  @override
+  String get suiviCetteSemaine => 'هذا الأسبوع';
+
+  @override
+  String get suiviPlanLectureTitre => 'خطة القراءة';
+
+  @override
+  String get reglagesLangue => 'اللغة';
+
+  @override
+  String get reglagesTheme => 'المظهر';
+
+  @override
+  String get reglagesTailleTexte => 'حجم الخط';
+
+  @override
+  String get reglagesNotifications => 'الإشعارات';
+
+  @override
+  String get reglagesContrasteEleve => 'تباين عالي';
+
+  @override
+  String get reglagesAPropos => 'حول التطبيق';
+
+  @override
+  String get reglagesAProposSousTitre =>
+      'مفتوح المصدر · تراخيص · الإبلاغ عن خطأ';
+
+  @override
+  String get reglagesLecteurEcran => 'قارئ الشاشة';
 }

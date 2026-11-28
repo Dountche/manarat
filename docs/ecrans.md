@@ -8,5 +8,9 @@
 | 4 | Du'a | `/dua` | `lib/modules/dua/ecrans/dua.dart` | 🟡 Placeholder |
 | 5 | Apprendre | `/apprendre` | `lib/modules/apprendre/ecrans/apprendre.dart` | 🟡 Placeholder |
 | 6 | Horaires détaillés | — | `lib/modules/priere/ecrans/horaires.dart` | 🟡 Ébauche |
-| 7 | Aperçu thème (debug) | `/apercu-theme` | `lib/coeur/theme/apercu_theme.dart` | ✅ Debug |
-| 8–34 | Profil, Sourate, Lecteur, Tafsir, Recherche, Favoris, Tasbih, Qibla, Suivi, Paramètres… | — | — | ⬜ À venir |
+| 7 | Mon profil | `/profil` | `lib/modules/profil/ecrans/profil.dart` | ✅ Step 2 |
+| 8 | Suivi jeûne & prières | `/profil/suivi` | `lib/modules/suivi/ecrans/suivi.dart` | ✅ Step 2 |
+| 9 | Plan de lecture | `/profil/plan-lecture` | `lib/modules/suivi/ecrans/plan_lecture.dart` | 🟡 Bientôt dispo |
+| 10 | Paramètres | `/profil/reglages` | `lib/modules/profil/ecrans/parametres.dart` | ✅ Step 2 |
+| 11 | Aperçu thème (debug) | `/apercu-theme` | `lib/coeur/theme/apercu_theme.dart` | ✅ Debug |
+| 12–34 | Sourate, Lecteur, Tafsir, Recherche, Favoris, Tasbih, Qibla, Calendrier hégirien… | — | — | ⬜ À venir |

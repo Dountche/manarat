@@ -138,9 +138,7 @@ class _Entete extends StatelessWidget {
           width: 48,
           height: 48,
           child: IconButton(
-            onPressed: () {
-              // TODO(Step 2) : route /profil
-            },
+            onPressed: () => context.push('/profil'),
             icon: CircleAvatar(
               radius: 20,
               backgroundColor: couleurs.surfaceHaut,

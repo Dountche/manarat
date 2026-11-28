@@ -110,5 +110,33 @@
   "apprendreDecouvrir": "اكتشاف",
   "apprendreVerrouille": "مقفل",
   "apprendreValide": "مُصادق عليه",
-  "apprendreEnCours": "قيد التقدّم"
+  "apprendreEnCours": "قيد التقدّم",
+
+  "profilTitre": "ملفي الشخصي",
+  "profilInvite": "زائر",
+  "profilCreerCompte": "إنشاء حساب",
+  "profilExporterDonnees": "تصدير بياناتي",
+  "profilSupprimerCompte": "حذف حسابي",
+  "profilSuivi": "متابعة الصيام والصلاة",
+  "profilPlanLecture": "خطة القراءة",
+
+  "suiviPrieresDuJour": "صلوات اليوم",
+  "suiviPrieresSur": "{fait} / {total}",
+  "@suiviPrieresSur": {
+    "placeholders": { "fait": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "suiviJeuneRamadan": "رمضان",
+  "suiviJeuneSurerogatoires": "نوافل",
+  "suiviJeuneARattraper": "قضاء",
+  "suiviCetteSemaine": "هذا الأسبوع",
+  "suiviPlanLectureTitre": "خطة القراءة",
+
+  "reglagesLangue": "اللغة",
+  "reglagesTheme": "المظهر",
+  "reglagesTailleTexte": "حجم الخط",
+  "reglagesNotifications": "الإشعارات",
+  "reglagesContrasteEleve": "تباين عالي",
+  "reglagesAPropos": "حول التطبيق",
+  "reglagesAProposSousTitre": "مفتوح المصدر · تراخيص · الإبلاغ عن خطأ",
+  "reglagesLecteurEcran": "قارئ الشاشة"
 }

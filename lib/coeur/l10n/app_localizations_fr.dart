@@ -276,4 +276,73 @@ class SFr extends S {
 
   @override
   String get apprendreEnCours => 'En cours';
+
+  @override
+  String get profilTitre => 'Mon profil';
+
+  @override
+  String get profilInvite => 'Invité';
+
+  @override
+  String get profilCreerCompte => 'Créer un compte';
+
+  @override
+  String get profilExporterDonnees => 'Exporter mes données';
+
+  @override
+  String get profilSupprimerCompte => 'Supprimer mon compte';
+
+  @override
+  String get profilSuivi => 'Suivi du jeûne & des prières';
+
+  @override
+  String get profilPlanLecture => 'Plan de lecture';
+
+  @override
+  String get suiviPrieresDuJour => 'Prières du jour';
+
+  @override
+  String suiviPrieresSur(int fait, int total) {
+    return '$fait / $total';
+  }
+
+  @override
+  String get suiviJeuneRamadan => 'Ramadan';
+
+  @override
+  String get suiviJeuneSurerogatoires => 'Surérogatoires';
+
+  @override
+  String get suiviJeuneARattraper => 'À rattraper';
+
+  @override
+  String get suiviCetteSemaine => 'Cette semaine';
+
+  @override
+  String get suiviPlanLectureTitre => 'Plan de lecture';
+
+  @override
+  String get reglagesLangue => 'Langue';
+
+  @override
+  String get reglagesTheme => 'Thème';
+
+  @override
+  String get reglagesTailleTexte => 'Taille du texte';
+
+  @override
+  String get reglagesNotifications => 'Notifications';
+
+  @override
+  String get reglagesContrasteEleve => 'Contraste élevé';
+
+  @override
+  String get reglagesAPropos => 'À propos';
+
+  @override
+  String get reglagesAProposSousTitre =>
+      'Open source · licences · signaler une erreur';
+
+  @override
+  String get reglagesLecteurEcran => 'Lecteur d\'écran';
 }

@@ -614,6 +614,138 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'En cours'**
   String get apprendreEnCours;
+
+  /// No description provided for @profilTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon profil'**
+  String get profilTitre;
+
+  /// No description provided for @profilInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invité'**
+  String get profilInvite;
+
+  /// No description provided for @profilCreerCompte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get profilCreerCompte;
+
+  /// No description provided for @profilExporterDonnees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter mes données'**
+  String get profilExporterDonnees;
+
+  /// No description provided for @profilSupprimerCompte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get profilSupprimerCompte;
+
+  /// No description provided for @profilSuivi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi du jeûne & des prières'**
+  String get profilSuivi;
+
+  /// No description provided for @profilPlanLecture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan de lecture'**
+  String get profilPlanLecture;
+
+  /// No description provided for @suiviPrieresDuJour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prières du jour'**
+  String get suiviPrieresDuJour;
+
+  /// No description provided for @suiviPrieresSur.
+  ///
+  /// In fr, this message translates to:
+  /// **'{fait} / {total}'**
+  String suiviPrieresSur(int fait, int total);
+
+  /// No description provided for @suiviJeuneRamadan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ramadan'**
+  String get suiviJeuneRamadan;
+
+  /// No description provided for @suiviJeuneSurerogatoires.
+  ///
+  /// In fr, this message translates to:
+  /// **'Surérogatoires'**
+  String get suiviJeuneSurerogatoires;
+
+  /// No description provided for @suiviJeuneARattraper.
+  ///
+  /// In fr, this message translates to:
+  /// **'À rattraper'**
+  String get suiviJeuneARattraper;
+
+  /// No description provided for @suiviCetteSemaine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette semaine'**
+  String get suiviCetteSemaine;
+
+  /// No description provided for @suiviPlanLectureTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan de lecture'**
+  String get suiviPlanLectureTitre;
+
+  /// No description provided for @reglagesLangue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get reglagesLangue;
+
+  /// No description provided for @reglagesTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get reglagesTheme;
+
+  /// No description provided for @reglagesTailleTexte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille du texte'**
+  String get reglagesTailleTexte;
+
+  /// No description provided for @reglagesNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get reglagesNotifications;
+
+  /// No description provided for @reglagesContrasteEleve.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contraste élevé'**
+  String get reglagesContrasteEleve;
+
+  /// No description provided for @reglagesAPropos.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get reglagesAPropos;
+
+  /// No description provided for @reglagesAProposSousTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Open source · licences · signaler une erreur'**
+  String get reglagesAProposSousTitre;
+
+  /// No description provided for @reglagesLecteurEcran.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecteur d\'écran'**
+  String get reglagesLecteurEcran;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

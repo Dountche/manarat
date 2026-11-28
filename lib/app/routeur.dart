@@ -7,6 +7,10 @@ import 'package:manarat/modules/coran/ecrans/coran.dart';
 import 'package:manarat/modules/priere/ecrans/priere.dart';
 import 'package:manarat/modules/dua/ecrans/dua.dart';
 import 'package:manarat/modules/apprendre/ecrans/apprendre.dart';
+import 'package:manarat/modules/profil/ecrans/profil.dart';
+import 'package:manarat/modules/profil/ecrans/parametres.dart';
+import 'package:manarat/modules/suivi/ecrans/suivi.dart';
+import 'package:manarat/modules/suivi/ecrans/plan_lecture.dart';
 import 'package:manarat/coeur/theme/apercu_theme.dart';
 
 final GlobalKey<NavigatorState> _cleNavigateurRacine = GlobalKey<NavigatorState>();
@@ -59,6 +63,28 @@ final GoRouter routeur = GoRouter(
               builder: (context, state) => const EcranApprendre(),
             ),
           ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/profil',
+      parentNavigatorKey: _cleNavigateurRacine,
+      builder: (context, state) => const EcranProfil(),
+      routes: [
+        GoRoute(
+          path: 'suivi',
+          parentNavigatorKey: _cleNavigateurRacine,
+          builder: (context, state) => const EcranSuivi(),
+        ),
+        GoRoute(
+          path: 'plan-lecture',
+          parentNavigatorKey: _cleNavigateurRacine,
+          builder: (context, state) => const EcranPlanLecture(),
+        ),
+        GoRoute(
+          path: 'reglages',
+          parentNavigatorKey: _cleNavigateurRacine,
+          builder: (context, state) => const EcranParametres(),
         ),
       ],
     ),
