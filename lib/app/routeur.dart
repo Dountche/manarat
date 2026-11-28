@@ -1,0 +1,71 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:manarat/app/coque.dart';
+import 'package:manarat/modules/accueil/ecrans/accueil.dart';
+import 'package:manarat/modules/coran/ecrans/coran.dart';
+import 'package:manarat/modules/priere/ecrans/priere.dart';
+import 'package:manarat/modules/dua/ecrans/dua.dart';
+import 'package:manarat/modules/apprendre/ecrans/apprendre.dart';
+import 'package:manarat/coeur/theme/apercu_theme.dart';
+
+final GlobalKey<NavigatorState> _cleNavigateurRacine = GlobalKey<NavigatorState>();
+
+final GoRouter routeur = GoRouter(
+  navigatorKey: _cleNavigateurRacine,
+  initialLocation: '/accueil',
+  routes: [
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, coquille) {
+        return Coque(coquille: coquille);
+      },
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/accueil',
+              builder: (context, state) => const Accueil(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/coran',
+              builder: (context, state) => const EcranCoran(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/priere',
+              builder: (context, state) => const EcranPriere(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/dua',
+              builder: (context, state) => const EcranDua(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/apprendre',
+              builder: (context, state) => const EcranApprendre(),
+            ),
+          ],
+        ),
+      ],
+    ),
+    if (kDebugMode)
+      GoRoute(
+        path: '/apercu-theme',
+        builder: (context, state) => const ApercuTheme(),
+      ),
+  ],
+);

@@ -1,0 +1,652 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of S
+/// returned by `S.of(context)`.
+///
+/// Applications need to include `S.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: S.localizationsDelegates,
+///   supportedLocales: S.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the S.supportedLocales
+/// property.
+abstract class S {
+  S(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static S of(BuildContext context) {
+    return Localizations.of<S>(context, S)!;
+  }
+
+  static const LocalizationsDelegate<S> delegate = _SDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+    Locale('fr'),
+  ];
+
+  /// No description provided for @nomApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manārat'**
+  String get nomApp;
+
+  /// No description provided for @navAccueil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get navAccueil;
+
+  /// No description provided for @navCoran.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coran'**
+  String get navCoran;
+
+  /// No description provided for @navPriere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prière'**
+  String get navPriere;
+
+  /// No description provided for @navDua.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du\'a'**
+  String get navDua;
+
+  /// No description provided for @navApprendre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apprendre'**
+  String get navApprendre;
+
+  /// No description provided for @accueilSalutation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salam ʿalaykum'**
+  String get accueilSalutation;
+
+  /// No description provided for @accueilProchainePriere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine prière'**
+  String get accueilProchainePriere;
+
+  /// No description provided for @accueilHadithDuJour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hadith du jour'**
+  String get accueilHadithDuJour;
+
+  /// No description provided for @accueilReprendre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get accueilReprendre;
+
+  /// No description provided for @profil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get profil;
+
+  /// No description provided for @reglages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres'**
+  String get reglages;
+
+  /// No description provided for @themeClair.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get themeClair;
+
+  /// No description provided for @themeSombre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get themeSombre;
+
+  /// No description provided for @themeLecture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture'**
+  String get themeLecture;
+
+  /// No description provided for @themeSysteme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Système'**
+  String get themeSysteme;
+
+  /// No description provided for @themeLibelle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get themeLibelle;
+
+  /// No description provided for @langueLibelle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get langueLibelle;
+
+  /// No description provided for @rechercher.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get rechercher;
+
+  /// No description provided for @favoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get favoris;
+
+  /// No description provided for @telecharger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger'**
+  String get telecharger;
+
+  /// No description provided for @partager.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get partager;
+
+  /// No description provided for @annuler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get annuler;
+
+  /// No description provided for @confirmer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer'**
+  String get confirmer;
+
+  /// No description provided for @reessayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get reessayer;
+
+  /// No description provided for @fermer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get fermer;
+
+  /// No description provided for @suivant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get suivant;
+
+  /// No description provided for @precedent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précédent'**
+  String get precedent;
+
+  /// No description provided for @voirTout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tout'**
+  String get voirTout;
+
+  /// No description provided for @bientotDisponible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible'**
+  String get bientotDisponible;
+
+  /// No description provided for @coranSourate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sourate'**
+  String get coranSourate;
+
+  /// No description provided for @coranJuz.
+  ///
+  /// In fr, this message translates to:
+  /// **'Juz'**
+  String get coranJuz;
+
+  /// No description provided for @coranPage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page'**
+  String get coranPage;
+
+  /// No description provided for @coranModeMushaf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mushaf'**
+  String get coranModeMushaf;
+
+  /// No description provided for @coranModeVerset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verset par verset'**
+  String get coranModeVerset;
+
+  /// No description provided for @coranPointArret.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point d\'arrêt'**
+  String get coranPointArret;
+
+  /// No description provided for @coranTafsir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tafsir'**
+  String get coranTafsir;
+
+  /// No description provided for @coranRecitateur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récitateur'**
+  String get coranRecitateur;
+
+  /// No description provided for @coranTraduction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traduction'**
+  String get coranTraduction;
+
+  /// No description provided for @priereHoraires.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires de prière'**
+  String get priereHoraires;
+
+  /// No description provided for @priereFajr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fajr'**
+  String get priereFajr;
+
+  /// No description provided for @priereChourouq.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chourouq'**
+  String get priereChourouq;
+
+  /// No description provided for @priereDhuhr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dhuhr'**
+  String get priereDhuhr;
+
+  /// No description provided for @priereAsr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Asr'**
+  String get priereAsr;
+
+  /// No description provided for @priereMaghrib.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maghrib'**
+  String get priereMaghrib;
+
+  /// No description provided for @priereIsha.
+  ///
+  /// In fr, this message translates to:
+  /// **'Isha'**
+  String get priereIsha;
+
+  /// No description provided for @priereQibla.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qibla'**
+  String get priereQibla;
+
+  /// No description provided for @priereCalendrier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier hégirien'**
+  String get priereCalendrier;
+
+  /// No description provided for @priereReglages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get priereReglages;
+
+  /// No description provided for @priereProchaineDans.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} dans'**
+  String priereProchaineDans(String name);
+
+  /// No description provided for @priereCompteAReboursH.
+  ///
+  /// In fr, this message translates to:
+  /// **'{h}h {m}min'**
+  String priereCompteAReboursH(int h, String m);
+
+  /// No description provided for @priereCompteAReboursM.
+  ///
+  /// In fr, this message translates to:
+  /// **'{m}min'**
+  String priereCompteAReboursM(int m);
+
+  /// No description provided for @priereLocalisationAuto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation auto ou manuelle'**
+  String get priereLocalisationAuto;
+
+  /// No description provided for @priereMethodeCalcul.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méthode de calcul'**
+  String get priereMethodeCalcul;
+
+  /// No description provided for @priereEcoleAsr.
+  ///
+  /// In fr, this message translates to:
+  /// **'École (Asr)'**
+  String get priereEcoleAsr;
+
+  /// No description provided for @priereEcoleStandard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Standard'**
+  String get priereEcoleStandard;
+
+  /// No description provided for @priereEcoleHanafi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hanafi'**
+  String get priereEcoleHanafi;
+
+  /// No description provided for @priereReglagesAdhan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages adhan'**
+  String get priereReglagesAdhan;
+
+  /// No description provided for @priereRappelAvant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel avant'**
+  String get priereRappelAvant;
+
+  /// No description provided for @priereDirectionQibla.
+  ///
+  /// In fr, this message translates to:
+  /// **'{degrees}° {direction}'**
+  String priereDirectionQibla(String degrees, String direction);
+
+  /// No description provided for @priereInstructionQibla.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oriente ton téléphone à plat'**
+  String get priereInstructionQibla;
+
+  /// No description provided for @priereToutesPassees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les prières sont passées'**
+  String get priereToutesPassees;
+
+  /// No description provided for @suiviTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi'**
+  String get suiviTitre;
+
+  /// No description provided for @suiviJeune.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeûne'**
+  String get suiviJeune;
+
+  /// No description provided for @suiviJeuneEnregistre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journée de jeûne enregistrée'**
+  String get suiviJeuneEnregistre;
+
+  /// No description provided for @suiviToucherPourMarquer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuyer pour marquer le jeûne'**
+  String get suiviToucherPourMarquer;
+
+  /// No description provided for @suiviAujourdhui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get suiviAujourdhui;
+
+  /// No description provided for @suiviSerie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Série'**
+  String get suiviSerie;
+
+  /// No description provided for @suiviJours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} j'**
+  String suiviJours(int n);
+
+  /// No description provided for @duaThemes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thèmes d\'invocations'**
+  String get duaThemes;
+
+  /// No description provided for @duaMatinSoir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matin & soir'**
+  String get duaMatinSoir;
+
+  /// No description provided for @duaTasbih.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tasbih'**
+  String get duaTasbih;
+
+  /// No description provided for @duaNomsDAllah.
+  ///
+  /// In fr, this message translates to:
+  /// **'99 noms d\'Allah'**
+  String get duaNomsDAllah;
+
+  /// No description provided for @duaDhikr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dhikr'**
+  String get duaDhikr;
+
+  /// No description provided for @apprendreCours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cours'**
+  String get apprendreCours;
+
+  /// No description provided for @apprendreFiqh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiqh'**
+  String get apprendreFiqh;
+
+  /// No description provided for @apprendreAqida.
+  ///
+  /// In fr, this message translates to:
+  /// **'Croyance'**
+  String get apprendreAqida;
+
+  /// No description provided for @apprendreHistoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Histoire'**
+  String get apprendreHistoire;
+
+  /// No description provided for @apprendreArabe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arabe'**
+  String get apprendreArabe;
+
+  /// No description provided for @apprendreSunnah.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sunnah'**
+  String get apprendreSunnah;
+
+  /// No description provided for @apprendreQuiz.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évaluation'**
+  String get apprendreQuiz;
+
+  /// No description provided for @apprendreProgression.
+  ///
+  /// In fr, this message translates to:
+  /// **'Progression'**
+  String get apprendreProgression;
+
+  /// No description provided for @apprendreDecouvrir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrir'**
+  String get apprendreDecouvrir;
+
+  /// No description provided for @apprendreVerrouille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouillé'**
+  String get apprendreVerrouille;
+
+  /// No description provided for @apprendreValide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validé'**
+  String get apprendreValide;
+
+  /// No description provided for @apprendreEnCours.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get apprendreEnCours;
+}
+
+class _SDelegate extends LocalizationsDelegate<S> {
+  const _SDelegate();
+
+  @override
+  Future<S> load(Locale locale) {
+    return SynchronousFuture<S>(lookupS(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en', 'fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_SDelegate old) => false;
+}
+
+S lookupS(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return SAr();
+    case 'en':
+      return SEn();
+    case 'fr':
+      return SFr();
+  }
+
+  throw FlutterError(
+    'S.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

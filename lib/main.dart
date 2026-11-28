@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:manarat/l10n/app_localizations.dart';
-
-import 'app/router.dart';
-import 'core/theme/app_theme.dart';
+import 'package:manarat/coeur/l10n/app_localizations.dart';
+import 'package:manarat/app/routeur.dart';
+import 'package:manarat/coeur/theme/theme.dart';
 
 void main() {
-  runApp(const ManaraApp());
+  runApp(const AppManarat());
 }
 
-class ManaraApp extends StatelessWidget {
-  const ManaraApp({super.key});
+class AppManarat extends StatelessWidget {
+  const AppManarat({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Manâra',
+      title: 'Manārat',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: ThemeManarat.clair,
+      darkTheme: ThemeManarat.sombre,
       themeMode: ThemeMode.light,
-      routerConfig: appRouter,
+      routerConfig: routeur,
       localizationsDelegates: const [
         S.delegate,
         GlobalMaterialLocalizations.delegate,

@@ -1,0 +1,114 @@
+{
+  "@@locale": "en",
+
+  "nomApp": "Manārat",
+
+  "navAccueil": "Home",
+  "navCoran": "Quran",
+  "navPriere": "Prayer",
+  "navDua": "Du'a",
+  "navApprendre": "Learn",
+
+  "accueilSalutation": "As Salamou'alaykoum",
+  "accueilProchainePriere": "Next prayer",
+  "accueilHadithDuJour": "Hadith of the day",
+  "accueilReprendre": "Resume",
+
+  "profil": "Profile",
+  "reglages": "Settings",
+  "themeClair": "Light",
+  "themeSombre": "Dark",
+  "themeLecture": "Reading",
+  "themeSysteme": "System",
+  "themeLibelle": "Theme",
+  "langueLibelle": "Language",
+
+  "rechercher": "Search",
+  "favoris": "Favorites",
+  "telecharger": "Download",
+  "partager": "Share",
+  "annuler": "Cancel",
+  "confirmer": "Confirm",
+  "reessayer": "Retry",
+  "fermer": "Close",
+  "suivant": "Next",
+  "precedent": "Previous",
+  "voirTout": "See all",
+  "bientotDisponible": "Coming soon",
+
+  "coranSourate": "Surah",
+  "coranJuz": "Juz",
+  "coranPage": "Page",
+  "coranModeMushaf": "Mushaf",
+  "coranModeVerset": "Verse by verse",
+  "coranPointArret": "Bookmark",
+  "coranTafsir": "Tafsir",
+  "coranRecitateur": "Reciter",
+  "coranTraduction": "Translation",
+
+  "priereHoraires": "Prayer times",
+  "priereFajr": "Fajr",
+  "priereChourouq": "Sunrise",
+  "priereDhuhr": "Dhuhr",
+  "priereAsr": "Asr",
+  "priereMaghrib": "Maghrib",
+  "priereIsha": "Isha",
+  "priereQibla": "Qibla",
+  "priereCalendrier": "Hijri calendar",
+  "priereReglages": "Settings",
+  "priereProchaineDans": "{name} in",
+  "@priereProchaineDans": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "priereCompteAReboursH": "{h}h {m}min",
+  "@priereCompteAReboursH": {
+    "placeholders": { "h": { "type": "int" }, "m": { "type": "String" } }
+  },
+  "priereCompteAReboursM": "{m}min",
+  "@priereCompteAReboursM": {
+    "placeholders": { "m": { "type": "int" } }
+  },
+  "priereLocalisationAuto": "Auto or manual location",
+  "priereMethodeCalcul": "Calculation method",
+  "priereEcoleAsr": "School (Asr)",
+  "priereEcoleStandard": "Standard",
+  "priereEcoleHanafi": "Hanafi",
+  "priereReglagesAdhan": "Adhan settings",
+  "priereRappelAvant": "Remind before",
+  "priereDirectionQibla": "{degrees}° {direction}",
+  "@priereDirectionQibla": {
+    "placeholders": { "degrees": { "type": "String" }, "direction": { "type": "String" } }
+  },
+  "priereInstructionQibla": "Hold your phone flat",
+  "priereToutesPassees": "All prayers have passed",
+
+  "suiviTitre": "Tracking",
+  "suiviJeune": "Fasting",
+  "suiviJeuneEnregistre": "Fasting day recorded",
+  "suiviToucherPourMarquer": "Tap to mark fasting",
+  "suiviAujourdhui": "Today",
+  "suiviSerie": "Streak",
+  "suiviJours": "{n} d",
+  "@suiviJours": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+
+  "duaThemes": "Supplication themes",
+  "duaMatinSoir": "Morning & evening",
+  "duaTasbih": "Tasbih",
+  "duaNomsDAllah": "99 names of Allah",
+  "duaDhikr": "Dhikr",
+
+  "apprendreCours": "Courses",
+  "apprendreFiqh": "Fiqh",
+  "apprendreAqida": "Creed",
+  "apprendreHistoire": "History",
+  "apprendreArabe": "Arabic",
+  "apprendreSunnah": "Sunnah",
+  "apprendreQuiz": "Assessment",
+  "apprendreProgression": "Progress",
+  "apprendreDecouvrir": "Discover",
+  "apprendreVerrouille": "Locked",
+  "apprendreValide": "Validated",
+  "apprendreEnCours": "In progress"
+}

@@ -1,0 +1,279 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class SAr extends S {
+  SAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get nomApp => 'منارات';
+
+  @override
+  String get navAccueil => 'الرئيسية';
+
+  @override
+  String get navCoran => 'القرآن';
+
+  @override
+  String get navPriere => 'الصلاة';
+
+  @override
+  String get navDua => 'الدعاء';
+
+  @override
+  String get navApprendre => 'التعلّم';
+
+  @override
+  String get accueilSalutation => 'السّلام عليكم';
+
+  @override
+  String get accueilProchainePriere => 'الصلاة القادمة';
+
+  @override
+  String get accueilHadithDuJour => 'حديث اليوم';
+
+  @override
+  String get accueilReprendre => 'متابعة';
+
+  @override
+  String get profil => 'الملف الشخصي';
+
+  @override
+  String get reglages => 'الإعدادات';
+
+  @override
+  String get themeClair => 'فاتح';
+
+  @override
+  String get themeSombre => 'داكن';
+
+  @override
+  String get themeLecture => 'قراءة';
+
+  @override
+  String get themeSysteme => 'النظام';
+
+  @override
+  String get themeLibelle => 'المظهر';
+
+  @override
+  String get langueLibelle => 'اللغة';
+
+  @override
+  String get rechercher => 'بحث';
+
+  @override
+  String get favoris => 'المفضلة';
+
+  @override
+  String get telecharger => 'تحميل';
+
+  @override
+  String get partager => 'مشاركة';
+
+  @override
+  String get annuler => 'إلغاء';
+
+  @override
+  String get confirmer => 'تأكيد';
+
+  @override
+  String get reessayer => 'إعادة المحاولة';
+
+  @override
+  String get fermer => 'إغلاق';
+
+  @override
+  String get suivant => 'التالي';
+
+  @override
+  String get precedent => 'السابق';
+
+  @override
+  String get voirTout => 'عرض الكل';
+
+  @override
+  String get bientotDisponible => 'قريبًا';
+
+  @override
+  String get coranSourate => 'سورة';
+
+  @override
+  String get coranJuz => 'جزء';
+
+  @override
+  String get coranPage => 'صفحة';
+
+  @override
+  String get coranModeMushaf => 'مصحف';
+
+  @override
+  String get coranModeVerset => 'آية بآية';
+
+  @override
+  String get coranPointArret => 'علامة مرجعية';
+
+  @override
+  String get coranTafsir => 'تفسير';
+
+  @override
+  String get coranRecitateur => 'القارئ';
+
+  @override
+  String get coranTraduction => 'ترجمة';
+
+  @override
+  String get priereHoraires => 'مواقيت الصلاة';
+
+  @override
+  String get priereFajr => 'الفجر';
+
+  @override
+  String get priereChourouq => 'الشروق';
+
+  @override
+  String get priereDhuhr => 'الظهر';
+
+  @override
+  String get priereAsr => 'العصر';
+
+  @override
+  String get priereMaghrib => 'المغرب';
+
+  @override
+  String get priereIsha => 'العشاء';
+
+  @override
+  String get priereQibla => 'القبلة';
+
+  @override
+  String get priereCalendrier => 'التقويم الهجري';
+
+  @override
+  String get priereReglages => 'الإعدادات';
+
+  @override
+  String priereProchaineDans(String name) {
+    return '$name بعد';
+  }
+
+  @override
+  String priereCompteAReboursH(int h, String m) {
+    return '$h سا $m د';
+  }
+
+  @override
+  String priereCompteAReboursM(int m) {
+    return '$m د';
+  }
+
+  @override
+  String get priereLocalisationAuto => 'تحديد الموقع تلقائي أو يدوي';
+
+  @override
+  String get priereMethodeCalcul => 'طريقة الحساب';
+
+  @override
+  String get priereEcoleAsr => 'المذهب (العصر)';
+
+  @override
+  String get priereEcoleStandard => 'قياسي';
+
+  @override
+  String get priereEcoleHanafi => 'حنفي';
+
+  @override
+  String get priereReglagesAdhan => 'إعدادات الأذان';
+
+  @override
+  String get priereRappelAvant => 'تذكير قبل';
+
+  @override
+  String priereDirectionQibla(String degrees, String direction) {
+    return '$degrees° $direction';
+  }
+
+  @override
+  String get priereInstructionQibla => 'ضع هاتفك بشكل مسطّح';
+
+  @override
+  String get priereToutesPassees => 'انتهت جميع الصلوات';
+
+  @override
+  String get suiviTitre => 'المتابعة';
+
+  @override
+  String get suiviJeune => 'الصيام';
+
+  @override
+  String get suiviJeuneEnregistre => 'يوم صيام مسجّل';
+
+  @override
+  String get suiviToucherPourMarquer => 'اضغط لتسجيل الصيام';
+
+  @override
+  String get suiviAujourdhui => 'اليوم';
+
+  @override
+  String get suiviSerie => 'سلسلة';
+
+  @override
+  String suiviJours(int n) {
+    return '$n ي';
+  }
+
+  @override
+  String get duaThemes => 'أبواب الأدعية';
+
+  @override
+  String get duaMatinSoir => 'أذكار الصباح والمساء';
+
+  @override
+  String get duaTasbih => 'تسبيح';
+
+  @override
+  String get duaNomsDAllah => 'أسماء الله الحسنى';
+
+  @override
+  String get duaDhikr => 'ذكر';
+
+  @override
+  String get apprendreCours => 'الدروس';
+
+  @override
+  String get apprendreFiqh => 'فقه';
+
+  @override
+  String get apprendreAqida => 'عقيدة';
+
+  @override
+  String get apprendreHistoire => 'تاريخ';
+
+  @override
+  String get apprendreArabe => 'العربية';
+
+  @override
+  String get apprendreSunnah => 'سنّة';
+
+  @override
+  String get apprendreQuiz => 'تقييم';
+
+  @override
+  String get apprendreProgression => 'التقدّم';
+
+  @override
+  String get apprendreDecouvrir => 'اكتشاف';
+
+  @override
+  String get apprendreVerrouille => 'مقفل';
+
+  @override
+  String get apprendreValide => 'مُصادق عليه';
+
+  @override
+  String get apprendreEnCours => 'قيد التقدّم';
+}

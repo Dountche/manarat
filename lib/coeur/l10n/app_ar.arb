@@ -1,0 +1,114 @@
+{
+  "@@locale": "ar",
+
+  "nomApp": "منارات",
+
+  "navAccueil": "الرئيسية",
+  "navCoran": "القرآن",
+  "navPriere": "الصلاة",
+  "navDua": "الدعاء",
+  "navApprendre": "التعلّم",
+
+  "accueilSalutation": "السّلام عليكم",
+  "accueilProchainePriere": "الصلاة القادمة",
+  "accueilHadithDuJour": "حديث اليوم",
+  "accueilReprendre": "متابعة",
+
+  "profil": "الملف الشخصي",
+  "reglages": "الإعدادات",
+  "themeClair": "فاتح",
+  "themeSombre": "داكن",
+  "themeLecture": "قراءة",
+  "themeSysteme": "النظام",
+  "themeLibelle": "المظهر",
+  "langueLibelle": "اللغة",
+
+  "rechercher": "بحث",
+  "favoris": "المفضلة",
+  "telecharger": "تحميل",
+  "partager": "مشاركة",
+  "annuler": "إلغاء",
+  "confirmer": "تأكيد",
+  "reessayer": "إعادة المحاولة",
+  "fermer": "إغلاق",
+  "suivant": "التالي",
+  "precedent": "السابق",
+  "voirTout": "عرض الكل",
+  "bientotDisponible": "قريبًا",
+
+  "coranSourate": "سورة",
+  "coranJuz": "جزء",
+  "coranPage": "صفحة",
+  "coranModeMushaf": "مصحف",
+  "coranModeVerset": "آية بآية",
+  "coranPointArret": "علامة مرجعية",
+  "coranTafsir": "تفسير",
+  "coranRecitateur": "القارئ",
+  "coranTraduction": "ترجمة",
+
+  "priereHoraires": "مواقيت الصلاة",
+  "priereFajr": "الفجر",
+  "priereChourouq": "الشروق",
+  "priereDhuhr": "الظهر",
+  "priereAsr": "العصر",
+  "priereMaghrib": "المغرب",
+  "priereIsha": "العشاء",
+  "priereQibla": "القبلة",
+  "priereCalendrier": "التقويم الهجري",
+  "priereReglages": "الإعدادات",
+  "priereProchaineDans": "{name} بعد",
+  "@priereProchaineDans": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "priereCompteAReboursH": "{h} سا {m} د",
+  "@priereCompteAReboursH": {
+    "placeholders": { "h": { "type": "int" }, "m": { "type": "String" } }
+  },
+  "priereCompteAReboursM": "{m} د",
+  "@priereCompteAReboursM": {
+    "placeholders": { "m": { "type": "int" } }
+  },
+  "priereLocalisationAuto": "تحديد الموقع تلقائي أو يدوي",
+  "priereMethodeCalcul": "طريقة الحساب",
+  "priereEcoleAsr": "المذهب (العصر)",
+  "priereEcoleStandard": "قياسي",
+  "priereEcoleHanafi": "حنفي",
+  "priereReglagesAdhan": "إعدادات الأذان",
+  "priereRappelAvant": "تذكير قبل",
+  "priereDirectionQibla": "{degrees}° {direction}",
+  "@priereDirectionQibla": {
+    "placeholders": { "degrees": { "type": "String" }, "direction": { "type": "String" } }
+  },
+  "priereInstructionQibla": "ضع هاتفك بشكل مسطّح",
+  "priereToutesPassees": "انتهت جميع الصلوات",
+
+  "suiviTitre": "المتابعة",
+  "suiviJeune": "الصيام",
+  "suiviJeuneEnregistre": "يوم صيام مسجّل",
+  "suiviToucherPourMarquer": "اضغط لتسجيل الصيام",
+  "suiviAujourdhui": "اليوم",
+  "suiviSerie": "سلسلة",
+  "suiviJours": "{n} ي",
+  "@suiviJours": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+
+  "duaThemes": "أبواب الأدعية",
+  "duaMatinSoir": "أذكار الصباح والمساء",
+  "duaTasbih": "تسبيح",
+  "duaNomsDAllah": "أسماء الله الحسنى",
+  "duaDhikr": "ذكر",
+
+  "apprendreCours": "الدروس",
+  "apprendreFiqh": "فقه",
+  "apprendreAqida": "عقيدة",
+  "apprendreHistoire": "تاريخ",
+  "apprendreArabe": "العربية",
+  "apprendreSunnah": "سنّة",
+  "apprendreQuiz": "تقييم",
+  "apprendreProgression": "التقدّم",
+  "apprendreDecouvrir": "اكتشاف",
+  "apprendreVerrouille": "مقفل",
+  "apprendreValide": "مُصادق عليه",
+  "apprendreEnCours": "قيد التقدّم"
+}

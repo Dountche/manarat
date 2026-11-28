@@ -1,0 +1,180 @@
+import 'package:flutter/material.dart';
+
+class PaletteManarat {
+  const PaletteManarat({
+    required this.fond,
+    required this.surface,
+    required this.surfaceHaut,
+    required this.encre,
+    required this.texteSecondaire,
+    required this.primary,
+    required this.onPrimary,
+    required this.primaryContainer,
+    required this.onPrimaryContainer,
+    required this.texteMarque,
+    required this.gold,
+    required this.onGold,
+    required this.texteOr,
+    required this.terracotta,
+    required this.onTerracotta,
+    required this.error,
+    required this.onError,
+    required this.outline,
+  });
+
+  final Color fond;
+  final Color surface;
+  final Color surfaceHaut;
+  final Color encre;
+  final Color texteSecondaire;
+  final Color primary;
+  final Color onPrimary;
+  final Color primaryContainer;
+  final Color onPrimaryContainer;
+  final Color texteMarque;
+  final Color gold;
+  final Color onGold;
+  final Color texteOr;
+  final Color terracotta;
+  final Color onTerracotta;
+  final Color error;
+  final Color onError;
+  final Color outline;
+
+  static const clair = PaletteManarat(
+    fond: Color(0xFFF4EBDD),
+    surface: Color(0xFFFFFDF8),
+    surfaceHaut: Color(0xFFEDE2CF),
+    encre: Color(0xFF0B1F20),
+    texteSecondaire: Color(0xFF4F5E5A),
+    primary: Color(0xFF1F7A6B),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFD3E8E0),
+    onPrimaryContainer: Color(0xFF0F3D3E),
+    texteMarque: Color(0xFF176356),
+    gold: Color(0xFFD9A441),
+    onGold: Color(0xFF0B1F20),
+    texteOr: Color(0xFF76560F),
+    terracotta: Color(0xFFB5573A),
+    onTerracotta: Color(0xFFFFFFFF),
+    error: Color(0xFFB3261E),
+    onError: Color(0xFFFFFFFF),
+    outline: Color(0xFF7E7360),
+  );
+
+  static const sombre = PaletteManarat(
+    fond: Color(0xFF0B1F20),
+    surface: Color(0xFF12302F),
+    surfaceHaut: Color(0xFF194040),
+    encre: Color(0xFFF4EBDD),
+    texteSecondaire: Color(0xFF9FB3AE),
+    primary: Color(0xFF3FB59E),
+    onPrimary: Color(0xFF0B1F20),
+    primaryContainer: Color(0xFF1F5A52),
+    onPrimaryContainer: Color(0xFFD3E8E0),
+    texteMarque: Color(0xFF3FB59E),
+    gold: Color(0xFFD9A441),
+    onGold: Color(0xFF0B1F20),
+    texteOr: Color(0xFFE6B85C),
+    terracotta: Color(0xFFE08A6A),
+    onTerracotta: Color(0xFF0B1F20),
+    error: Color(0xFFFF8A80),
+    onError: Color(0xFF0B1F20),
+    outline: Color(0xFF6C8B86),
+  );
+
+  static const lecture = PaletteManarat(
+    fond: Color(0xFFF3E7CE),
+    surface: Color(0xFFFAF2DF),
+    surfaceHaut: Color(0xFFEBDDBF),
+    encre: Color(0xFF2E241A),
+    texteSecondaire: Color(0xFF5A4B38),
+    primary: Color(0xFF2B6B5E),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFD6E3D1),
+    onPrimaryContainer: Color(0xFF1D4A41),
+    texteMarque: Color(0xFF245A4E),
+    gold: Color(0xFFC8922F),
+    onGold: Color(0xFF2E241A),
+    texteOr: Color(0xFF6B4C0E),
+    terracotta: Color(0xFFA94F33),
+    onTerracotta: Color(0xFFFFFFFF),
+    error: Color(0xFFA8281D),
+    onError: Color(0xFFFFFFFF),
+    outline: Color(0xFF7A6A52),
+  );
+}
+
+class CouleursManarat extends ThemeExtension<CouleursManarat> {
+  const CouleursManarat({
+    required this.gold,
+    required this.onGold,
+    required this.texteOr,
+    required this.terracotta,
+    required this.onTerracotta,
+    required this.texteSecondaire,
+    required this.texteMarque,
+    required this.surfaceHaut,
+  });
+
+  final Color gold;
+  final Color onGold;
+  final Color texteOr;
+  final Color terracotta;
+  final Color onTerracotta;
+  final Color texteSecondaire;
+  final Color texteMarque;
+  final Color surfaceHaut;
+
+  factory CouleursManarat.depuisPalette(PaletteManarat p) => CouleursManarat(
+        gold: p.gold,
+        onGold: p.onGold,
+        texteOr: p.texteOr,
+        terracotta: p.terracotta,
+        onTerracotta: p.onTerracotta,
+        texteSecondaire: p.texteSecondaire,
+        texteMarque: p.texteMarque,
+        surfaceHaut: p.surfaceHaut,
+      );
+
+  static final clair = CouleursManarat.depuisPalette(PaletteManarat.clair);
+  static final sombre = CouleursManarat.depuisPalette(PaletteManarat.sombre);
+  static final lecture = CouleursManarat.depuisPalette(PaletteManarat.lecture);
+
+  @override
+  CouleursManarat copyWith({
+    Color? gold,
+    Color? onGold,
+    Color? texteOr,
+    Color? terracotta,
+    Color? onTerracotta,
+    Color? texteSecondaire,
+    Color? texteMarque,
+    Color? surfaceHaut,
+  }) =>
+      CouleursManarat(
+        gold: gold ?? this.gold,
+        onGold: onGold ?? this.onGold,
+        texteOr: texteOr ?? this.texteOr,
+        terracotta: terracotta ?? this.terracotta,
+        onTerracotta: onTerracotta ?? this.onTerracotta,
+        texteSecondaire: texteSecondaire ?? this.texteSecondaire,
+        texteMarque: texteMarque ?? this.texteMarque,
+        surfaceHaut: surfaceHaut ?? this.surfaceHaut,
+      );
+
+  @override
+  CouleursManarat lerp(CouleursManarat? other, double t) {
+    if (other is! CouleursManarat) return this;
+    return CouleursManarat(
+      gold: Color.lerp(gold, other.gold, t)!,
+      onGold: Color.lerp(onGold, other.onGold, t)!,
+      texteOr: Color.lerp(texteOr, other.texteOr, t)!,
+      terracotta: Color.lerp(terracotta, other.terracotta, t)!,
+      onTerracotta: Color.lerp(onTerracotta, other.onTerracotta, t)!,
+      texteSecondaire: Color.lerp(texteSecondaire, other.texteSecondaire, t)!,
+      texteMarque: Color.lerp(texteMarque, other.texteMarque, t)!,
+      surfaceHaut: Color.lerp(surfaceHaut, other.surfaceHaut, t)!,
+    );
+  }
+}
