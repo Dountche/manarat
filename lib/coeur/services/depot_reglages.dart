@@ -21,6 +21,13 @@ class DepotReglages extends ChangeNotifier {
     'maghrib': true,
     'isha': true,
   };
+  final Map<String, int> _ajustements = {
+    'fajr': 0,
+    'dhuhr': 0,
+    'asr': 0,
+    'maghrib': 0,
+    'isha': 0,
+  };
 
   ChoixTheme get theme => _theme;
   String get langue => _langue;
@@ -31,6 +38,8 @@ class DepotReglages extends ChangeNotifier {
   EcoleAsr get ecoleAsr => _ecoleAsr;
   int get rappelAvantMinutes => _rappelAvantMinutes;
   bool notifPriere(String cle) => _notifPrieres[cle] ?? true;
+  Map<String, int> get ajustements => Map.unmodifiable(_ajustements);
+  int ajustement(String cle) => _ajustements[cle] ?? 0;
 
   DepotReglages(this._bd);
 
@@ -57,6 +66,7 @@ class DepotReglages extends ChangeNotifier {
     _rappelAvantMinutes = int.tryParse(map['rappel_avant'] ?? '') ?? 0;
     for (final cle in ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
       _notifPrieres[cle] = map['notif_$cle'] != 'false';
+      _ajustements[cle] = int.tryParse(map['ajust_$cle'] ?? '') ?? 0;
     }
   }
 
@@ -106,6 +116,23 @@ class DepotReglages extends ChangeNotifier {
     _notifPrieres[cle] = actif;
     await _ecrire('notif_$cle', actif.toString());
     notifyListeners();
+  }
+
+  Future<void> changerAjustement(String cle, int minutes) async {
+    _ajustements[cle] = minutes;
+    await _ecrire('ajust_$cle', minutes.toString());
+    notifyListeners();
+  }
+
+  Future<String?> lireValeur(String cle) async {
+    final lignes = await (_bd.select(_bd.reglages)
+          ..where((r) => r.cle.equals(cle)))
+        .get();
+    return lignes.isEmpty ? null : lignes.first.valeur;
+  }
+
+  Future<void> ecrireValeur(String cle, String valeur) async {
+    await _ecrire(cle, valeur);
   }
 
   Future<void> _ecrire(String cle, String valeur) async {

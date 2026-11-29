@@ -399,4 +399,7 @@ class SEn extends S {
 
   @override
   String get priereQiblaNonDisponible => 'Compass not available on this device';
+
+  @override
+  String get priereAjustements => 'Manual adjustment ± minutes';
 }

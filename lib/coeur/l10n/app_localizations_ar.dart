@@ -399,4 +399,7 @@ class SAr extends S {
 
   @override
   String get priereQiblaNonDisponible => 'البوصلة غير متوفّرة على هذا الجهاز';
+
+  @override
+  String get priereAjustements => 'priereAjustements';
 }

@@ -848,6 +848,12 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Boussole non disponible sur cet appareil'**
   String get priereQiblaNonDisponible;
+
+  /// No description provided for @priereAjustements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement ± minutes'**
+  String get priereAjustements;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

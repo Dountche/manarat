@@ -159,5 +159,6 @@
   "priereAdhanDefaut": "Default",
   "priereNotifParPriere": "Per-prayer notification",
   "priereChourouqNote": "Sunrise",
-  "priereQiblaNonDisponible": "Compass not available on this device"
+  "priereQiblaNonDisponible": "Compass not available on this device",
+  "priereAjustements": "Manual adjustment ± minutes"
 }

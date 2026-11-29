@@ -1,12 +1,12 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
-import 'package:manarat/modules/priere/services/calcul_priere.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:manarat/modules/accueil/services/localisation.dart';
+import 'package:hijri/hijri_calendar.dart';
 
 class VueHoraires extends StatefulWidget {
   const VueHoraires({super.key});
@@ -16,40 +16,12 @@ class VueHoraires extends StatefulWidget {
 }
 
 class _VueHorairesState extends State<VueHoraires> {
-  ResultatHoraires? _horaires;
-  late Timer _timer;
-
   @override
   void initState() {
     super.initState();
-    localisation.addListener(_recalculer);
-    reglages.addListener(_recalculer);
-    _recalculer();
-    _timer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) setState(() {});
-    });
-  }
-
-  @override
-  void dispose() {
-    localisation.removeListener(_recalculer);
-    reglages.removeListener(_recalculer);
-    _timer.cancel();
-    super.dispose();
-  }
-
-  void _recalculer() {
-    final pos = localisation.position;
-    if (pos == null) return;
-    setState(() {
-      _horaires = calculPriere.calculer(
-        latitude: pos.latitude,
-        longitude: pos.longitude,
-        date: DateTime.now(),
-        methode: reglages.methodeCalcul,
-        ecoleAsr: reglages.ecoleAsr,
-      );
-    });
+    if (localisation.etat == EtatLocalisation.jamaisDemandee) {
+      localisation.localiserAuto(reglages: reglages);
+    }
   }
 
   @override
@@ -57,34 +29,17 @@ class _VueHorairesState extends State<VueHoraires> {
     final s = S.of(context);
     final theme = Theme.of(context);
     final couleurs = theme.extension<CouleursManarat>()!;
-    final prochaine = _horaires?.prochainePriere(DateTime.now());
 
     return ListenableBuilder(
-      listenable: localisation,
+      listenable: Listenable.merge([serviceHoraires, localisation]),
       builder: (context, _) {
-        if (!localisation.disponible && !localisation.chargement) {
-          localisation.localiserAuto();
-        }
-
         return ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           children: [
-            _CarteCompteARebours(
-              horaires: _horaires,
-              prochaine: prochaine,
-              s: s,
-              couleurs: couleurs,
-              theme: theme,
-              auToucher: () => context.push('/priere/calendrier'),
-            ),
+            _CarteCompteARebours(s: s, couleurs: couleurs, theme: theme),
             const SizedBox(height: 16),
-            _ListeHoraires(
-              horaires: _horaires,
-              prochaine: prochaine,
-              s: s,
-              theme: theme,
-              couleurs: couleurs,
-            ),
+            _EtatLocalisationBandeau(s: s, theme: theme, couleurs: couleurs),
+            _ListeHoraires(s: s, theme: theme, couleurs: couleurs),
             const SizedBox(height: 8),
             _LigneLieu(
               s: s,
@@ -101,55 +56,38 @@ class _VueHorairesState extends State<VueHoraires> {
 
 class _CarteCompteARebours extends StatelessWidget {
   const _CarteCompteARebours({
-    required this.horaires,
-    required this.prochaine,
     required this.s,
     required this.couleurs,
     required this.theme,
-    required this.auToucher,
   });
 
-  final ResultatHoraires? horaires;
-  final HorairePriere? prochaine;
   final S s;
   final CouleursManarat couleurs;
   final ThemeData theme;
-  final VoidCallback auToucher;
 
   @override
   Widget build(BuildContext context) {
-    if (prochaine == null) {
-      return GestureDetector(
-        onTap: auToucher,
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
-          decoration: BoxDecoration(
-            gradient: couleurs.gradientHero,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Center(
-            child: Text(
-              s.priereToutesPassees,
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: couleurs.surGradientHero,
-              ),
-            ),
-          ),
-        ),
-      );
+    final prochaine = serviceHoraires.prochaine;
+    final compteARebours = serviceHoraires.compteARebours;
+
+    String texteCompteARebours = '';
+    if (compteARebours != null) {
+      final heures = compteARebours.inHours;
+      final minutes = compteARebours.inMinutes.remainder(60).abs();
+      if (heures > 0) {
+        texteCompteARebours = s.priereCompteAReboursH(heures, minutes.toString().padLeft(2, '0'));
+      } else {
+        texteCompteARebours = s.priereCompteAReboursM(minutes.clamp(1, 59));
+      }
     }
 
     final maintenant = DateTime.now();
-    final diff = prochaine!.heure.difference(maintenant);
-    final heures = diff.inHours;
-    final minutes = diff.inMinutes.remainder(60).abs();
-    final compteARebours = heures > 0
-        ? s.priereCompteAReboursH(heures, minutes.toString().padLeft(2, '0'))
-        : s.priereCompteAReboursM(minutes.clamp(1, 59));
+    final hijri = HijriCalendar.fromDate(maintenant);
+    final dateHijri = '${hijri.hDay} ${_nomMoisHijri(hijri.hMonth)} ${hijri.hYear}';
+    final dateGreg = '${maintenant.day}/${maintenant.month}/${maintenant.year}';
 
     return GestureDetector(
-      onTap: auToucher,
+      onTap: () => context.push('/priere/calendrier'),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(20),
@@ -160,38 +98,75 @@ class _CarteCompteARebours extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              s.priereProchaineDans(_nomPriere(s, prochaine!.cle)),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: couleurs.surGradientHero.withValues(alpha: 0.8),
+            if (prochaine != null) ...[
+              Text(
+                s.priereProchaineDans(_nomPriere(s, prochaine.cle)),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: couleurs.surGradientHero.withValues(alpha: 0.8),
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              compteARebours,
-              style: const TextStyle(
-                fontFamily: 'Fraunces',
-                fontWeight: FontWeight.w700,
-                fontSize: 32,
-                color: Colors.white,
+              const SizedBox(height: 4),
+              Text(
+                texteCompteARebours,
+                style: const TextStyle(
+                  fontFamily: 'Fraunces',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 32,
+                  color: Colors.white,
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
-            Row(
-              children: [
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  Text(
+                    _formaterHeure(prochaine.heure),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: couleurs.surGradientHero.withValues(alpha: 0.8),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icone(
+                    Icones.calendarHijri,
+                    size: 16,
+                    color: couleurs.surGradientHero.withValues(alpha: 0.6),
+                  ),
+                ],
+              ),
+            ] else ...[
+              if (localisation.chargement)
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: couleurs.surGradientHero,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      s.priereLocalisationAuto,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: couleurs.surGradientHero,
+                      ),
+                    ),
+                  ],
+                )
+              else
                 Text(
-                  _formaterHeure(prochaine!.heure),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: couleurs.surGradientHero.withValues(alpha: 0.8),
+                  s.priereLocalisationAuto,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: couleurs.surGradientHero,
                   ),
                 ),
-                const SizedBox(width: 8),
-                Icone(
-                  Icones.calendarHijri,
-                  size: 16,
-                  color: couleurs.surGradientHero.withValues(alpha: 0.6),
-                ),
-              ],
+            ],
+            const SizedBox(height: 8),
+            Text(
+              '$dateGreg · $dateHijri',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: couleurs.surGradientHero.withValues(alpha: 0.6),
+              ),
             ),
           ],
         ),
@@ -200,45 +175,123 @@ class _CarteCompteARebours extends StatelessWidget {
   }
 }
 
-class _ListeHoraires extends StatelessWidget {
-  const _ListeHoraires({
-    required this.horaires,
-    required this.prochaine,
+class _EtatLocalisationBandeau extends StatelessWidget {
+  const _EtatLocalisationBandeau({
     required this.s,
     required this.theme,
     required this.couleurs,
   });
 
-  final ResultatHoraires? horaires;
-  final HorairePriere? prochaine;
   final S s;
   final ThemeData theme;
   final CouleursManarat couleurs;
 
   @override
   Widget build(BuildContext context) {
-    if (horaires == null) {
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Center(
-            child: CircularProgressIndicator(color: theme.colorScheme.primary),
-          ),
-        ),
-      );
+    final etat = localisation.etat;
+    if (etat == EtatLocalisation.disponible ||
+        etat == EtatLocalisation.jamaisDemandee) {
+      return const SizedBox.shrink();
     }
 
-    final maintenant = DateTime.now();
+    String message;
+    IconData icone;
+    VoidCallback action;
+
+    switch (etat) {
+      case EtatLocalisation.recherche:
+        return const SizedBox.shrink();
+      case EtatLocalisation.refusee:
+        message = 'Permission de localisation refusée';
+        icone = Icons.location_off;
+        action = () => localisation.localiserAuto(reglages: reglages);
+      case EtatLocalisation.refuseeDefinitivement:
+        message = 'Localisation bloquée — ouvre les réglages';
+        icone = Icons.settings;
+        action = () => GeolocatorPlatform.instance.openAppSettings();
+      case EtatLocalisation.gpsCoup:
+        message = 'GPS désactivé — active-le dans les réglages rapides';
+        icone = Icons.gps_off;
+        action = () => GeolocatorPlatform.instance.openLocationSettings();
+      case EtatLocalisation.echec:
+        message = 'Échec de localisation';
+        icone = Icons.error_outline;
+        action = () => localisation.localiserAuto(reglages: reglages);
+      default:
+        return const SizedBox.shrink();
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: couleurs.terracotta.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          onTap: action,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                Icon(icone, size: 20, color: couleurs.terracotta),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    message,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: couleurs.terracotta,
+                    ),
+                  ),
+                ),
+                Icon(Icons.chevron_right, size: 20, color: couleurs.terracotta),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ListeHoraires extends StatelessWidget {
+  const _ListeHoraires({
+    required this.s,
+    required this.theme,
+    required this.couleurs,
+  });
+
+  final S s;
+  final ThemeData theme;
+  final CouleursManarat couleurs;
+
+  @override
+  Widget build(BuildContext context) {
+    final horaires = serviceHoraires.horaires;
+    if (horaires == null) {
+      if (localisation.chargement) {
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Center(
+              child: CircularProgressIndicator(color: theme.colorScheme.primary),
+            ),
+          ),
+        );
+      }
+      return const SizedBox.shrink();
+    }
+
+    final prochaine = serviceHoraires.prochaine;
+    final maintenant = serviceHoraires.horloge();
 
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
         child: Column(
-          children: horaires!.toutesAvecChourouq.map((entree) {
+          children: horaires.toutesAvecChourouq.map((entree) {
             final estChourouq = entree.cle == 'chourouq';
             final estProchaine = prochaine?.cle == entree.cle;
-            final estPassee =
-                entree.heure.isBefore(maintenant) && !estProchaine;
+            final estPassee = entree.heure.isBefore(maintenant) && !estProchaine;
 
             return Padding(
               padding: const EdgeInsets.symmetric(vertical: 10),
@@ -295,8 +348,7 @@ class _ListeHoraires extends StatelessWidget {
                               : estPassee
                                   ? couleurs.texteSecondaire
                                   : theme.colorScheme.onSurface,
-                      fontWeight:
-                          estProchaine ? FontWeight.w700 : FontWeight.w400,
+                      fontWeight: estProchaine ? FontWeight.w700 : FontWeight.w400,
                     ),
                   ),
                 ],
@@ -400,4 +452,13 @@ String _nomPriere(S s, String cle) {
 
 String _formaterHeure(DateTime heure) {
   return '${heure.hour.toString().padLeft(2, '0')}:${heure.minute.toString().padLeft(2, '0')}';
+}
+
+String _nomMoisHijri(int mois) {
+  const noms = [
+    '', 'Muharram', 'Safar', 'Rabi\' al-Awwal', 'Rabi\' al-Thani',
+    'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Sha\'ban',
+    'Ramadan', 'Shawwal', 'Dhul Qi\'dah', 'Dhul Hijjah',
+  ];
+  return (mois >= 1 && mois <= 12) ? noms[mois] : '';
 }

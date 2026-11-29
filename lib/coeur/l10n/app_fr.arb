@@ -159,5 +159,6 @@
   "priereAdhanDefaut": "Par défaut",
   "priereNotifParPriere": "Notification par prière",
   "priereChourouqNote": "Chourouq (lever du soleil)",
-  "priereQiblaNonDisponible": "Boussole non disponible sur cet appareil"
+  "priereQiblaNonDisponible": "Boussole non disponible sur cet appareil",
+  "priereAjustements": "Ajustement ± minutes"
 }

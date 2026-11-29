@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:manarat/coeur/appli.dart';
@@ -7,7 +5,7 @@ import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/etat_bientot_disponible.dart';
 import 'package:manarat/coeur/ui/icone.dart';
-import 'package:manarat/modules/priere/services/calcul_priere.dart';
+import 'package:manarat/modules/accueil/services/localisation.dart';
 
 class Accueil extends StatefulWidget {
   const Accueil({super.key});
@@ -17,57 +15,12 @@ class Accueil extends StatefulWidget {
 }
 
 class _AccueilState extends State<Accueil> {
-  ResultatHoraires? _horaires;
-  Timer? _minuteur;
-
   @override
   void initState() {
     super.initState();
-    localisation.addListener(_surChangementPosition);
-    _calculerHoraires();
-    _demarrerMinuteur();
-  }
-
-  @override
-  void dispose() {
-    localisation.removeListener(_surChangementPosition);
-    _minuteur?.cancel();
-    super.dispose();
-  }
-
-  void _surChangementPosition() {
-    _calculerHoraires();
-  }
-
-  void _calculerHoraires() {
-    final pos = localisation.position;
-    if (pos == null) return;
-    setState(() {
-      _horaires = calculPriere.calculer(
-        latitude: pos.latitude,
-        longitude: pos.longitude,
-        date: DateTime.now(),
-      );
-    });
-  }
-
-  void _demarrerMinuteur() {
-    final maintenant = DateTime.now();
-    final prochaineMinute = DateTime(
-      maintenant.year,
-      maintenant.month,
-      maintenant.day,
-      maintenant.hour,
-      maintenant.minute + 1,
-    );
-    final delai = prochaineMinute.difference(maintenant);
-
-    _minuteur = Timer(delai, () {
-      _calculerHoraires();
-      _minuteur = Timer.periodic(const Duration(minutes: 1), (_) {
-        _calculerHoraires();
-      });
-    });
+    if (localisation.etat == EtatLocalisation.jamaisDemandee) {
+      localisation.localiserAuto(reglages: reglages);
+    }
   }
 
   @override
@@ -79,24 +32,14 @@ class _AccueilState extends State<Accueil> {
     return Scaffold(
       body: SafeArea(
         child: ListenableBuilder(
-          listenable: localisation,
+          listenable: Listenable.merge([serviceHoraires, localisation]),
           builder: (context, _) {
-            if (!localisation.disponible && !localisation.chargement) {
-              localisation.localiserAuto();
-            }
-
             return ListView(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
               children: [
                 _Entete(s: s, couleurs: couleurs, theme: theme),
                 const SizedBox(height: 12),
-                _CarteHero(
-                  horaires: _horaires,
-                  s: s,
-                  couleurs: couleurs,
-                  theme: theme,
-                  auToucher: () => context.go('/priere'),
-                ),
+                _CarteHero(s: s, couleurs: couleurs, theme: theme),
                 const SizedBox(height: 12),
                 _GrilleRaccourcis(s: s, couleurs: couleurs, theme: theme),
                 const SizedBox(height: 12),
@@ -154,55 +97,39 @@ class _Entete extends StatelessWidget {
 
 class _CarteHero extends StatelessWidget {
   const _CarteHero({
-    required this.horaires,
     required this.s,
     required this.couleurs,
     required this.theme,
-    required this.auToucher,
   });
 
-  final ResultatHoraires? horaires;
   final S s;
   final CouleursManarat couleurs;
   final ThemeData theme;
-  final VoidCallback auToucher;
-
-  String _nomPriere(String cle) {
-    switch (cle) {
-      case 'fajr': return s.priereFajr;
-      case 'dhuhr': return s.priereDhuhr;
-      case 'asr': return s.priereAsr;
-      case 'maghrib': return s.priereMaghrib;
-      case 'isha': return s.priereIsha;
-      default: return cle;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
-    final maintenant = DateTime.now();
-    final prochaine = horaires?.prochainePriere(maintenant);
+    final prochaine = serviceHoraires.prochaine;
+    final compteARebours = serviceHoraires.compteARebours;
 
     final heureTexte = prochaine != null
         ? '${prochaine.heure.hour.toString().padLeft(2, '0')}:${prochaine.heure.minute.toString().padLeft(2, '0')}'
         : '--:--';
 
-    final nomTexte = prochaine != null ? _nomPriere(prochaine.cle) : '';
+    final nomTexte = prochaine != null ? _nomPriere(s, prochaine.cle) : '';
 
-    String compteARebours = '';
-    if (prochaine != null) {
-      final diff = prochaine.heure.difference(maintenant);
-      final heures = diff.inHours;
-      final minutes = diff.inMinutes.remainder(60).abs();
+    String texteCompteARebours = '';
+    if (compteARebours != null) {
+      final heures = compteARebours.inHours;
+      final minutes = compteARebours.inMinutes.remainder(60).abs();
       if (heures > 0) {
-        compteARebours = s.priereCompteAReboursH(heures, minutes.toString().padLeft(2, '0'));
+        texteCompteARebours = s.priereCompteAReboursH(heures, minutes.toString().padLeft(2, '0'));
       } else {
-        compteARebours = s.priereCompteAReboursM(minutes.clamp(1, 59));
+        texteCompteARebours = s.priereCompteAReboursM(minutes.clamp(1, 59));
       }
     }
 
     return GestureDetector(
-      onTap: auToucher,
+      onTap: () => context.go('/priere'),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
@@ -230,9 +157,9 @@ class _CarteHero extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            if (compteARebours.isNotEmpty)
+            if (texteCompteARebours.isNotEmpty)
               Text(
-                'dans $compteARebours',
+                'dans $texteCompteARebours',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: couleurs.surGradientHero.withValues(alpha: 0.8),
                 ),
@@ -313,4 +240,15 @@ class _TuileRaccourci extends StatelessWidget {
       ),
     );
   }
+}
+
+String _nomPriere(S s, String cle) {
+  return switch (cle) {
+    'fajr' => s.priereFajr,
+    'dhuhr' => s.priereDhuhr,
+    'asr' => s.priereAsr,
+    'maghrib' => s.priereMaghrib,
+    'isha' => s.priereIsha,
+    _ => cle,
+  };
 }

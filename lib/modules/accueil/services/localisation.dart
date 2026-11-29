@@ -1,8 +1,19 @@
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:manarat/coeur/services/depot_reglages.dart';
 
 enum ModeLocalisation { auto, manuel }
+
+enum EtatLocalisation {
+  jamaisDemandee,
+  recherche,
+  disponible,
+  refusee,
+  refuseeDefinitivement,
+  gpsCoup,
+  echec,
+}
 
 class DonneesPosition {
   final double latitude;
@@ -22,19 +33,44 @@ class DonneesPosition {
 
 class Localisation extends ChangeNotifier {
   DonneesPosition? _position;
-  bool _chargement = false;
+  EtatLocalisation _etat = EtatLocalisation.jamaisDemandee;
   String? _erreur;
 
   DonneesPosition? get position => _position;
-  bool get chargement => _chargement;
+  EtatLocalisation get etat => _etat;
   String? get erreur => _erreur;
   bool get disponible => _position != null;
+  bool get chargement => _etat == EtatLocalisation.recherche;
 
-  /// Définir manuellement une position (fallback ou choix utilisateur).
+  Future<void> restaurerPosition(DepotReglages reglages) async {
+    final lat = double.tryParse(await reglages.lireValeur('position_lat') ?? '');
+    final lon = double.tryParse(await reglages.lireValeur('position_lon') ?? '');
+    final nom = await reglages.lireValeur('position_nom');
+    if (lat != null && lon != null) {
+      _position = DonneesPosition(
+        latitude: lat,
+        longitude: lon,
+        nomAffiche: nom ?? '${lat.toStringAsFixed(2)}, ${lon.toStringAsFixed(2)}',
+        mode: ModeLocalisation.auto,
+        dateFix: DateTime.now(),
+      );
+      _etat = EtatLocalisation.disponible;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _persisterPosition(DepotReglages reglages) async {
+    if (_position == null) return;
+    await reglages.ecrireValeur('position_lat', _position!.latitude.toString());
+    await reglages.ecrireValeur('position_lon', _position!.longitude.toString());
+    await reglages.ecrireValeur('position_nom', _position!.nomAffiche);
+  }
+
   void definirManuellement({
     required double latitude,
     required double longitude,
     String? nom,
+    DepotReglages? reglages,
   }) {
     _position = DonneesPosition(
       latitude: latitude,
@@ -43,31 +79,43 @@ class Localisation extends ChangeNotifier {
       mode: ModeLocalisation.manuel,
       dateFix: DateTime.now(),
     );
+    _etat = EtatLocalisation.disponible;
     _erreur = null;
+    if (reglages != null) _persisterPosition(reglages);
     notifyListeners();
   }
 
-  /// Demander la position GPS automatique.
-  Future<void> localiserAuto() async {
-    _chargement = true;
+  Future<void> localiserAuto({DepotReglages? reglages}) async {
+    if (_etat == EtatLocalisation.recherche) return;
+
+    _etat = EtatLocalisation.recherche;
     _erreur = null;
     notifyListeners();
 
     try {
       final serviceActif = await GeolocatorPlatform.instance.isLocationServiceEnabled();
       if (!serviceActif) {
-        throw 'La localisation du téléphone est éteinte : active-la dans les réglages rapides.';
+        _etat = EtatLocalisation.gpsCoup;
+        _erreur = 'GPS désactivé';
+        notifyListeners();
+        return;
       }
 
       var permission = await GeolocatorPlatform.instance.checkPermission();
       if (permission == LocationPermission.denied) {
         permission = await GeolocatorPlatform.instance.requestPermission();
         if (permission == LocationPermission.denied) {
-          throw 'La permission de localisation a été refusée. Réessaie ou entre ta ville manuellement.';
+          _etat = EtatLocalisation.refusee;
+          _erreur = 'Permission refusée';
+          notifyListeners();
+          return;
         }
       }
       if (permission == LocationPermission.deniedForever) {
-        throw 'La localisation est bloquée définitivement. Ouvre les réglages de l\'app pour l\'autoriser, ou entre ta ville manuellement.';
+        _etat = EtatLocalisation.refuseeDefinitivement;
+        _erreur = 'Permission bloquée définitivement';
+        notifyListeners();
+        return;
       }
 
       final pos = await GeolocatorPlatform.instance.getCurrentPosition(
@@ -90,7 +138,6 @@ class Localisation extends ChangeNotifier {
         }
       } catch (_) {}
 
-
       _position = DonneesPosition(
         latitude: pos.latitude,
         longitude: pos.longitude,
@@ -98,12 +145,13 @@ class Localisation extends ChangeNotifier {
         mode: ModeLocalisation.auto,
         dateFix: DateTime.now(),
       );
+      _etat = EtatLocalisation.disponible;
       _erreur = null;
+      if (reglages != null) await _persisterPosition(reglages);
     } catch (e) {
+      _etat = EtatLocalisation.echec;
       _erreur = e.toString();
-    } finally {
-      _chargement = false;
-      notifyListeners();
     }
+    notifyListeners();
   }
 }

@@ -400,4 +400,7 @@ class SFr extends S {
   @override
   String get priereQiblaNonDisponible =>
       'Boussole non disponible sur cet appareil';
+
+  @override
+  String get priereAjustements => 'Ajustement ± minutes';
 }

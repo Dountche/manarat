@@ -37,6 +37,10 @@ class EcranReglagesAdhan extends StatelessWidget {
               _sectionTitre(theme, s.priereEcoleAsr),
               const SizedBox(height: 8),
               _carteEcole(s, theme, couleurs, context),
+              const SizedBox(height: 20),
+              _sectionTitre(theme, s.priereAjustements),
+              const SizedBox(height: 8),
+              _carteAjustements(s, theme, couleurs),
               const SizedBox(height: 24),
             ],
           );
@@ -287,6 +291,56 @@ class EcranReglagesAdhan extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _carteAjustements(S s, ThemeData theme, CouleursManarat couleurs) {
+    final prieres = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    final noms = {
+      'fajr': s.priereFajr,
+      'dhuhr': s.priereDhuhr,
+      'asr': s.priereAsr,
+      'maghrib': s.priereMaghrib,
+      'isha': s.priereIsha,
+    };
+
+    return Card(
+      child: Column(
+        children: prieres.map((cle) {
+          final val = reglages.ajustement(cle);
+          final libelle = val == 0
+              ? '±0'
+              : val > 0
+                  ? '+$val min'
+                  : '$val min';
+          return ListTile(
+            title: Text(noms[cle] ?? cle),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.remove, size: 18),
+                  onPressed: () => reglages.changerAjustement(cle, val - 1),
+                ),
+                SizedBox(
+                  width: 56,
+                  child: Text(
+                    libelle,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: couleurs.texteSecondaire,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.add, size: 18),
+                  onPressed: () => reglages.changerAjustement(cle, val + 1),
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      ),
     );
   }
 
