@@ -920,6 +920,42 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Date hégirienne change à minuit'**
   String get calendrierChangeDateMinuit;
+
+  /// No description provided for @suiviSerieJours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} j'**
+  String suiviSerieJours(int n);
+
+  /// No description provided for @suiviPrieresEtJeune.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi du jeûne et des prières'**
+  String get suiviPrieresEtJeune;
+
+  /// No description provided for @profilEffacerDonnees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer mes données locales'**
+  String get profilEffacerDonnees;
+
+  /// No description provided for @profilEffacerConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.'**
+  String get profilEffacerConfirmation;
+
+  /// No description provided for @profilEffacerBouton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get profilEffacerBouton;
+
+  /// No description provided for @suiviPriereFuture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore l\'heure'**
+  String get suiviPriereFuture;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

@@ -175,5 +175,16 @@
     "placeholders": { "n": { "type": "int" } }
   },
   "calendrierChangeDateMaghrib": "Date hégirienne change au Maghrib",
-  "calendrierChangeDateMinuit": "Date hégirienne change à minuit"
+  "calendrierChangeDateMinuit": "Date hégirienne change à minuit",
+
+  "suiviSerie": "Série",
+  "suiviSerieJours": "{n} j",
+  "@suiviSerieJours": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "suiviPrieresEtJeune": "Suivi du jeûne et des prières",
+  "profilEffacerDonnees": "Effacer mes données locales",
+  "profilEffacerConfirmation": "Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.",
+  "profilEffacerBouton": "Effacer",
+  "suiviPriereFuture": "Pas encore l'heure"
 }

@@ -437,4 +437,25 @@ class SEn extends S {
 
   @override
   String get calendrierChangeDateMinuit => 'Hijri date changes at midnight';
+
+  @override
+  String suiviSerieJours(int n) {
+    return '$n d';
+  }
+
+  @override
+  String get suiviPrieresEtJeune => 'Fasting & prayer tracking';
+
+  @override
+  String get profilEffacerDonnees => 'Erase my local data';
+
+  @override
+  String get profilEffacerConfirmation =>
+      'All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.';
+
+  @override
+  String get profilEffacerBouton => 'Erase';
+
+  @override
+  String get suiviPriereFuture => 'Not yet time';
 }

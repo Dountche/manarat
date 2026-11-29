@@ -146,5 +146,11 @@ class DepotSuivi {
     return serie;
   }
 
+  Future<void> effacerToutesDonnees() async {
+    await _bd.delete(_bd.journalPrieres).go();
+    await _bd.delete(_bd.journalJeunes).go();
+    await _bd.delete(_bd.reglages).go();
+  }
+
   DateTime _jourDe(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
 }

@@ -175,5 +175,16 @@
     "placeholders": { "n": { "type": "int" } }
   },
   "calendrierChangeDateMaghrib": "Hijri date changes at Maghrib",
-  "calendrierChangeDateMinuit": "Hijri date changes at midnight"
+  "calendrierChangeDateMinuit": "Hijri date changes at midnight",
+
+  "suiviSerie": "Streak",
+  "suiviSerieJours": "{n} d",
+  "@suiviSerieJours": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "suiviPrieresEtJeune": "Fasting & prayer tracking",
+  "profilEffacerDonnees": "Erase my local data",
+  "profilEffacerConfirmation": "All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.",
+  "profilEffacerBouton": "Erase",
+  "suiviPriereFuture": "Not yet time"
 }

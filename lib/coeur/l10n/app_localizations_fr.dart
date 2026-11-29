@@ -438,4 +438,25 @@ class SFr extends S {
 
   @override
   String get calendrierChangeDateMinuit => 'Date hégirienne change à minuit';
+
+  @override
+  String suiviSerieJours(int n) {
+    return '$n j';
+  }
+
+  @override
+  String get suiviPrieresEtJeune => 'Suivi du jeûne et des prières';
+
+  @override
+  String get profilEffacerDonnees => 'Effacer mes données locales';
+
+  @override
+  String get profilEffacerConfirmation =>
+      'Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.';
+
+  @override
+  String get profilEffacerBouton => 'Effacer';
+
+  @override
+  String get suiviPriereFuture => 'Pas encore l\'heure';
 }

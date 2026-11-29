@@ -13,31 +13,59 @@ class EcranSuivi extends StatefulWidget {
 }
 
 class _EcranSuiviState extends State<EcranSuivi> {
+  late DateTime _jourSelectionne;
   Map<String, bool> _prieresJour = {};
   Map<DateTime, int> _semaine = {};
   int _ramadanFait = 0;
   int _surerogatoireFait = 0;
   int _rattrapageFait = 0;
+  int _serie = 0;
   bool _chargement = true;
 
   static const _clesPrieres = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
   static const _abreviations = ['F', 'D', 'A', 'M', 'I'];
+  static const _libellesJours = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
   @override
   void initState() {
     super.initState();
+    final now = DateTime.now();
+    _jourSelectionne = DateTime(now.year, now.month, now.day);
+    _charger();
+  }
+
+  DateTime get _aujourdhui {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  bool get _estAujourdhui => _jourSelectionne == _aujourdhui;
+
+  bool get _estFutur => _jourSelectionne.isAfter(_aujourdhui);
+
+  void _jourPrecedent() {
+    setState(() {
+      _jourSelectionne = _jourSelectionne.subtract(const Duration(days: 1));
+      _chargement = true;
+    });
+    _charger();
+  }
+
+  void _jourSuivant() {
+    if (_estAujourdhui || _estFutur) return;
+    setState(() {
+      _jourSelectionne = _jourSelectionne.add(const Duration(days: 1));
+      _chargement = true;
+    });
     _charger();
   }
 
   Future<void> _charger() async {
-    final maintenant = DateTime.now();
-    final jour = DateTime(maintenant.year, maintenant.month, maintenant.day);
-
-    final prieres = await depotSuivi.prieresParJour(jour);
+    final prieres = await depotSuivi.prieresParJour(_jourSelectionne);
 
     final semaine = <DateTime, int>{};
     for (var i = 6; i >= 0; i--) {
-      final d = jour.subtract(Duration(days: i));
+      final d = _jourSelectionne.subtract(Duration(days: i));
       final compteur = await depotSuivi.prieresParJour(d);
       semaine[d] = compteur.values.where((v) => v).length;
     }
@@ -45,6 +73,7 @@ class _EcranSuiviState extends State<EcranSuivi> {
     final ramadan = await depotSuivi.compteurJeuneParType('ramadan');
     final surerogatoire = await depotSuivi.compteurJeuneParType('surerogatoire');
     final rattrapage = await depotSuivi.compteurJeuneParType('rattrapage');
+    final serie = await depotSuivi.serieActuelle();
 
     if (mounted) {
       setState(() {
@@ -53,19 +82,34 @@ class _EcranSuiviState extends State<EcranSuivi> {
         _ramadanFait = ramadan;
         _surerogatoireFait = surerogatoire;
         _rattrapageFait = rattrapage;
+        _serie = serie;
         _chargement = false;
       });
     }
   }
 
-  Future<void> _basculerPriere(String cle) async {
+  bool _prierePeutEtreCochee(String cle) {
+    if (!_estAujourdhui) return true;
+    final horaires = serviceHoraires.horaires;
+    if (horaires == null) return false;
     final maintenant = DateTime.now();
-    await depotSuivi.basculerPriere(maintenant, cle);
+    final heure = switch (cle) {
+      'fajr' => horaires.fajr,
+      'dhuhr' => horaires.dhuhr,
+      'asr' => horaires.asr,
+      'maghrib' => horaires.maghrib,
+      'isha' => horaires.isha,
+      _ => maintenant,
+    };
+    return !maintenant.isBefore(heure);
+  }
+
+  Future<void> _basculerPriere(String cle) async {
+    if (!_prierePeutEtreCochee(cle)) return;
+    await depotSuivi.basculerPriere(_jourSelectionne, cle);
     await _charger();
   }
 
-  // Règle : « à rattraper » = 30 jours de Ramadan − jours Ramadan jeûnés − jours rattrapage faits.
-  // Minimum 0 (pas de dette négative).
   int get _aRattraper => (30 - _ramadanFait - _rattrapageFait).clamp(0, 30);
 
   @override
@@ -82,22 +126,47 @@ class _EcranSuiviState extends State<EcranSuivi> {
           icon: const Icone(Icones.chevronLeft, size: 24),
           tooltip: s.precedent,
         ),
-        title: Text(s.profilSuivi),
+        title: Text(s.suiviPrieresEtJeune),
       ),
       body: _chargement
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
               children: [
+                // Navigation jour
+                _navigationJour(theme, couleurs, s),
+                const SizedBox(height: 12),
+
+                // Prières du jour
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          s.suiviPrieresDuJour,
-                          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              s.suiviPrieresDuJour,
+                              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                            if (_serie > 0)
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: couleurs.gold.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '${s.suiviSerie} ${s.suiviSerieJours(_serie)}',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: couleurs.gold,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                         const SizedBox(height: 10),
                         Row(
@@ -105,13 +174,22 @@ class _EcranSuiviState extends State<EcranSuivi> {
                           children: List.generate(5, (i) {
                             final cle = _clesPrieres[i];
                             final accomplie = _prieresJour[cle] == true;
+                            final peutCocher = _prierePeutEtreCochee(cle);
                             return Semantics(
                               label: _nomCompletPriere(s, cle),
-                              child: _ChipPriere(
-                                lettre: _abreviations[i],
-                                accomplie: accomplie,
-                                couleurs: couleurs,
-                                auToucher: () => _basculerPriere(cle),
+                              child: Tooltip(
+                                message: peutCocher
+                                    ? _nomCompletPriere(s, cle)
+                                    : s.suiviPriereFuture,
+                                child: _ChipPriere(
+                                  lettre: _abreviations[i],
+                                  accomplie: accomplie,
+                                  desactive: !peutCocher,
+                                  couleurs: couleurs,
+                                  auToucher: peutCocher
+                                      ? () => _basculerPriere(cle)
+                                      : null,
+                                ),
                               ),
                             );
                           }),
@@ -130,6 +208,7 @@ class _EcranSuiviState extends State<EcranSuivi> {
 
                 const SizedBox(height: 8),
 
+                // Jeûne
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
@@ -167,6 +246,7 @@ class _EcranSuiviState extends State<EcranSuivi> {
 
                 const SizedBox(height: 8),
 
+                // Semaine
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
@@ -179,20 +259,35 @@ class _EcranSuiviState extends State<EcranSuivi> {
                         ),
                         const SizedBox(height: 10),
                         SizedBox(
-                          height: 70,
+                          height: 90,
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.end,
-                            children: _semaine.entries.map((e) {
+                            children: _semaine.entries.toList().asMap().entries.map((entry) {
+                              final e = entry.value;
                               final hauteur = e.value / 5;
+                              final jourSemaine = e.key.weekday;
                               return Expanded(
                                 child: Padding(
                                   padding: const EdgeInsetsDirectional.symmetric(horizontal: 3),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: theme.colorScheme.primary,
-                                      borderRadius: const BorderRadius.vertical(top: Radius.circular(5)),
-                                    ),
-                                    height: 70 * hauteur.clamp(0.05, 1.0),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: theme.colorScheme.primary,
+                                          borderRadius: const BorderRadius.vertical(top: Radius.circular(5)),
+                                        ),
+                                        height: 70 * hauteur.clamp(0.05, 1.0),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        _libellesJours[jourSemaine - 1],
+                                        style: theme.textTheme.labelSmall?.copyWith(
+                                          color: couleurs.texteSecondaire,
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               );
@@ -205,6 +300,37 @@ class _EcranSuiviState extends State<EcranSuivi> {
                 ),
               ],
             ),
+    );
+  }
+
+  Widget _navigationJour(ThemeData theme, CouleursManarat couleurs, S s) {
+    final estAuj = _estAujourdhui;
+    final libelleDate = estAuj
+        ? s.suiviAujourdhui
+        : '${_jourSelectionne.day}/${_jourSelectionne.month}/${_jourSelectionne.year}';
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          onPressed: _jourPrecedent,
+          icon: const Icone(Icones.chevronLeft, size: 20),
+        ),
+        Text(
+          libelleDate,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        IconButton(
+          onPressed: estAuj ? null : _jourSuivant,
+          icon: Icone(
+            Icones.chevronRight,
+            size: 20,
+            color: estAuj ? couleurs.texteSecondaire.withValues(alpha: 0.3) : null,
+          ),
+        ),
+      ],
     );
   }
 
@@ -225,19 +351,38 @@ class _ChipPriere extends StatelessWidget {
     required this.lettre,
     required this.accomplie,
     required this.couleurs,
-    required this.auToucher,
+    this.desactive = false,
+    this.auToucher,
   });
 
   final String lettre;
   final bool accomplie;
+  final bool desactive;
   final CouleursManarat couleurs;
-  final VoidCallback auToucher;
+  final VoidCallback? auToucher;
 
   @override
   Widget build(BuildContext context) {
-    final couleurFond = accomplie ? Theme.of(context).colorScheme.primary : Colors.transparent;
-    final couleurTexte = accomplie ? Theme.of(context).colorScheme.onPrimary : Theme.of(context).colorScheme.primary;
-    final bordure = accomplie ? BorderSide.none : BorderSide(color: Theme.of(context).colorScheme.primary, width: 2);
+    final primary = Theme.of(context).colorScheme.primary;
+    final onPrimary = Theme.of(context).colorScheme.onPrimary;
+
+    final Color couleurFond;
+    final Color couleurTexte;
+    final BorderSide bordure;
+
+    if (desactive && !accomplie) {
+      couleurFond = Colors.transparent;
+      couleurTexte = couleurs.texteSecondaire.withValues(alpha: 0.4);
+      bordure = BorderSide(color: couleurs.texteSecondaire.withValues(alpha: 0.2), width: 2);
+    } else if (accomplie) {
+      couleurFond = primary;
+      couleurTexte = onPrimary;
+      bordure = BorderSide.none;
+    } else {
+      couleurFond = Colors.transparent;
+      couleurTexte = primary;
+      bordure = BorderSide(color: primary, width: 2);
+    }
 
     return GestureDetector(
       onTap: auToucher,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
@@ -98,11 +99,11 @@ class EcranProfil extends StatelessWidget {
                 ListTile(
                   leading: Icone(Icones.close, size: 20, color: couleurs.terracotta),
                   title: Text(
-                    s.profilSupprimerCompte,
+                    s.profilEffacerDonnees,
                     style: theme.textTheme.bodyMedium?.copyWith(color: couleurs.terracotta),
                   ),
                   trailing: Icone(Icones.chevronRight, size: 16, color: couleurs.terracotta),
-                  onTap: () {},
+                  onTap: () => _confirmerEffacement(context, s, couleurs),
                 ),
               ],
             ),
@@ -110,6 +111,36 @@ class EcranProfil extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+Future<void> _confirmerEffacement(BuildContext context, S s, CouleursManarat couleurs) async {
+  final confirme = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(s.profilEffacerDonnees),
+      content: Text(s.profilEffacerConfirmation),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: Text(s.annuler),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(true),
+          style: TextButton.styleFrom(foregroundColor: couleurs.terracotta),
+          child: Text(s.profilEffacerBouton),
+        ),
+      ],
+    ),
+  );
+
+  if (confirme == true && context.mounted) {
+    await depotSuivi.effacerToutesDonnees();
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.profilEffacerDonnees)),
+      );
+    }
   }
 }
 

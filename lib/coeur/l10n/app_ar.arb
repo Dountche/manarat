@@ -175,5 +175,16 @@
     "placeholders": { "n": { "type": "int" } }
   },
   "calendrierChangeDateMaghrib": "calendrierChangeDateMaghrib",
-  "calendrierChangeDateMinuit": "calendrierChangeDateMinuit"
+  "calendrierChangeDateMinuit": "calendrierChangeDateMinuit",
+
+  "suiviSerie": "suiviSerie",
+  "suiviSerieJours": "{n} suiviSerieJours",
+  "@suiviSerieJours": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "suiviPrieresEtJeune": "suiviPrieresEtJeune",
+  "profilEffacerDonnees": "profilEffacerDonnees",
+  "profilEffacerConfirmation": "profilEffacerConfirmation",
+  "profilEffacerBouton": "profilEffacerBouton",
+  "suiviPriereFuture": "suiviPriereFuture"
 }

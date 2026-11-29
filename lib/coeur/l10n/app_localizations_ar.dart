@@ -219,7 +219,7 @@ class SAr extends S {
   String get suiviAujourdhui => 'اليوم';
 
   @override
-  String get suiviSerie => 'سلسلة';
+  String get suiviSerie => 'suiviSerie';
 
   @override
   String suiviJours(int n) {
@@ -437,4 +437,24 @@ class SAr extends S {
 
   @override
   String get calendrierChangeDateMinuit => 'calendrierChangeDateMinuit';
+
+  @override
+  String suiviSerieJours(int n) {
+    return '$n suiviSerieJours';
+  }
+
+  @override
+  String get suiviPrieresEtJeune => 'suiviPrieresEtJeune';
+
+  @override
+  String get profilEffacerDonnees => 'profilEffacerDonnees';
+
+  @override
+  String get profilEffacerConfirmation => 'profilEffacerConfirmation';
+
+  @override
+  String get profilEffacerBouton => 'profilEffacerBouton';
+
+  @override
+  String get suiviPriereFuture => 'suiviPriereFuture';
 }
