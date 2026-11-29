@@ -7,6 +7,7 @@ import 'package:manarat/coeur/ui/icone.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:manarat/modules/accueil/services/localisation.dart';
 import 'package:hijri/hijri_calendar.dart';
+import 'package:manarat/modules/priere/ecrans/calendrier_hegirien.dart';
 
 class VueHoraires extends StatefulWidget {
   const VueHoraires({super.key});
@@ -83,7 +84,7 @@ class _CarteCompteARebours extends StatelessWidget {
 
     final maintenant = DateTime.now();
     final hijri = HijriCalendar.fromDate(maintenant);
-    final dateHijri = '${hijri.hDay} ${_nomMoisHijri(hijri.hMonth)} ${hijri.hYear}';
+    final dateHijri = '${hijri.hDay} ${nomMoisHijri(hijri.hMonth)} ${hijri.hYear}';
     final dateGreg = '${maintenant.day}/${maintenant.month}/${maintenant.year}';
 
     return GestureDetector(
@@ -454,11 +455,3 @@ String _formaterHeure(DateTime heure) {
   return '${heure.hour.toString().padLeft(2, '0')}:${heure.minute.toString().padLeft(2, '0')}';
 }
 
-String _nomMoisHijri(int mois) {
-  const noms = [
-    '', 'Muharram', 'Safar', 'Rabi\' al-Awwal', 'Rabi\' al-Thani',
-    'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Sha\'ban',
-    'Ramadan', 'Shawwal', 'Dhul Qi\'dah', 'Dhul Hijjah',
-  ];
-  return (mois >= 1 && mois <= 12) ? noms[mois] : '';
-}

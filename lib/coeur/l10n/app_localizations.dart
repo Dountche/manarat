@@ -854,6 +854,72 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Ajustement ± minutes'**
   String get priereAjustements;
+
+  /// No description provided for @jeuneQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'As-tu jeûné ce jour ?'**
+  String get jeuneQuestion;
+
+  /// No description provided for @jeuneRamadan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ramadan'**
+  String get jeuneRamadan;
+
+  /// No description provided for @jeuneSurerogatoire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Surérogatoire'**
+  String get jeuneSurerogatoire;
+
+  /// No description provided for @jeuneRattrapage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rattrapage'**
+  String get jeuneRattrapage;
+
+  /// No description provided for @jeuneNon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non jeûné'**
+  String get jeuneNon;
+
+  /// No description provided for @jeuneSupprimer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get jeuneSupprimer;
+
+  /// No description provided for @jeuneARattraper.
+  ///
+  /// In fr, this message translates to:
+  /// **'À rattraper'**
+  String get jeuneARattraper;
+
+  /// No description provided for @jeuneDecalageRamadan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décalage début Ramadan'**
+  String get jeuneDecalageRamadan;
+
+  /// No description provided for @jeuneDecalageJour.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} jour'**
+  String jeuneDecalageJour(int n);
+
+  /// No description provided for @calendrierChangeDateMaghrib.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date hégirienne change au Maghrib'**
+  String get calendrierChangeDateMaghrib;
+
+  /// No description provided for @calendrierChangeDateMinuit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date hégirienne change à minuit'**
+  String get calendrierChangeDateMinuit;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

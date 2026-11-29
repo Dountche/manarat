@@ -403,4 +403,39 @@ class SFr extends S {
 
   @override
   String get priereAjustements => 'Ajustement ± minutes';
+
+  @override
+  String get jeuneQuestion => 'As-tu jeûné ce jour ?';
+
+  @override
+  String get jeuneRamadan => 'Ramadan';
+
+  @override
+  String get jeuneSurerogatoire => 'Surérogatoire';
+
+  @override
+  String get jeuneRattrapage => 'Rattrapage';
+
+  @override
+  String get jeuneNon => 'Non jeûné';
+
+  @override
+  String get jeuneSupprimer => 'Supprimer';
+
+  @override
+  String get jeuneARattraper => 'À rattraper';
+
+  @override
+  String get jeuneDecalageRamadan => 'Décalage début Ramadan';
+
+  @override
+  String jeuneDecalageJour(int n) {
+    return '$n jour';
+  }
+
+  @override
+  String get calendrierChangeDateMaghrib => 'Date hégirienne change au Maghrib';
+
+  @override
+  String get calendrierChangeDateMinuit => 'Date hégirienne change à minuit';
 }

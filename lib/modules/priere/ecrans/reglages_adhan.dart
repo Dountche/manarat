@@ -41,6 +41,10 @@ class EcranReglagesAdhan extends StatelessWidget {
               _sectionTitre(theme, s.priereAjustements),
               const SizedBox(height: 8),
               _carteAjustements(s, theme, couleurs),
+              const SizedBox(height: 20),
+              _sectionTitre(theme, s.priereCalendrier),
+              const SizedBox(height: 8),
+              _carteCalendrier(s, theme, couleurs),
               const SizedBox(height: 24),
             ],
           );
@@ -340,6 +344,62 @@ class EcranReglagesAdhan extends StatelessWidget {
             ),
           );
         }).toList(),
+      ),
+    );
+  }
+
+  Widget _carteCalendrier(S s, ThemeData theme, CouleursManarat couleurs) {
+    final decalage = reglages.decalageRamadan;
+    final libelleDecalage = decalage == 0
+        ? '±0'
+        : decalage > 0
+            ? '+${s.jeuneDecalageJour(decalage)}'
+            : s.jeuneDecalageJour(decalage);
+    final maghrib = reglages.dateChangeMaghrib;
+
+    return Card(
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(s.jeuneDecalageRamadan),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.remove, size: 18),
+                  onPressed: decalage > -1
+                      ? () => reglages.changerDecalageRamadan(decalage - 1)
+                      : null,
+                ),
+                SizedBox(
+                  width: 56,
+                  child: Text(
+                    libelleDecalage,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: couleurs.texteSecondaire,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.add, size: 18),
+                  onPressed: decalage < 1
+                      ? () => reglages.changerDecalageRamadan(decalage + 1)
+                      : null,
+                ),
+              ],
+            ),
+          ),
+          SwitchListTile(
+            title: Text(
+              maghrib
+                  ? s.calendrierChangeDateMaghrib
+                  : s.calendrierChangeDateMinuit,
+            ),
+            value: maghrib,
+            onChanged: (val) => reglages.changerDateChangeMaghrib(val),
+          ),
+        ],
       ),
     );
   }

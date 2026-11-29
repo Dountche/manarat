@@ -98,6 +98,31 @@ class DepotSuivi {
     return logs.map((l) => _jourDe(l.date)).toSet();
   }
 
+  Future<int> compteurJeuneParType(String type) async {
+    final logs = await (_bd.select(_bd.journalJeunes)
+          ..where((t) => t.type.equals(type)))
+        .get();
+    return logs.length;
+  }
+
+  Future<Map<DateTime, String>> joursJeuneParMoisAvecType(
+      int annee, int mois) async {
+    final debut = DateTime(annee, mois);
+    final fin = DateTime(annee, mois + 1);
+
+    final logs = await (_bd.select(_bd.journalJeunes)
+          ..where((t) =>
+              t.date.isBiggerOrEqualValue(debut) &
+              t.date.isSmallerThanValue(fin)))
+        .get();
+
+    final resultat = <DateTime, String>{};
+    for (final log in logs) {
+      resultat[_jourDe(log.date)] = log.type;
+    }
+    return resultat;
+  }
+
   // ---------- statistiques
 
   Future<int> serieActuelle() async {

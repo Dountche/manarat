@@ -402,4 +402,39 @@ class SEn extends S {
 
   @override
   String get priereAjustements => 'Manual adjustment ± minutes';
+
+  @override
+  String get jeuneQuestion => 'Did you fast this day?';
+
+  @override
+  String get jeuneRamadan => 'Ramadan';
+
+  @override
+  String get jeuneSurerogatoire => 'Supererogatory';
+
+  @override
+  String get jeuneRattrapage => 'Make-up';
+
+  @override
+  String get jeuneNon => 'Not fasted';
+
+  @override
+  String get jeuneSupprimer => 'Remove';
+
+  @override
+  String get jeuneARattraper => 'To make up';
+
+  @override
+  String get jeuneDecalageRamadan => 'Ramadan start offset';
+
+  @override
+  String jeuneDecalageJour(int n) {
+    return '$n day';
+  }
+
+  @override
+  String get calendrierChangeDateMaghrib => 'Hijri date changes at Maghrib';
+
+  @override
+  String get calendrierChangeDateMinuit => 'Hijri date changes at midnight';
 }

@@ -21,6 +21,12 @@ class DepotReglages extends ChangeNotifier {
     'maghrib': true,
     'isha': true,
   };
+  int _decalageRamadan = 0;
+  bool _dateChangeMaghrib = false;
+
+  int get decalageRamadan => _decalageRamadan;
+  bool get dateChangeMaghrib => _dateChangeMaghrib;
+
   final Map<String, int> _ajustements = {
     'fajr': 0,
     'dhuhr': 0,
@@ -68,6 +74,8 @@ class DepotReglages extends ChangeNotifier {
       _notifPrieres[cle] = map['notif_$cle'] != 'false';
       _ajustements[cle] = int.tryParse(map['ajust_$cle'] ?? '') ?? 0;
     }
+    _decalageRamadan = int.tryParse(map['decalage_ramadan'] ?? '') ?? 0;
+    _dateChangeMaghrib = map['date_change_maghrib'] == 'true';
   }
 
   Future<void> changerTheme(ChoixTheme valeur) async {
@@ -115,6 +123,18 @@ class DepotReglages extends ChangeNotifier {
   Future<void> changerNotifPriere(String cle, bool actif) async {
     _notifPrieres[cle] = actif;
     await _ecrire('notif_$cle', actif.toString());
+    notifyListeners();
+  }
+
+  Future<void> changerDecalageRamadan(int jours) async {
+    _decalageRamadan = jours;
+    await _ecrire('decalage_ramadan', jours.toString());
+    notifyListeners();
+  }
+
+  Future<void> changerDateChangeMaghrib(bool valeur) async {
+    _dateChangeMaghrib = valeur;
+    await _ecrire('date_change_maghrib', valeur.toString());
     notifyListeners();
   }
 

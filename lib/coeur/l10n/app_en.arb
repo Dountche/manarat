@@ -160,5 +160,20 @@
   "priereNotifParPriere": "Per-prayer notification",
   "priereChourouqNote": "Sunrise",
   "priereQiblaNonDisponible": "Compass not available on this device",
-  "priereAjustements": "Manual adjustment ± minutes"
+  "priereAjustements": "Manual adjustment ± minutes",
+
+  "jeuneQuestion": "Did you fast this day?",
+  "jeuneRamadan": "Ramadan",
+  "jeuneSurerogatoire": "Supererogatory",
+  "jeuneRattrapage": "Make-up",
+  "jeuneNon": "Not fasted",
+  "jeuneSupprimer": "Remove",
+  "jeuneARattraper": "To make up",
+  "jeuneDecalageRamadan": "Ramadan start offset",
+  "jeuneDecalageJour": "{n} day",
+  "@jeuneDecalageJour": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "calendrierChangeDateMaghrib": "Hijri date changes at Maghrib",
+  "calendrierChangeDateMinuit": "Hijri date changes at midnight"
 }

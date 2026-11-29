@@ -15,6 +15,9 @@ class EcranSuivi extends StatefulWidget {
 class _EcranSuiviState extends State<EcranSuivi> {
   Map<String, bool> _prieresJour = {};
   Map<DateTime, int> _semaine = {};
+  int _ramadanFait = 0;
+  int _surerogatoireFait = 0;
+  int _rattrapageFait = 0;
   bool _chargement = true;
 
   static const _clesPrieres = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
@@ -39,10 +42,17 @@ class _EcranSuiviState extends State<EcranSuivi> {
       semaine[d] = compteur.values.where((v) => v).length;
     }
 
+    final ramadan = await depotSuivi.compteurJeuneParType('ramadan');
+    final surerogatoire = await depotSuivi.compteurJeuneParType('surerogatoire');
+    final rattrapage = await depotSuivi.compteurJeuneParType('rattrapage');
+
     if (mounted) {
       setState(() {
         _prieresJour = prieres;
         _semaine = semaine;
+        _ramadanFait = ramadan;
+        _surerogatoireFait = surerogatoire;
+        _rattrapageFait = rattrapage;
         _chargement = false;
       });
     }
@@ -53,6 +63,10 @@ class _EcranSuiviState extends State<EcranSuivi> {
     await depotSuivi.basculerPriere(maintenant, cle);
     await _charger();
   }
+
+  // Règle : « à rattraper » = 30 jours de Ramadan − jours Ramadan jeûnés − jours rattrapage faits.
+  // Minimum 0 (pas de dette négative).
+  int get _aRattraper => (30 - _ramadanFait - _rattrapageFait).clamp(0, 30);
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +89,6 @@ class _EcranSuiviState extends State<EcranSuivi> {
           : ListView(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
               children: [
-                // ---------- prières du jour
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
@@ -92,11 +105,14 @@ class _EcranSuiviState extends State<EcranSuivi> {
                           children: List.generate(5, (i) {
                             final cle = _clesPrieres[i];
                             final accomplie = _prieresJour[cle] == true;
-                            return _ChipPriere(
-                              lettre: _abreviations[i],
-                              accomplie: accomplie,
-                              couleurs: couleurs,
-                              auToucher: () => _basculerPriere(cle),
+                            return Semantics(
+                              label: _nomCompletPriere(s, cle),
+                              child: _ChipPriere(
+                                lettre: _abreviations[i],
+                                accomplie: accomplie,
+                                couleurs: couleurs,
+                                auToucher: () => _basculerPriere(cle),
+                              ),
                             );
                           }),
                         ),
@@ -114,7 +130,6 @@ class _EcranSuiviState extends State<EcranSuivi> {
 
                 const SizedBox(height: 8),
 
-                // ---------- jeûne
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
@@ -126,9 +141,25 @@ class _EcranSuiviState extends State<EcranSuivi> {
                           style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 6),
-                        _LigneJeune(label: s.suiviJeuneRamadan, valeur: '0 / 30', theme: theme, couleurs: couleurs),
-                        _LigneJeune(label: s.suiviJeuneSurerogatoires, valeur: '0', theme: theme, couleurs: couleurs),
-                        _LigneJeune(label: s.suiviJeuneARattraper, valeur: '0', theme: theme, couleurs: couleurs, derniere: true),
+                        _LigneJeune(
+                          label: s.suiviJeuneRamadan,
+                          valeur: '$_ramadanFait / 30',
+                          theme: theme,
+                          couleurs: couleurs,
+                        ),
+                        _LigneJeune(
+                          label: s.suiviJeuneSurerogatoires,
+                          valeur: '$_surerogatoireFait',
+                          theme: theme,
+                          couleurs: couleurs,
+                        ),
+                        _LigneJeune(
+                          label: s.jeuneARattraper,
+                          valeur: '$_aRattraper',
+                          theme: theme,
+                          couleurs: couleurs,
+                          derniere: true,
+                        ),
                       ],
                     ),
                   ),
@@ -136,7 +167,6 @@ class _EcranSuiviState extends State<EcranSuivi> {
 
                 const SizedBox(height: 8),
 
-                // ---------- cette semaine
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
@@ -176,6 +206,17 @@ class _EcranSuiviState extends State<EcranSuivi> {
               ],
             ),
     );
+  }
+
+  String _nomCompletPriere(S s, String cle) {
+    return switch (cle) {
+      'fajr' => s.priereFajr,
+      'dhuhr' => s.priereDhuhr,
+      'asr' => s.priereAsr,
+      'maghrib' => s.priereMaghrib,
+      'isha' => s.priereIsha,
+      _ => cle,
+    };
   }
 }
 

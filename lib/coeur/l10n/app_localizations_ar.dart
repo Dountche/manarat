@@ -402,4 +402,39 @@ class SAr extends S {
 
   @override
   String get priereAjustements => 'priereAjustements';
+
+  @override
+  String get jeuneQuestion => 'jeuneQuestion';
+
+  @override
+  String get jeuneRamadan => 'jeuneRamadan';
+
+  @override
+  String get jeuneSurerogatoire => 'jeuneSurerogatoire';
+
+  @override
+  String get jeuneRattrapage => 'jeuneRattrapage';
+
+  @override
+  String get jeuneNon => 'jeuneNon';
+
+  @override
+  String get jeuneSupprimer => 'jeuneSupprimer';
+
+  @override
+  String get jeuneARattraper => 'jeuneARattraper';
+
+  @override
+  String get jeuneDecalageRamadan => 'jeuneDecalageRamadan';
+
+  @override
+  String jeuneDecalageJour(int n) {
+    return '$n jeuneDecalageJour';
+  }
+
+  @override
+  String get calendrierChangeDateMaghrib => 'calendrierChangeDateMaghrib';
+
+  @override
+  String get calendrierChangeDateMinuit => 'calendrierChangeDateMinuit';
 }

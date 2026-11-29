@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hijri/hijri_calendar.dart';
+import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
@@ -13,47 +14,152 @@ class EcranCalendrierHegirien extends StatefulWidget {
 }
 
 class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
-  late HijriCalendar _moisAffiche;
+  late int _anneeAffichee;
+  late int _moisAffiche;
   late HijriCalendar _aujourdhui;
+  Map<DateTime, String> _joursJeunes = {};
 
   @override
   void initState() {
     super.initState();
     _aujourdhui = HijriCalendar.now();
-    _moisAffiche = HijriCalendar()
-      ..hYear = _aujourdhui.hYear
-      ..hMonth = _aujourdhui.hMonth
-      ..hDay = 1;
+    _anneeAffichee = _aujourdhui.hYear;
+    _moisAffiche = _aujourdhui.hMonth;
+    _chargerJeunes();
+  }
+
+  Future<void> _chargerJeunes() async {
+    final gregDebut = HijriCalendar().hijriToGregorian(
+      _anneeAffichee,
+      _moisAffiche,
+      1,
+    );
+    final jours = await depotSuivi.joursJeuneParMoisAvecType(
+      gregDebut.year,
+      gregDebut.month,
+    );
+    if (mounted) {
+      setState(() {
+        _joursJeunes = jours;
+      });
+    }
   }
 
   void _moisPrecedent() {
     setState(() {
-      var mois = _moisAffiche.hMonth - 1;
-      var annee = _moisAffiche.hYear;
-      if (mois < 1) {
-        mois = 12;
-        annee--;
+      _moisAffiche--;
+      if (_moisAffiche < 1) {
+        _moisAffiche = 12;
+        _anneeAffichee--;
       }
-      _moisAffiche = HijriCalendar()
-        ..hYear = annee
-        ..hMonth = mois
-        ..hDay = 1;
     });
+    _chargerJeunes();
   }
 
   void _moisSuivant() {
     setState(() {
-      var mois = _moisAffiche.hMonth + 1;
-      var annee = _moisAffiche.hYear;
-      if (mois > 12) {
-        mois = 1;
-        annee++;
+      _moisAffiche++;
+      if (_moisAffiche > 12) {
+        _moisAffiche = 1;
+        _anneeAffichee++;
       }
-      _moisAffiche = HijriCalendar()
-        ..hYear = annee
-        ..hMonth = mois
-        ..hDay = 1;
     });
+    _chargerJeunes();
+  }
+
+  DateTime _gregPourJourHijri(int jour) {
+    return HijriCalendar().hijriToGregorian(
+      _anneeAffichee,
+      _moisAffiche,
+      jour,
+    );
+  }
+
+  bool _estFutur(int jour) {
+    final dateGreg = _gregPourJourHijri(jour);
+    final maintenant = DateTime.now();
+    return dateGreg.isAfter(DateTime(maintenant.year, maintenant.month, maintenant.day));
+  }
+
+  Future<void> _ouvrirFeuilleJeune(int jour) async {
+    if (_estFutur(jour)) return;
+
+    final s = S.of(context);
+    final dateGreg = _gregPourJourHijri(jour);
+    final jourNorm = DateTime(dateGreg.year, dateGreg.month, dateGreg.day);
+    final typeExistant = _joursJeunes[jourNorm];
+
+    final resultat = await showModalBottomSheet<String>(
+      context: context,
+      builder: (ctx) {
+        final theme = Theme.of(ctx);
+        final couleurs = theme.extension<CouleursManarat>()!;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${s.jeuneQuestion} — $jour ${nomMoisHijri(_moisAffiche)}',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                _ChoixJeune(
+                  label: s.jeuneRamadan,
+                  valeur: 'ramadan',
+                  selectionne: typeExistant == 'ramadan',
+                  couleurs: couleurs,
+                  theme: theme,
+                ),
+                _ChoixJeune(
+                  label: s.jeuneSurerogatoire,
+                  valeur: 'surerogatoire',
+                  selectionne: typeExistant == 'surerogatoire',
+                  couleurs: couleurs,
+                  theme: theme,
+                ),
+                _ChoixJeune(
+                  label: s.jeuneRattrapage,
+                  valeur: 'rattrapage',
+                  selectionne: typeExistant == 'rattrapage',
+                  couleurs: couleurs,
+                  theme: theme,
+                ),
+                if (typeExistant != null) ...[
+                  const Divider(),
+                  _ChoixJeune(
+                    label: s.jeuneSupprimer,
+                    valeur: 'supprimer',
+                    selectionne: false,
+                    couleurs: couleurs,
+                    theme: theme,
+                    estSuppression: true,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+
+    if (resultat == null || !mounted) return;
+
+    if (resultat == 'supprimer') {
+      if (typeExistant != null) {
+        await depotSuivi.basculerJeune(jourNorm, typeExistant);
+      }
+    } else {
+      if (typeExistant != null) {
+        await depotSuivi.basculerJeune(jourNorm, typeExistant);
+      }
+      await depotSuivi.basculerJeune(jourNorm, resultat);
+    }
+    await _chargerJeunes();
   }
 
   @override
@@ -62,9 +168,8 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
     final theme = Theme.of(context);
     final couleurs = theme.extension<CouleursManarat>()!;
 
-    final evenements = _evenementsDuMois(s, _moisAffiche.hMonth);
-    final joursEvenements =
-        evenements.map((e) => e.jour).toSet();
+    final evenements = _evenementsDuMois(s, _moisAffiche);
+    final joursEvenements = evenements.map((e) => e.jour).toSet();
 
     return Scaffold(
       appBar: AppBar(title: Text(s.priereCalendrier)),
@@ -105,25 +210,39 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
   }
 
   Widget _enTeteMois(ThemeData theme, CouleursManarat couleurs) {
-    final nomMois = _nomMoisHijri(_moisAffiche.hMonth);
+    final nom = nomMoisHijri(_moisAffiche);
+    final gregDebut = _gregPourJourHijri(1);
+    final gregDateStr = '${gregDebut.day}/${gregDebut.month}/${gregDebut.year}';
+
     return Row(
       children: [
         IconButton(
           onPressed: _moisPrecedent,
-          icon: Icone(Icones.chevronLeft, size: 20),
+          icon: const Icone(Icones.chevronLeft, size: 20),
         ),
         Expanded(
-          child: Text(
-            '$nomMois ${_moisAffiche.hYear}',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+          child: Column(
+            children: [
+              Text(
+                '$nom $_anneeAffichee',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                gregDateStr,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: couleurs.texteSecondaire,
+                ),
+              ),
+            ],
           ),
         ),
         IconButton(
           onPressed: _moisSuivant,
-          icon: Icone(Icones.chevronRight, size: 20),
+          icon: const Icone(Icones.chevronRight, size: 20),
         ),
       ],
     );
@@ -134,27 +253,16 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
     CouleursManarat couleurs,
     Set<int> joursEvenements,
   ) {
-    final nombreJours = HijriCalendar()
-      ..hYear = _moisAffiche.hYear
-      ..hMonth = _moisAffiche.hMonth
-      ..hDay = 1;
-    final total = nombreJours.lengthOfMonth;
+    final hijri = HijriCalendar();
+    final total = hijri.getDaysInMonth(_anneeAffichee, _moisAffiche);
 
-    final premierJour = HijriCalendar()
-      ..hYear = _moisAffiche.hYear
-      ..hMonth = _moisAffiche.hMonth
-      ..hDay = 1;
-    final dateGreg = premierJour.hijriToGregorian(
-      premierJour.hYear,
-      premierJour.hMonth,
-      1,
-    );
+    final dateGreg = hijri.hijriToGregorian(_anneeAffichee, _moisAffiche, 1);
     final jourSemaine = dateGreg.weekday % 7;
 
-    final estMoisActuel = _moisAffiche.hMonth == _aujourdhui.hMonth &&
-        _moisAffiche.hYear == _aujourdhui.hYear;
+    final estMoisActuel = _moisAffiche == _aujourdhui.hMonth &&
+        _anneeAffichee == _aujourdhui.hYear;
 
-    final libelles = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+    const libelles = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 
     return Column(
       children: [
@@ -187,30 +295,59 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
 
                 final estAujourdhui = estMoisActuel && jour == _aujourdhui.hDay;
                 final estEvenement = joursEvenements.contains(jour);
+                final gregJour = _gregPourJourHijri(jour);
+                final jourNorm = DateTime(gregJour.year, gregJour.month, gregJour.day);
+                final typeJeune = _joursJeunes[jourNorm];
+                final estJeune = typeJeune != null;
+                final futur = _estFutur(jour);
 
                 return Expanded(
-                  child: Container(
-                    height: 40,
-                    margin: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: estAujourdhui
-                          ? theme.colorScheme.primary
-                          : Colors.transparent,
-                      border: estEvenement && !estAujourdhui
-                          ? Border.all(color: couleurs.gold, width: 2)
-                          : null,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '$jour',
-                      style: theme.textTheme.bodyMedium?.copyWith(
+                  child: GestureDetector(
+                    onTap: futur ? null : () => _ouvrirFeuilleJeune(jour),
+                    child: Container(
+                      height: 40,
+                      margin: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
                         color: estAujourdhui
-                            ? theme.colorScheme.onPrimary
-                            : theme.colorScheme.onSurface,
-                        fontWeight: estAujourdhui || estEvenement
-                            ? FontWeight.w700
-                            : FontWeight.w400,
+                            ? theme.colorScheme.primary
+                            : estJeune
+                                ? couleurs.gold.withValues(alpha: 0.2)
+                                : Colors.transparent,
+                        border: estEvenement && !estAujourdhui
+                            ? Border.all(color: couleurs.gold, width: 2)
+                            : null,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      alignment: Alignment.center,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '$jour',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: estAujourdhui
+                                  ? theme.colorScheme.onPrimary
+                                  : futur
+                                      ? couleurs.texteSecondaire.withValues(alpha: 0.5)
+                                      : theme.colorScheme.onSurface,
+                              fontWeight: estAujourdhui || estEvenement
+                                  ? FontWeight.w700
+                                  : FontWeight.w400,
+                              fontSize: 13,
+                            ),
+                          ),
+                          if (estJeune)
+                            Container(
+                              width: 5,
+                              height: 5,
+                              decoration: BoxDecoration(
+                                color: estAujourdhui
+                                    ? theme.colorScheme.onPrimary
+                                    : couleurs.gold,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ),
@@ -248,7 +385,7 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
         ),
         title: Text(e.nom),
         subtitle: Text(
-          '${e.jour} ${_nomMoisHijri(_moisAffiche.hMonth)} ${_moisAffiche.hYear}',
+          '${e.jour} ${nomMoisHijri(_moisAffiche)} $_anneeAffichee',
           style: theme.textTheme.bodySmall?.copyWith(
             color: couleurs.texteSecondaire,
           ),
@@ -259,33 +396,60 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
 
   List<_Evenement> _evenementsDuMois(S s, int mois) {
     return switch (mois) {
-      1 => [_Evenement(1, s.priereEvenementMawlid.replaceAll(' (brouillon)', ''), estBrouillon: true)],
-      3 => [_Evenement(12, s.priereEvenementMawlid, estBrouillon: true)],
-      9 => [_Evenement(1, s.priereEvenementRamadan, estBrouillon: true)],
-      10 => [_Evenement(1, s.priereEvenementAidFitr, estBrouillon: true)],
+      1 => [
+          _Evenement(1, s.priereEvenementMawlid.replaceAll(' (brouillon)', ''),
+              estBrouillon: true),
+          _Evenement(10, s.priereEvenementAchoura, estBrouillon: true),
+        ],
+      3 => [
+          _Evenement(12, s.priereEvenementMawlid, estBrouillon: true),
+        ],
+      9 => [
+          _Evenement(1, s.priereEvenementRamadan, estBrouillon: true),
+        ],
+      10 => [
+          _Evenement(1, s.priereEvenementAidFitr, estBrouillon: true),
+        ],
       12 => [
           _Evenement(10, s.priereEvenementAidAdha, estBrouillon: true),
         ],
       _ => [],
     };
   }
+}
 
-  String _nomMoisHijri(int mois) {
-    const noms = [
-      'Muharram',
-      'Safar',
-      'Rabi\' al-Awwal',
-      'Rabi\' al-Thani',
-      'Jumada al-Ula',
-      'Jumada al-Thani',
-      'Rajab',
-      'Sha\'ban',
-      'Ramadan',
-      'Shawwal',
-      'Dhul Qi\'dah',
-      'Dhul Hijjah',
-    ];
-    return noms[mois - 1];
+class _ChoixJeune extends StatelessWidget {
+  const _ChoixJeune({
+    required this.label,
+    required this.valeur,
+    required this.selectionne,
+    required this.couleurs,
+    required this.theme,
+    this.estSuppression = false,
+  });
+
+  final String label;
+  final String valeur;
+  final bool selectionne;
+  final CouleursManarat couleurs;
+  final ThemeData theme;
+  final bool estSuppression;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(
+        label,
+        style: theme.textTheme.bodyLarge?.copyWith(
+          color: estSuppression ? couleurs.terracotta : null,
+          fontWeight: selectionne ? FontWeight.w700 : FontWeight.w400,
+        ),
+      ),
+      trailing: selectionne
+          ? Icon(Icons.check_circle, color: theme.colorScheme.primary)
+          : null,
+      onTap: () => Navigator.of(context).pop(valeur),
+    );
   }
 }
 
@@ -295,4 +459,22 @@ class _Evenement {
   final bool estBrouillon;
 
   const _Evenement(this.jour, this.nom, {this.estBrouillon = false});
+}
+
+String nomMoisHijri(int mois) {
+  const noms = [
+    'Muharram',
+    'Safar',
+    'Rabi\' al-Awwal',
+    'Rabi\' al-Thani',
+    'Jumada al-Ula',
+    'Jumada al-Thani',
+    'Rajab',
+    'Sha\'ban',
+    'Ramadan',
+    'Shawwal',
+    'Dhul Qi\'dah',
+    'Dhul Hijjah',
+  ];
+  return (mois >= 1 && mois <= 12) ? noms[mois - 1] : '';
 }

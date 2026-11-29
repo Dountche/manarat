@@ -160,5 +160,20 @@
   "priereNotifParPriere": "تنبيه لكل صلاة",
   "priereChourouqNote": "الشروق",
   "priereQiblaNonDisponible": "البوصلة غير متوفّرة على هذا الجهاز",
-  "priereAjustements": "priereAjustements"
+  "priereAjustements": "priereAjustements",
+
+  "jeuneQuestion": "jeuneQuestion",
+  "jeuneRamadan": "jeuneRamadan",
+  "jeuneSurerogatoire": "jeuneSurerogatoire",
+  "jeuneRattrapage": "jeuneRattrapage",
+  "jeuneNon": "jeuneNon",
+  "jeuneSupprimer": "jeuneSupprimer",
+  "jeuneARattraper": "jeuneARattraper",
+  "jeuneDecalageRamadan": "jeuneDecalageRamadan",
+  "jeuneDecalageJour": "{n} jeuneDecalageJour",
+  "@jeuneDecalageJour": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "calendrierChangeDateMaghrib": "calendrierChangeDateMaghrib",
+  "calendrierChangeDateMinuit": "calendrierChangeDateMinuit"
 }
