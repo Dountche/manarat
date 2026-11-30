@@ -87,7 +87,9 @@ class _CarteCompteARebours extends StatelessWidget {
       }
     }
 
-    if (prochaine == null) {
+    final horaires = serviceHoraires.horaires;
+
+    if (horaires == null) {
       return Card(
         color: theme.colorScheme.primary,
         child: Padding(
@@ -103,11 +105,28 @@ class _CarteCompteARebours extends StatelessWidget {
                     ),
                   )
                 : Text(
-                    s.priereToutesPassees,
+                    s.priereLocalisationAuto,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: theme.colorScheme.onPrimary,
                     ),
                   ),
+          ),
+        ),
+      );
+    }
+
+    if (prochaine == null) {
+      return Card(
+        color: theme.colorScheme.primary,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
+          child: Center(
+            child: Text(
+              s.priereToutesPassees,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onPrimary,
+              ),
+            ),
           ),
         ),
       );
@@ -232,18 +251,47 @@ class _ListeHoraires extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final horaires = serviceHoraires.horaires;
+
     if (horaires == null) {
-      if (localisation.chargement) {
-        return Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Center(
-              child: CircularProgressIndicator(color: theme.colorScheme.primary),
-            ),
+      const cles = ['fajr', 'chourouq', 'dhuhr', 'asr', 'maghrib', 'isha'];
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+          child: Column(
+            children: cles.map((cle) {
+              final estChourouq = cle == 'chourouq';
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(
+                  children: [
+                    if (!estChourouq)
+                      _iconeParPriere(cle, false, false),
+                    if (estChourouq) const SizedBox(width: 28),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        estChourouq
+                            ? s.priereChourouqNote
+                            : _nomPriere(s, cle),
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: couleurs.texteSecondaire,
+                          fontStyle: estChourouq ? FontStyle.italic : FontStyle.normal,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '--:--',
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: couleurs.texteSecondaire,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
           ),
-        );
-      }
-      return const SizedBox.shrink();
+        ),
+      );
     }
 
     final prochaine = serviceHoraires.prochaine;
@@ -418,7 +466,36 @@ class _SectionQibla extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pos = localisation.position;
-    if (pos == null) return const SizedBox.shrink();
+    if (pos == null) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              Text(
+                s.priereQibla,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Icone(
+                Icones.qibla,
+                size: 48,
+                color: couleurs.texteSecondaire.withAlpha(100),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                s.priereLocalisationAuto,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: couleurs.texteSecondaire,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     final deg = calculPriere.directionQibla(
       latitude: pos.latitude,
