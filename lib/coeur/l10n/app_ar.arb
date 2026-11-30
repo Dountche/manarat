@@ -187,5 +187,9 @@
   "profilEffacerConfirmation": "profilEffacerConfirmation",
   "profilEffacerBouton": "profilEffacerBouton",
   "suiviPriereFuture": "suiviPriereFuture",
-  "jeuneOui": "jeuneOui"
+  "jeuneOui": "jeuneOui",
+
+  "hadithNiyyahIntro": "hadithNiyyahIntro",
+  "hadithNiyyahTexte": "hadithNiyyahTexte",
+  "hadithNiyyahSource": "hadithNiyyahSource"
 }

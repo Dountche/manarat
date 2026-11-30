@@ -460,4 +460,13 @@ class SAr extends S {
 
   @override
   String get jeuneOui => 'jeuneOui';
+
+  @override
+  String get hadithNiyyahIntro => 'hadithNiyyahIntro';
+
+  @override
+  String get hadithNiyyahTexte => 'hadithNiyyahTexte';
+
+  @override
+  String get hadithNiyyahSource => 'hadithNiyyahSource';
 }

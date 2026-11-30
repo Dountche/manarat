@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
-import 'package:manarat/coeur/ui/etat_bientot_disponible.dart';
 import 'package:manarat/coeur/ui/icone.dart';
 import 'package:manarat/modules/accueil/services/localisation.dart';
 
@@ -43,14 +42,7 @@ class _AccueilState extends State<Accueil> {
                 const SizedBox(height: 12),
                 _GrilleRaccourcis(s: s, couleurs: couleurs, theme: theme),
                 const SizedBox(height: 12),
-                CarteBientotDisponible(
-                  titre: s.accueilHadithDuJour,
-                  sousTitre: 'Bukhârî & Muslim',
-                ),
-                const SizedBox(height: 8),
-                CarteBientotDisponible(
-                  titre: '${s.accueilReprendre} : La purification',
-                ),
+                _CarteHadith(s: s, couleurs: couleurs, theme: theme),
               ],
             );
           },
@@ -74,7 +66,9 @@ class _Entete extends StatelessWidget {
         Expanded(
           child: Text(
             s.accueilSalutation,
-            style: theme.textTheme.titleMedium,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         SizedBox(
@@ -132,38 +126,58 @@ class _CarteHero extends StatelessWidget {
       onTap: () => context.go('/priere'),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           gradient: couleurs.gradientHero,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               s.accueilProchainePriere,
-              style: theme.textTheme.bodySmall?.copyWith(
+              style: theme.textTheme.bodyMedium?.copyWith(
                 color: couleurs.surGradientHero.withValues(alpha: 0.8),
               ),
             ),
             const SizedBox(height: 4),
-            Text(
-              '$nomTexte · $heureTexte',
-              style: TextStyle(
-                fontFamily: 'Fraunces',
-                fontWeight: FontWeight.w700,
-                fontSize: 22,
-                color: couleurs.surGradientHero,
-              ),
-            ),
-            const SizedBox(height: 4),
-            if (texteCompteARebours.isNotEmpty)
+            if (prochaine != null) ...[
               Text(
-                'dans $texteCompteARebours',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: couleurs.surGradientHero.withValues(alpha: 0.8),
+                '$nomTexte · $heureTexte',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  color: couleurs.surGradientHero,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
+              if (texteCompteARebours.isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(
+                  texteCompteARebours,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: couleurs.surGradientHero.withValues(alpha: 0.8),
+                  ),
+                ),
+              ],
+            ] else ...[
+              if (localisation.chargement)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: couleurs.surGradientHero,
+                    ),
+                  ),
+                )
+              else
+                Text(
+                  s.priereLocalisationAuto,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: couleurs.surGradientHero,
+                  ),
+                ),
+            ],
           ],
         ),
       ),
@@ -234,6 +248,66 @@ class _TuileRaccourci extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CarteHadith extends StatelessWidget {
+  const _CarteHadith({
+    required this.s,
+    required this.couleurs,
+    required this.theme,
+  });
+
+  final S s;
+  final CouleursManarat couleurs;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icone(Icones.navQuran, size: 18, color: couleurs.gold),
+                const SizedBox(width: 8),
+                Text(
+                  s.accueilHadithDuJour,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              s.hadithNiyyahIntro,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              s.hadithNiyyahTexte,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                fontStyle: FontStyle.italic,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              s.hadithNiyyahSource,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: couleurs.texteSecondaire,
+              ),
             ),
           ],
         ),

@@ -187,5 +187,9 @@
   "profilEffacerConfirmation": "Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.",
   "profilEffacerBouton": "Effacer",
   "suiviPriereFuture": "Pas encore l'heure",
-  "jeuneOui": "Jeûné"
+  "jeuneOui": "Jeûné",
+
+  "hadithNiyyahIntro": "Le Prophète ﷺ a dit :",
+  "hadithNiyyahTexte": "« Les actes ne valent que par les intentions, et chaque homme n'aura que ce qu'il a eu réellement l'intention de faire. »",
+  "hadithNiyyahSource": "Rapporté par Al-Bukhârî & Muslim — Livre des Révélations, hadith n°1"
 }

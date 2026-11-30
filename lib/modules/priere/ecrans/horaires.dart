@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:manarat/coeur/appli.dart';
@@ -6,8 +8,7 @@ import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:manarat/modules/accueil/services/localisation.dart';
-import 'package:hijri/hijri_calendar.dart';
-import 'package:manarat/modules/priere/ecrans/calendrier_hegirien.dart';
+import 'package:manarat/modules/priere/services/calcul_priere.dart';
 
 class VueHoraires extends StatefulWidget {
   const VueHoraires({super.key});
@@ -42,14 +43,16 @@ class _VueHorairesState extends State<VueHoraires> {
             _EtatLocalisationBandeau(s: s, theme: theme, couleurs: couleurs),
             _ListeHoraires(s: s, theme: theme, couleurs: couleurs),
             const SizedBox(height: 8),
-            _LigneNotifications(s: s, theme: theme, couleurs: couleurs),
-            const SizedBox(height: 4),
             _LigneLieu(
               s: s,
               theme: theme,
               couleurs: couleurs,
               auToucherReglages: () => context.push('/priere/reglages-adhan'),
             ),
+            const SizedBox(height: 24),
+            _SectionQibla(s: s, theme: theme, couleurs: couleurs),
+            const SizedBox(height: 24),
+            _CarteReglagesResume(s: s, theme: theme, couleurs: couleurs),
           ],
         );
       },
@@ -84,91 +87,50 @@ class _CarteCompteARebours extends StatelessWidget {
       }
     }
 
-    final maintenant = DateTime.now();
-    final hijri = HijriCalendar.fromDate(maintenant);
-    final dateHijri = '${hijri.hDay} ${nomMoisHijri(hijri.hMonth)} ${hijri.hYear}';
-    final dateGreg = '${maintenant.day}/${maintenant.month}/${maintenant.year}';
-
-    return GestureDetector(
-      onTap: () => context.push('/priere/calendrier'),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          gradient: couleurs.gradientHero,
-          borderRadius: BorderRadius.circular(16),
+    if (prochaine == null) {
+      return Card(
+        color: theme.colorScheme.primary,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
+          child: Center(
+            child: localisation.chargement
+                ? SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: theme.colorScheme.onPrimary,
+                    ),
+                  )
+                : Text(
+                    s.priereToutesPassees,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: theme.colorScheme.onPrimary,
+                    ),
+                  ),
+          ),
         ),
+      );
+    }
+
+    return Card(
+      color: theme.colorScheme.primary,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (prochaine != null) ...[
-              Text(
-                s.priereProchaineDans(_nomPriere(s, prochaine.cle)),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: couleurs.surGradientHero.withValues(alpha: 0.8),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                texteCompteARebours,
-                style: const TextStyle(
-                  fontFamily: 'Fraunces',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 32,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  Text(
-                    _formaterHeure(prochaine.heure),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: couleurs.surGradientHero.withValues(alpha: 0.8),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icone(
-                    Icones.calendarHijri,
-                    size: 16,
-                    color: couleurs.surGradientHero.withValues(alpha: 0.6),
-                  ),
-                ],
-              ),
-            ] else ...[
-              if (localisation.chargement)
-                Row(
-                  children: [
-                    SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: couleurs.surGradientHero,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      s.priereLocalisationAuto,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: couleurs.surGradientHero,
-                      ),
-                    ),
-                  ],
-                )
-              else
-                Text(
-                  s.priereLocalisationAuto,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: couleurs.surGradientHero,
-                  ),
-                ),
-            ],
-            const SizedBox(height: 8),
             Text(
-              '$dateGreg · $dateHijri',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: couleurs.surGradientHero.withValues(alpha: 0.6),
+              s.priereProchaineDans(_nomPriere(s, prochaine.cle)),
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: theme.colorScheme.onPrimary.withAlpha(200),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              texteCompteARebours,
+              style: theme.textTheme.headlineLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -384,40 +346,6 @@ class _ListeHoraires extends StatelessWidget {
   }
 }
 
-class _LigneNotifications extends StatelessWidget {
-  const _LigneNotifications({
-    required this.s,
-    required this.theme,
-    required this.couleurs,
-  });
-
-  final S s;
-  final ThemeData theme;
-  final CouleursManarat couleurs;
-
-  @override
-  Widget build(BuildContext context) {
-    final actives = reglages.auMoinsUneNotifActive;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 4),
-      child: Row(
-        children: [
-          Icone(Icones.bell, size: 16, color: couleurs.texteSecondaire),
-          const SizedBox(width: 6),
-          Text(
-            actives
-                ? s.priereNotificationsActives
-                : s.priereNotificationsDesactivees,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: couleurs.texteSecondaire,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _LigneLieu extends StatelessWidget {
   const _LigneLieu({
     required this.s,
@@ -473,6 +401,262 @@ class _LigneLieu extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class _SectionQibla extends StatelessWidget {
+  const _SectionQibla({
+    required this.s,
+    required this.theme,
+    required this.couleurs,
+  });
+
+  final S s;
+  final ThemeData theme;
+  final CouleursManarat couleurs;
+
+  @override
+  Widget build(BuildContext context) {
+    final pos = localisation.position;
+    if (pos == null) return const SizedBox.shrink();
+
+    final deg = calculPriere.directionQibla(
+      latitude: pos.latitude,
+      longitude: pos.longitude,
+    );
+    final direction = _directionCardinale(deg);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            Text(
+              s.priereQibla,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: 200,
+              height: 200,
+              child: CustomPaint(
+                painter: _PeintreQiblaInline(
+                  angleQibla: deg,
+                  gold: couleurs.gold,
+                  primary: theme.colorScheme.primary,
+                  secondaire: couleurs.texteSecondaire,
+                  surSurface: theme.colorScheme.onSurface,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              s.priereDirectionQibla(deg.toStringAsFixed(0), direction),
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              s.priereInstructionQibla,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: couleurs.texteSecondaire,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _directionCardinale(double degres) {
+    const directions = ['N', 'N-E', 'E', 'S-E', 'S', 'S-O', 'O', 'N-O'];
+    final index = ((degres + 22.5) % 360 / 45).floor();
+    return directions[index];
+  }
+}
+
+class _PeintreQiblaInline extends CustomPainter {
+  _PeintreQiblaInline({
+    required this.angleQibla,
+    required this.gold,
+    required this.primary,
+    required this.secondaire,
+    required this.surSurface,
+  });
+
+  final double angleQibla;
+  final Color gold;
+  final Color primary;
+  final Color secondaire;
+  final Color surSurface;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = Offset(size.width / 2, size.height / 2);
+    final rayon = size.width / 2 - 8;
+
+    final cerclePaint = Paint()
+      ..color = gold
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+    canvas.drawCircle(centre, rayon, cerclePaint);
+
+    final marquePaint = Paint()
+      ..color = secondaire.withAlpha(120)
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+
+    for (var i = 0; i < 8; i++) {
+      final angle = i * math.pi / 4 - math.pi / 2;
+      final interieur = i % 2 == 0 ? rayon - 12 : rayon - 8;
+      final p1 = Offset(
+        centre.dx + math.cos(angle) * interieur,
+        centre.dy + math.sin(angle) * interieur,
+      );
+      final p2 = Offset(
+        centre.dx + math.cos(angle) * rayon,
+        centre.dy + math.sin(angle) * rayon,
+      );
+      canvas.drawLine(p1, p2, marquePaint);
+    }
+
+    const libelles = ['N', 'E', 'S', 'O'];
+    for (var i = 0; i < 4; i++) {
+      final angle = i * math.pi / 2 - math.pi / 2;
+      final tp = TextPainter(
+        text: TextSpan(
+          text: libelles[i],
+          style: TextStyle(
+            color: secondaire,
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final pos = Offset(
+        centre.dx + math.cos(angle) * (rayon - 22) - tp.width / 2,
+        centre.dy + math.sin(angle) * (rayon - 22) - tp.height / 2,
+      );
+      tp.paint(canvas, pos);
+    }
+
+    final qiblaRad = (angleQibla - 90) * math.pi / 180;
+    final aiguillePaint = Paint()..style = PaintingStyle.fill;
+
+    canvas.save();
+    canvas.translate(centre.dx, centre.dy);
+    canvas.rotate(qiblaRad);
+
+    aiguillePaint.color = gold;
+    final cheminPrincipal = Path()
+      ..moveTo(0, -rayon * 0.7)
+      ..lineTo(10, 0)
+      ..lineTo(-10, 0)
+      ..close();
+    canvas.drawPath(cheminPrincipal, aiguillePaint);
+
+    aiguillePaint.color = primary;
+    final cheminArriere = Path()
+      ..moveTo(0, rayon * 0.7)
+      ..lineTo(8, 0)
+      ..lineTo(-8, 0)
+      ..close();
+    canvas.drawPath(cheminArriere, aiguillePaint);
+
+    canvas.restore();
+
+    final angleMarqueur = qiblaRad;
+    final posMarqueur = Offset(
+      centre.dx + math.cos(angleMarqueur) * (rayon + 2),
+      centre.dy + math.sin(angleMarqueur) * (rayon + 2),
+    );
+    canvas.drawCircle(posMarqueur, 6, Paint()..color = gold);
+
+    final kaabaPaint = Paint()..color = surSurface;
+    final cheminKaaba = Path()
+      ..moveTo(posMarqueur.dx, posMarqueur.dy - 4)
+      ..lineTo(posMarqueur.dx + 3, posMarqueur.dy)
+      ..lineTo(posMarqueur.dx, posMarqueur.dy + 4)
+      ..lineTo(posMarqueur.dx - 3, posMarqueur.dy)
+      ..close();
+    canvas.drawPath(cheminKaaba, kaabaPaint);
+
+    canvas.drawCircle(centre, 5, Paint()..color = gold);
+  }
+
+  @override
+  bool shouldRepaint(_PeintreQiblaInline oldDelegate) =>
+      angleQibla != oldDelegate.angleQibla;
+}
+
+class _CarteReglagesResume extends StatelessWidget {
+  const _CarteReglagesResume({
+    required this.s,
+    required this.theme,
+    required this.couleurs,
+  });
+
+  final S s;
+  final ThemeData theme;
+  final CouleursManarat couleurs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+        child: Column(
+          children: [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(s.priereMethodeCalcul),
+              trailing: Text(
+                _nomMethode(reglages.methodeCalcul),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: couleurs.texteSecondaire,
+                ),
+              ),
+              onTap: () => context.push('/priere/reglages-adhan'),
+            ),
+            Divider(color: couleurs.texteSecondaire.withAlpha(40), height: 1),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(s.priereEcoleAsr),
+              trailing: Text(
+                reglages.ecoleAsr == EcoleAsr.standard
+                    ? s.priereEcoleStandard
+                    : s.priereEcoleHanafi,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: couleurs.texteSecondaire,
+                ),
+              ),
+              onTap: () => context.push('/priere/reglages-adhan'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _nomMethode(MethodeCalcul m) {
+    return switch (m) {
+      MethodeCalcul.ligueIslamiqueMondiale => 'Ligue islamique mondiale',
+      MethodeCalcul.egypte => 'Autorité égyptienne',
+      MethodeCalcul.karachi => 'Université de Karachi',
+      MethodeCalcul.ummAlQura => 'Umm al-Qura (La Mecque)',
+      MethodeCalcul.dubai => 'Dubai',
+      MethodeCalcul.qatar => 'Qatar',
+      MethodeCalcul.koweit => 'Koweït',
+      MethodeCalcul.moonsightingCommittee => 'Moonsighting Committee',
+      MethodeCalcul.singapour => 'Singapour',
+      MethodeCalcul.turquie => 'Turquie (Diyanet)',
+      MethodeCalcul.teheran => 'Institut géophysique de Téhéran',
+      MethodeCalcul.ameriqueNord => 'ISNA (Amérique du Nord)',
+    };
   }
 }
 

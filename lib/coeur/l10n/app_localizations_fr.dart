@@ -462,4 +462,15 @@ class SFr extends S {
 
   @override
   String get jeuneOui => 'Jeûné';
+
+  @override
+  String get hadithNiyyahIntro => 'Le Prophète ﷺ a dit :';
+
+  @override
+  String get hadithNiyyahTexte =>
+      '« Les actes ne valent que par les intentions, et chaque homme n\'aura que ce qu\'il a eu réellement l\'intention de faire. »';
+
+  @override
+  String get hadithNiyyahSource =>
+      'Rapporté par Al-Bukhârî & Muslim — Livre des Révélations, hadith n°1';
 }

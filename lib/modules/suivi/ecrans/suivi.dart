@@ -5,14 +5,34 @@ import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
 
-class EcranSuivi extends StatefulWidget {
+class EcranSuivi extends StatelessWidget {
   const EcranSuivi({super.key});
 
   @override
-  State<EcranSuivi> createState() => _EcranSuiviState();
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () => context.pop(),
+          icon: const Icone(Icones.chevronLeft, size: 24),
+          tooltip: s.precedent,
+        ),
+        title: Text(s.suiviPrieresEtJeune),
+      ),
+      body: const VueSuivi(),
+    );
+  }
 }
 
-class _EcranSuiviState extends State<EcranSuivi> {
+class VueSuivi extends StatefulWidget {
+  const VueSuivi({super.key});
+
+  @override
+  State<VueSuivi> createState() => _VueSuiviState();
+}
+
+class _VueSuiviState extends State<VueSuivi> {
   late DateTime _jourSelectionne;
   Map<String, bool> _prieresJour = {};
   Map<DateTime, int> _semaine = {};
@@ -133,20 +153,13 @@ class _EcranSuiviState extends State<EcranSuivi> {
     final theme = Theme.of(context);
     final fait = _prieresJour.values.where((v) => v).length;
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icone(Icones.chevronLeft, size: 24),
-          tooltip: s.precedent,
-        ),
-        title: Text(s.suiviPrieresEtJeune),
-      ),
-      body: _chargement
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
-              children: [
+    if (_chargement) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    return ListView(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
+      children: [
                 // Navigation jour
                 _navigationJour(theme, couleurs, s),
                 const SizedBox(height: 12),
@@ -312,8 +325,7 @@ class _EcranSuiviState extends State<EcranSuivi> {
                     ),
                   ),
                 ),
-              ],
-            ),
+      ],
     );
   }
 

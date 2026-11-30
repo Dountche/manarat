@@ -461,4 +461,15 @@ class SEn extends S {
 
   @override
   String get jeuneOui => 'Fasted';
+
+  @override
+  String get hadithNiyyahIntro => 'The Prophet ﷺ said:';
+
+  @override
+  String get hadithNiyyahTexte =>
+      '\"Actions are but by intentions, and every person will have only what they intended.\"';
+
+  @override
+  String get hadithNiyyahSource =>
+      'Reported by Al-Bukhārī & Muslim — Book of Revelation, hadith no. 1';
 }

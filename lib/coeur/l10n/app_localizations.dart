@@ -962,6 +962,24 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Jeûné'**
   String get jeuneOui;
+
+  /// No description provided for @hadithNiyyahIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le Prophète ﷺ a dit :'**
+  String get hadithNiyyahIntro;
+
+  /// No description provided for @hadithNiyyahTexte.
+  ///
+  /// In fr, this message translates to:
+  /// **'« Les actes ne valent que par les intentions, et chaque homme n\'aura que ce qu\'il a eu réellement l\'intention de faire. »'**
+  String get hadithNiyyahTexte;
+
+  /// No description provided for @hadithNiyyahSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapporté par Al-Bukhârî & Muslim — Livre des Révélations, hadith n°1'**
+  String get hadithNiyyahSource;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

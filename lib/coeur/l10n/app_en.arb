@@ -187,5 +187,9 @@
   "profilEffacerConfirmation": "All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.",
   "profilEffacerBouton": "Erase",
   "suiviPriereFuture": "Not yet time",
-  "jeuneOui": "Fasted"
+  "jeuneOui": "Fasted",
+
+  "hadithNiyyahIntro": "The Prophet ﷺ said:",
+  "hadithNiyyahTexte": "\"Actions are but by intentions, and every person will have only what they intended.\"",
+  "hadithNiyyahSource": "Reported by Al-Bukhārī & Muslim — Book of Revelation, hadith no. 1"
 }
