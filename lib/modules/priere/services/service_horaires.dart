@@ -64,6 +64,12 @@ class ServiceHoraires extends ChangeNotifier with WidgetsBindingObserver {
     _precedente = _horaires!.precedentePriere(maintenant);
     _majCompteARebours();
     _demarrerTimer();
+
+    serviceNotifications.planifierPrieres(
+      horaires: _horaires!,
+      rappelAvantMinutes: reglages.rappelAvantMinutes,
+    );
+
     notifyListeners();
   }
 

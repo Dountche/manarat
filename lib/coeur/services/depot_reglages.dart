@@ -46,6 +46,7 @@ class DepotReglages extends ChangeNotifier {
   EcoleAsr get ecoleAsr => _ecoleAsr;
   int get rappelAvantMinutes => _rappelAvantMinutes;
   bool notifPriere(String cle) => _notifPrieres[cle] ?? true;
+  bool get auMoinsUneNotifActive => _notifPrieres.values.any((v) => v);
   Map<String, int> get ajustements => Map.unmodifiable(_ajustements);
   int ajustement(String cle) => _ajustements[cle] ?? 0;
 

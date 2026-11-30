@@ -42,6 +42,8 @@ class _VueHorairesState extends State<VueHoraires> {
             _EtatLocalisationBandeau(s: s, theme: theme, couleurs: couleurs),
             _ListeHoraires(s: s, theme: theme, couleurs: couleurs),
             const SizedBox(height: 8),
+            _LigneNotifications(s: s, theme: theme, couleurs: couleurs),
+            const SizedBox(height: 4),
             _LigneLieu(
               s: s,
               theme: theme,
@@ -378,6 +380,40 @@ class _ListeHoraires extends StatelessWidget {
           : passe
               ? couleurs.texteSecondaire
               : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+    );
+  }
+}
+
+class _LigneNotifications extends StatelessWidget {
+  const _LigneNotifications({
+    required this.s,
+    required this.theme,
+    required this.couleurs,
+  });
+
+  final S s;
+  final ThemeData theme;
+  final CouleursManarat couleurs;
+
+  @override
+  Widget build(BuildContext context) {
+    final actives = reglages.auMoinsUneNotifActive;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 4),
+      child: Row(
+        children: [
+          Icone(Icones.bell, size: 16, color: couleurs.texteSecondaire),
+          const SizedBox(width: 6),
+          Text(
+            actives
+                ? s.priereNotificationsActives
+                : s.priereNotificationsDesactivees,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: couleurs.texteSecondaire,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
