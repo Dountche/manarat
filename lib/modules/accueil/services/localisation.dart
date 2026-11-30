@@ -118,10 +118,25 @@ class Localisation extends ChangeNotifier {
         return;
       }
 
+      // Dernière position connue (instantané, peut être null au tout premier lancement)
+      final derniere = await GeolocatorPlatform.instance.getLastKnownPosition();
+      if (derniere != null && _position == null) {
+        _position = DonneesPosition(
+          latitude: derniere.latitude,
+          longitude: derniere.longitude,
+          nomAffiche: '${derniere.latitude.toStringAsFixed(2)}, ${derniere.longitude.toStringAsFixed(2)}',
+          mode: ModeLocalisation.auto,
+          dateFix: DateTime.now(),
+        );
+        _etat = EtatLocalisation.disponible;
+        notifyListeners();
+      }
+
+      // Position fraîche (GPS)
       final pos = await GeolocatorPlatform.instance.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 15),
+          timeLimit: Duration(seconds: 30),
         ),
       );
 
@@ -149,8 +164,13 @@ class Localisation extends ChangeNotifier {
       _erreur = null;
       if (reglages != null) await _persisterPosition(reglages);
     } catch (e) {
-      _etat = EtatLocalisation.echec;
-      _erreur = e.toString();
+      if (_position != null) {
+        _etat = EtatLocalisation.disponible;
+        _erreur = null;
+      } else {
+        _etat = EtatLocalisation.echec;
+        _erreur = e.toString();
+      }
     }
     notifyListeners();
   }
