@@ -186,5 +186,6 @@
   "profilEffacerDonnees": "Effacer mes données locales",
   "profilEffacerConfirmation": "Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.",
   "profilEffacerBouton": "Effacer",
-  "suiviPriereFuture": "Pas encore l'heure"
+  "suiviPriereFuture": "Pas encore l'heure",
+  "jeuneOui": "Jeûné"
 }

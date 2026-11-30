@@ -458,4 +458,7 @@ class SEn extends S {
 
   @override
   String get suiviPriereFuture => 'Not yet time';
+
+  @override
+  String get jeuneOui => 'Fasted';
 }

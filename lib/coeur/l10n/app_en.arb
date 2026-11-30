@@ -186,5 +186,6 @@
   "profilEffacerDonnees": "Erase my local data",
   "profilEffacerConfirmation": "All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.",
   "profilEffacerBouton": "Erase",
-  "suiviPriereFuture": "Not yet time"
+  "suiviPriereFuture": "Not yet time",
+  "jeuneOui": "Fasted"
 }

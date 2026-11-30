@@ -89,6 +89,8 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
     final jourNorm = DateTime(dateGreg.year, dateGreg.month, dateGreg.day);
     final typeExistant = _joursJeunes[jourNorm];
 
+    final estRamadan = _moisAffiche == 9;
+
     final resultat = await showModalBottomSheet<String>(
       context: context,
       builder: (ctx) {
@@ -108,37 +110,49 @@ class _EcranCalendrierHegirienState extends State<EcranCalendrierHegirien> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _ChoixJeune(
-                  label: s.jeuneRamadan,
-                  valeur: 'ramadan',
-                  selectionne: typeExistant == 'ramadan',
-                  couleurs: couleurs,
-                  theme: theme,
-                ),
-                _ChoixJeune(
-                  label: s.jeuneSurerogatoire,
-                  valeur: 'surerogatoire',
-                  selectionne: typeExistant == 'surerogatoire',
-                  couleurs: couleurs,
-                  theme: theme,
-                ),
-                _ChoixJeune(
-                  label: s.jeuneRattrapage,
-                  valeur: 'rattrapage',
-                  selectionne: typeExistant == 'rattrapage',
-                  couleurs: couleurs,
-                  theme: theme,
-                ),
-                if (typeExistant != null) ...[
-                  const Divider(),
+                if (estRamadan) ...[
                   _ChoixJeune(
-                    label: s.jeuneSupprimer,
-                    valeur: 'supprimer',
-                    selectionne: false,
+                    label: s.jeuneOui,
+                    valeur: 'ramadan',
+                    selectionne: typeExistant == 'ramadan',
                     couleurs: couleurs,
                     theme: theme,
-                    estSuppression: true,
                   ),
+                  if (typeExistant != null)
+                    _ChoixJeune(
+                      label: s.jeuneNon,
+                      valeur: 'supprimer',
+                      selectionne: false,
+                      couleurs: couleurs,
+                      theme: theme,
+                      estSuppression: true,
+                    ),
+                ] else ...[
+                  _ChoixJeune(
+                    label: s.jeuneSurerogatoire,
+                    valeur: 'surerogatoire',
+                    selectionne: typeExistant == 'surerogatoire',
+                    couleurs: couleurs,
+                    theme: theme,
+                  ),
+                  _ChoixJeune(
+                    label: s.jeuneRattrapage,
+                    valeur: 'rattrapage',
+                    selectionne: typeExistant == 'rattrapage',
+                    couleurs: couleurs,
+                    theme: theme,
+                  ),
+                  if (typeExistant != null) ...[
+                    const Divider(),
+                    _ChoixJeune(
+                      label: s.jeuneSupprimer,
+                      valeur: 'supprimer',
+                      selectionne: false,
+                      couleurs: couleurs,
+                      theme: theme,
+                      estSuppression: true,
+                    ),
+                  ],
                 ],
               ],
             ),

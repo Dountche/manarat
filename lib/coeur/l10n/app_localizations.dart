@@ -956,6 +956,12 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Pas encore l\'heure'**
   String get suiviPriereFuture;
+
+  /// No description provided for @jeuneOui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeûné'**
+  String get jeuneOui;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

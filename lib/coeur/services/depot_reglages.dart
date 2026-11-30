@@ -23,9 +23,11 @@ class DepotReglages extends ChangeNotifier {
   };
   int _decalageRamadan = 0;
   bool _dateChangeMaghrib = false;
+  DateTime _datePremierLancement = DateTime(2000);
 
   int get decalageRamadan => _decalageRamadan;
   bool get dateChangeMaghrib => _dateChangeMaghrib;
+  DateTime get datePremierLancement => _datePremierLancement;
 
   final Map<String, int> _ajustements = {
     'fajr': 0,
@@ -76,6 +78,18 @@ class DepotReglages extends ChangeNotifier {
     }
     _decalageRamadan = int.tryParse(map['decalage_ramadan'] ?? '') ?? 0;
     _dateChangeMaghrib = map['date_change_maghrib'] == 'true';
+
+    final dateLancementStr = map['date_premier_lancement'];
+    if (dateLancementStr != null) {
+      final p = DateTime.tryParse(dateLancementStr);
+      _datePremierLancement = p != null
+          ? DateTime(p.year, p.month, p.day)
+          : DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+    } else {
+      final n = DateTime.now();
+      _datePremierLancement = DateTime(n.year, n.month, n.day);
+      await _ecrire('date_premier_lancement', _datePremierLancement.toIso8601String());
+    }
   }
 
   Future<void> changerTheme(ChoixTheme valeur) async {

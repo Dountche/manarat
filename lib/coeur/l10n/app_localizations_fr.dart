@@ -459,4 +459,7 @@ class SFr extends S {
 
   @override
   String get suiviPriereFuture => 'Pas encore l\'heure';
+
+  @override
+  String get jeuneOui => 'Jeûné';
 }

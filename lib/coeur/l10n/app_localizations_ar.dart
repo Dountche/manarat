@@ -457,4 +457,7 @@ class SAr extends S {
 
   @override
   String get suiviPriereFuture => 'suiviPriereFuture';
+
+  @override
+  String get jeuneOui => 'jeuneOui';
 }

@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:hijri/hijri_calendar.dart';
 import 'package:manarat/coeur/bd/base.dart';
 
 class DepotSuivi {
@@ -121,6 +122,97 @@ class DepotSuivi {
       resultat[_jourDe(log.date)] = log.type;
     }
     return resultat;
+  }
+
+  // ---------- Ramadan
+
+  static ({DateTime debut, DateTime fin, int longueur}) infoRamadan(
+    DateTime pourDate,
+    int decalage,
+  ) {
+    final hijri = HijriCalendar();
+    hijri.gregorianToHijri(pourDate.year, pourDate.month, pourDate.day);
+    final annee = hijri.hMonth >= 9 ? hijri.hYear : hijri.hYear - 1;
+
+    final h = HijriCalendar();
+    final longueur = h.getDaysInMonth(annee, 9);
+    final debutGreg = h.hijriToGregorian(annee, 9, 1);
+    final finJourGreg = HijriCalendar().hijriToGregorian(annee, 9, longueur);
+
+    final debut = DateTime(debutGreg.year, debutGreg.month, debutGreg.day)
+        .add(Duration(days: decalage));
+    final fin = DateTime(finJourGreg.year, finJourGreg.month, finJourGreg.day)
+        .add(Duration(days: 1 + decalage));
+
+    return (debut: debut, fin: fin, longueur: longueur);
+  }
+
+  Future<Set<DateTime>> _joursJeunesDansPeriode(
+    DateTime debut,
+    DateTime fin,
+  ) async {
+    final logs = await (_bd.select(_bd.journalJeunes)
+          ..where((t) =>
+              t.date.isBiggerOrEqualValue(debut) &
+              t.date.isSmallerThanValue(fin)))
+        .get();
+    return logs.map((l) => _jourDe(l.date)).toSet();
+  }
+
+  Future<int> joursManquesRamadan({
+    required DateTime aujourdhui,
+    required DateTime datePremierLancement,
+    required int decalageRamadan,
+  }) async {
+    final info = infoRamadan(aujourdhui, decalageRamadan);
+
+    if (!info.debut.isBefore(aujourdhui)) return 0;
+    if (!info.fin.isAfter(datePremierLancement)) return 0;
+
+    final joursJeunes = await _joursJeunesDansPeriode(info.debut, info.fin);
+
+    var manques = 0;
+    var jour = info.debut;
+    while (jour.isBefore(info.fin)) {
+      if (!jour.isBefore(datePremierLancement) &&
+          jour.isBefore(aujourdhui) &&
+          !joursJeunes.contains(jour)) {
+        manques++;
+      }
+      jour = jour.add(const Duration(days: 1));
+    }
+    return manques;
+  }
+
+  Future<int> aRattraper({
+    required DateTime aujourdhui,
+    required DateTime datePremierLancement,
+    required int decalageRamadan,
+  }) async {
+    final manques = await joursManquesRamadan(
+      aujourdhui: aujourdhui,
+      datePremierLancement: datePremierLancement,
+      decalageRamadan: decalageRamadan,
+    );
+    final rattrapages = await compteurJeuneParType('rattrapage');
+    return (manques - rattrapages).clamp(0, 999);
+  }
+
+  Future<int> compteurRamadanFait({
+    required DateTime aujourdhui,
+    required int decalageRamadan,
+  }) async {
+    final info = infoRamadan(aujourdhui, decalageRamadan);
+    if (!info.debut.isBefore(aujourdhui)) return 0;
+    final joursJeunes = await _joursJeunesDansPeriode(info.debut, info.fin);
+    return joursJeunes.length;
+  }
+
+  int longueurRamadan({
+    required DateTime aujourdhui,
+    required int decalageRamadan,
+  }) {
+    return infoRamadan(aujourdhui, decalageRamadan).longueur;
   }
 
   // ---------- statistiques

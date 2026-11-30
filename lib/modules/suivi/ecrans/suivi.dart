@@ -17,8 +17,9 @@ class _EcranSuiviState extends State<EcranSuivi> {
   Map<String, bool> _prieresJour = {};
   Map<DateTime, int> _semaine = {};
   int _ramadanFait = 0;
+  int _longueurRamadan = 30;
   int _surerogatoireFait = 0;
-  int _rattrapageFait = 0;
+  int _aRattraper = 0;
   int _serie = 0;
   bool _chargement = true;
 
@@ -70,18 +71,33 @@ class _EcranSuiviState extends State<EcranSuivi> {
       semaine[d] = compteur.values.where((v) => v).length;
     }
 
-    final ramadan = await depotSuivi.compteurJeuneParType('ramadan');
+    final maintenant = DateTime.now();
+    final aujourdhuiNorm = DateTime(maintenant.year, maintenant.month, maintenant.day);
+
+    final ramadanFait = await depotSuivi.compteurRamadanFait(
+      aujourdhui: aujourdhuiNorm,
+      decalageRamadan: reglages.decalageRamadan,
+    );
+    final longueurRamadan = depotSuivi.longueurRamadan(
+      aujourdhui: aujourdhuiNorm,
+      decalageRamadan: reglages.decalageRamadan,
+    );
     final surerogatoire = await depotSuivi.compteurJeuneParType('surerogatoire');
-    final rattrapage = await depotSuivi.compteurJeuneParType('rattrapage');
+    final aRattraper = await depotSuivi.aRattraper(
+      aujourdhui: aujourdhuiNorm,
+      datePremierLancement: reglages.datePremierLancement,
+      decalageRamadan: reglages.decalageRamadan,
+    );
     final serie = await depotSuivi.serieActuelle();
 
     if (mounted) {
       setState(() {
         _prieresJour = prieres;
         _semaine = semaine;
-        _ramadanFait = ramadan;
+        _ramadanFait = ramadanFait;
+        _longueurRamadan = longueurRamadan;
         _surerogatoireFait = surerogatoire;
-        _rattrapageFait = rattrapage;
+        _aRattraper = aRattraper;
         _serie = serie;
         _chargement = false;
       });
@@ -109,8 +125,6 @@ class _EcranSuiviState extends State<EcranSuivi> {
     await depotSuivi.basculerPriere(_jourSelectionne, cle);
     await _charger();
   }
-
-  int get _aRattraper => (30 - _ramadanFait - _rattrapageFait).clamp(0, 30);
 
   @override
   Widget build(BuildContext context) {
@@ -222,7 +236,7 @@ class _EcranSuiviState extends State<EcranSuivi> {
                         const SizedBox(height: 6),
                         _LigneJeune(
                           label: s.suiviJeuneRamadan,
-                          valeur: '$_ramadanFait / 30',
+                          valeur: '$_ramadanFait / $_longueurRamadan',
                           theme: theme,
                           couleurs: couleurs,
                         ),
