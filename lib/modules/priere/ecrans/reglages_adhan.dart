@@ -1,9 +1,46 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
-import 'package:manarat/modules/priere/services/calcul_priere.dart';
+import 'package:manarat/modules/priere/ecrans/selecteurs_calcul.dart';
+import 'package:manarat/modules/priere/services/libelles_priere.dart';
+import 'package:manarat/modules/priere/services/sons_adhan.dart';
+
+const _optionsRappel = [0, 5, 10, 15, 30];
+const _ajustementMax = 30;
+
+/// Demande la permission de notification en contexte ; propose ensuite l'aide
+/// « Fiabilité des notifications » (Xiaomi, etc.).
+Future<void> autoriserNotifications(BuildContext context) async {
+  final s = S.of(context);
+  final messager = ScaffoldMessenger.of(context);
+  final routeur = GoRouter.of(context);
+  final accordee = await serviceNotifications.demanderAutorisation();
+  serviceHoraires.forcerReprogrammation();
+  messager.hideCurrentSnackBar();
+  messager.showSnackBar(
+    accordee
+        ? SnackBar(
+            duration: const Duration(seconds: 8),
+            content: Text(s.notifFiabiliteSuggestion),
+            action: SnackBarAction(
+              label: s.notifFiabiliteVoir,
+              onPressed: () => routeur.push('/priere/fiabilite-notifications'),
+            ),
+          )
+        : SnackBar(
+            duration: const Duration(seconds: 8),
+            content: Text(s.notifRefusees),
+            action: SnackBarAction(
+              label: s.localisationOuvrirReglages,
+              onPressed: localisation.ouvrirReglagesAppli,
+            ),
+          ),
+  );
+}
 
 class EcranReglagesAdhan extends StatelessWidget {
   const EcranReglagesAdhan({super.key});
@@ -17,34 +54,74 @@ class EcranReglagesAdhan extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(s.priereReglagesAdhan)),
       body: ListenableBuilder(
-        listenable: reglages,
+        listenable: Listenable.merge([reglages, serviceNotifications]),
         builder: (context, _) {
           return ListView(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             children: [
-              _sectionTitre(theme, s.priereNotifParPriere),
-              const SizedBox(height: 8),
-              _carteNotifPrieres(s, theme, couleurs),
+              const _CarteEtatNotifications(),
               const SizedBox(height: 20),
-              _sectionTitre(theme, s.priereRappelAvant),
-              const SizedBox(height: 8),
-              _carteRappelAvant(s, theme, couleurs, context),
+              _Titre(s.notifSonAdhan),
+              const _CarteSon(),
               const SizedBox(height: 20),
-              _sectionTitre(theme, s.priereMethodeCalcul),
-              const SizedBox(height: 8),
-              _carteMethode(s, theme, couleurs, context),
+              _Titre(s.priereNotifParPriere),
+              const _CarteNotifPrieres(),
               const SizedBox(height: 20),
-              _sectionTitre(theme, s.priereEcoleAsr),
-              const SizedBox(height: 8),
-              _carteEcole(s, theme, couleurs, context),
+              _Titre(s.priereRappelAvant),
+              const _CarteRappel(),
               const SizedBox(height: 20),
-              _sectionTitre(theme, s.priereAjustements),
-              const SizedBox(height: 8),
-              _carteAjustements(s, theme, couleurs),
+              _Titre(s.priereCalcul),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icone(Icones.settings, size: 20),
+                      title: Text(s.priereMethodeCalcul),
+                      subtitle: Text(
+                        nomMethode(s, reglages.methodeCalcul),
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: couleurs.texteSecondaire),
+                      ),
+                      onTap: () => choisirMethodeCalcul(context),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: const Icone(Icones.mihrab, size: 20),
+                      title: Text(s.priereEcoleAsr),
+                      subtitle: Text(
+                        nomEcoleAsr(s, reglages.ecoleAsr),
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: couleurs.texteSecondaire),
+                      ),
+                      onTap: () => choisirEcoleAsr(context),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 20),
-              _sectionTitre(theme, s.priereCalendrier),
-              const SizedBox(height: 8),
-              _carteCalendrier(s, theme, couleurs),
+              _Titre(s.priereAjustements),
+              const _CarteAjustements(),
+              const SizedBox(height: 20),
+              _Titre(s.priereCalendrier),
+              const _CarteCalendrier(),
+              const SizedBox(height: 20),
+              Card(
+                child: ListTile(
+                  leading: const Icone(Icones.shield, size: 20),
+                  title: Text(s.notifFiabiliteTitre),
+                  trailing: const Icone(Icones.chevronRight, size: 18),
+                  onTap: () => context.push('/priere/fiabilite-notifications'),
+                ),
+              ),
+              if (kDebugMode)
+                Card(
+                  child: ListTile(
+                    leading: const Icone(Icones.report, size: 20),
+                    title: Text(s.notifDiagnostic),
+                    trailing: const Icone(Icones.chevronRight, size: 18),
+                    onTap: () => context.push('/priere/diagnostic-notifications'),
+                  ),
+                ),
               const SizedBox(height: 24),
             ],
           );
@@ -52,372 +129,453 @@ class EcranReglagesAdhan extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _sectionTitre(ThemeData theme, String titre) {
+class _Titre extends StatelessWidget {
+  const _Titre(this.texte);
+
+  final String texte;
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 4),
+      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
       child: Text(
-        titre,
-        style: theme.textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w600,
+        texte,
+        style: Theme.of(context)
+            .textTheme
+            .titleSmall
+            ?.copyWith(fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+/// Les cartes sont `const` : chacune s'abonne elle-même aux réglages, sinon
+/// elle ne serait jamais reconstruite par le builder parent.
+Widget _ecouter(Widget Function(BuildContext) construire) => ListenableBuilder(
+      listenable: Listenable.merge([reglages, serviceNotifications]),
+      builder: (context, _) => construire(context),
+    );
+
+class _CarteEtatNotifications extends StatelessWidget {
+  const _CarteEtatNotifications();
+
+  @override
+  Widget build(BuildContext context) => _ecouter(_contenu);
+
+  Widget _contenu(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+
+    if (!serviceNotifications.disponible) {
+      return Card(
+        child: ListTile(
+          leading: Icone(Icones.info, size: 20, color: couleurs.texteSecondaire),
+          title: Text(s.notifIndisponibles),
         ),
-      ),
-    );
-  }
+      );
+    }
 
-  Widget _carteNotifPrieres(S s, ThemeData theme, CouleursManarat couleurs) {
-    final prieres = [
-      ('fajr', s.priereFajr, Icones.prayerFajr),
-      ('dhuhr', s.priereDhuhr, Icones.prayerDhuhr),
-      ('asr', s.priereAsr, Icones.prayerAsr),
-      ('maghrib', s.priereMaghrib, Icones.prayerMaghrib),
-      ('isha', s.priereIsha, Icones.prayerIsha),
-    ];
-
-    return Card(
-      child: Column(
-        children: prieres.map((p) {
-          final (cle, nom, icone) = p;
-          final actif = reglages.notifPriere(cle);
-          return SwitchListTile(
-            secondary: Icone(icone, size: 20),
-            title: Text(nom),
-            value: actif,
-            onChanged: (val) => reglages.changerNotifPriere(cle, val),
-          );
-        }).toList(),
-      ),
-    );
-  }
-
-  Widget _carteRappelAvant(
-    S s,
-    ThemeData theme,
-    CouleursManarat couleurs,
-    BuildContext context,
-  ) {
-    final minutes = reglages.rappelAvantMinutes;
-    final libelle =
-        minutes > 0 ? s.priereRappelMinutes(minutes) : s.priereAucunRappel;
-
-    return Card(
-      child: ListTile(
-        leading: Icone(Icones.bell, size: 20),
-        title: Text(s.priereRappelAvant),
-        trailing: Text(
-          libelle,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: couleurs.texteSecondaire,
-          ),
-        ),
-        onTap: () => _montrerChoixRappel(context, s, theme),
-      ),
-    );
-  }
-
-  void _montrerChoixRappel(BuildContext context, S s, ThemeData theme) {
-    final options = [0, 5, 10, 15, 20, 30];
-
-    showModalBottomSheet(
-      context: context,
-      builder: (ctx) {
-        return SafeArea(
+    if (!serviceNotifications.autorisees) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  s.priereRappelAvant,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              ...options.map((m) {
-                final estActif = reglages.rappelAvantMinutes == m;
-                return ListTile(
-                  title: Text(
-                    m == 0 ? s.priereAucunRappel : s.priereRappelMinutes(m),
-                  ),
-                  trailing: estActif
-                      ? Icon(Icons.check, color: theme.colorScheme.primary)
-                      : null,
-                  onTap: () {
-                    reglages.changerRappelAvant(m);
-                    Navigator.pop(ctx);
-                  },
-                );
-              }),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _carteMethode(
-    S s,
-    ThemeData theme,
-    CouleursManarat couleurs,
-    BuildContext context,
-  ) {
-    return Card(
-      child: ListTile(
-        leading: Icone(Icones.settings, size: 20),
-        title: Text(s.priereMethodeCalcul),
-        trailing: Text(
-          _nomMethode(reglages.methodeCalcul),
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: couleurs.texteSecondaire,
-          ),
-        ),
-        onTap: () => _montrerChoixMethode(context, s, theme),
-      ),
-    );
-  }
-
-  void _montrerChoixMethode(BuildContext context, S s, ThemeData theme) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) {
-        return DraggableScrollableSheet(
-          initialChildSize: 0.7,
-          maxChildSize: 0.9,
-          minChildSize: 0.4,
-          expand: false,
-          builder: (_, scrollCtrl) {
-            return SafeArea(
-              child: Column(
+              Row(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      s.priereMethodeCalcul,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                  Icone(Icones.bell, size: 22, color: couleurs.gold),
+                  const SizedBox(width: 10),
                   Expanded(
-                    child: ListView(
-                      controller: scrollCtrl,
-                      children: MethodeCalcul.values.map((m) {
-                        final estActif = reglages.methodeCalcul == m;
-                        return ListTile(
-                          title: Text(_nomMethode(m)),
-                          trailing: estActif
-                              ? Icon(Icons.check,
-                                  color: theme.colorScheme.primary)
-                              : null,
-                          onTap: () {
-                            reglages.changerMethodeCalcul(m);
-                            Navigator.pop(ctx);
-                          },
-                        );
-                      }).toList(),
+                    child: Text(
+                      s.notifPermissionTitre,
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                 ],
               ),
-            );
-          },
-        );
-      },
-    );
-  }
-
-  Widget _carteEcole(
-    S s,
-    ThemeData theme,
-    CouleursManarat couleurs,
-    BuildContext context,
-  ) {
-    return Card(
-      child: ListTile(
-        leading: Icone(Icones.mihrab, size: 20),
-        title: Text(s.priereEcoleAsr),
-        trailing: Text(
-          reglages.ecoleAsr == EcoleAsr.standard
-              ? s.priereEcoleStandard
-              : s.priereEcoleHanafi,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: couleurs.texteSecondaire,
-          ),
-        ),
-        onTap: () => _montrerChoixEcole(context, s, theme),
-      ),
-    );
-  }
-
-  void _montrerChoixEcole(BuildContext context, S s, ThemeData theme) {
-    showModalBottomSheet(
-      context: context,
-      builder: (ctx) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  s.priereEcoleAsr,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              ListTile(
-                title:
-                    Text('${s.priereEcoleStandard} (Shafi\'i, Maliki, Hanbali)'),
-                trailing: reglages.ecoleAsr == EcoleAsr.standard
-                    ? Icon(Icons.check, color: theme.colorScheme.primary)
-                    : null,
-                onTap: () {
-                  reglages.changerEcoleAsr(EcoleAsr.standard);
-                  Navigator.pop(ctx);
-                },
-              ),
-              ListTile(
-                title: Text(s.priereEcoleHanafi),
-                trailing: reglages.ecoleAsr == EcoleAsr.hanafi
-                    ? Icon(Icons.check, color: theme.colorScheme.primary)
-                    : null,
-                onTap: () {
-                  reglages.changerEcoleAsr(EcoleAsr.hanafi);
-                  Navigator.pop(ctx);
-                },
-              ),
               const SizedBox(height: 8),
+              Text(s.notifPermissionExplication, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: () => autoriserNotifications(context),
+                child: Text(s.notifAutoriser),
+              ),
             ],
           ),
-        );
-      },
-    );
-  }
-
-  Widget _carteAjustements(S s, ThemeData theme, CouleursManarat couleurs) {
-    final prieres = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-    final noms = {
-      'fajr': s.priereFajr,
-      'dhuhr': s.priereDhuhr,
-      'asr': s.priereAsr,
-      'maghrib': s.priereMaghrib,
-      'isha': s.priereIsha,
-    };
-
-    return Card(
-      child: Column(
-        children: prieres.map((cle) {
-          final val = reglages.ajustement(cle);
-          final libelle = val == 0
-              ? '±0'
-              : val > 0
-                  ? '+$val min'
-                  : '$val min';
-          return ListTile(
-            title: Text(noms[cle] ?? cle),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.remove, size: 18),
-                  onPressed: () => reglages.changerAjustement(cle, val - 1),
-                ),
-                SizedBox(
-                  width: 56,
-                  child: Text(
-                    libelle,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: couleurs.texteSecondaire,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.add, size: 18),
-                  onPressed: () => reglages.changerAjustement(cle, val + 1),
-                ),
-              ],
-            ),
-          );
-        }).toList(),
-      ),
-    );
-  }
-
-  Widget _carteCalendrier(S s, ThemeData theme, CouleursManarat couleurs) {
-    final decalage = reglages.decalageRamadan;
-    final libelleDecalage = decalage == 0
-        ? '±0'
-        : decalage > 0
-            ? '+${s.jeuneDecalageJour(decalage)}'
-            : s.jeuneDecalageJour(decalage);
-    final maghrib = reglages.dateChangeMaghrib;
+        ),
+      );
+    }
 
     return Card(
       child: Column(
         children: [
           ListTile(
-            title: Text(s.jeuneDecalageRamadan),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.remove, size: 18),
-                  onPressed: decalage > -1
-                      ? () => reglages.changerDecalageRamadan(decalage - 1)
-                      : null,
-                ),
-                SizedBox(
-                  width: 56,
-                  child: Text(
-                    libelleDecalage,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: couleurs.texteSecondaire,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.add, size: 18),
-                  onPressed: decalage < 1
-                      ? () => reglages.changerDecalageRamadan(decalage + 1)
-                      : null,
-                ),
-              ],
+            leading: Icone(Icones.checkCircle, size: 22, color: theme.colorScheme.primary),
+            title: Text(
+              reglages.auMoinsUneNotifActive
+                  ? s.priereNotificationsActives
+                  : s.priereNotificationsDesactivees,
+            ),
+            subtitle: Text(
+              serviceNotifications.alarmesExactes ? s.notifModeExact : s.notifModeInexact,
+              style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
             ),
           ),
-          SwitchListTile(
-            title: Text(
-              maghrib
-                  ? s.calendrierChangeDateMaghrib
-                  : s.calendrierChangeDateMinuit,
+          if (!serviceNotifications.alarmesExactes)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(s.notifAlarmesExactesExplication, style: theme.textTheme.bodySmall),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    onPressed: () async {
+                      await serviceNotifications.demanderAlarmesExactes();
+                      serviceHoraires.forcerReprogrammation();
+                    },
+                    child: Text(s.notifAutoriserAlarmes),
+                  ),
+                ],
+              ),
             ),
-            value: maghrib,
-            onChanged: (val) => reglages.changerDateChangeMaghrib(val),
+        ],
+      ),
+    );
+  }
+}
+
+class _CarteSon extends StatelessWidget {
+  const _CarteSon();
+
+  @override
+  Widget build(BuildContext context) => _ecouter(_contenu);
+
+  Widget _contenu(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+    final son = sonAdhanParId(reglages.sonAdhan);
+
+    return Card(
+      child: Column(
+        children: [
+          ListTile(
+            leading: const Icone(Icones.volume, size: 20),
+            title: Text(s.notifSonAdhan),
+            subtitle: Text(
+              nomSonAdhan(s, son),
+              style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+            ),
+            trailing: const Icone(Icones.chevronRight, size: 18),
+            onTap: () => _choisirSon(context),
+          ),
+          const Divider(),
+          ListTile(
+            enabled: serviceNotifications.disponible,
+            leading: const Icone(Icones.play, size: 20),
+            title: Text(s.notifTest),
+            onTap: () => serviceNotifications.envoyerTest(
+              langue: reglages.langue,
+              son: son,
+            ),
           ),
         ],
       ),
     );
   }
 
-  String _nomMethode(MethodeCalcul m) {
-    return switch (m) {
-      MethodeCalcul.ligueIslamiqueMondiale => 'Ligue islamique mondiale',
-      MethodeCalcul.egypte => 'Autorité égyptienne',
-      MethodeCalcul.karachi => 'Université de Karachi',
-      MethodeCalcul.ummAlQura => 'Umm al-Qura (La Mecque)',
-      MethodeCalcul.dubai => 'Dubai',
-      MethodeCalcul.qatar => 'Qatar',
-      MethodeCalcul.koweit => 'Koweït',
-      MethodeCalcul.moonsightingCommittee => 'Moonsighting Committee',
-      MethodeCalcul.singapour => 'Singapour',
-      MethodeCalcul.turquie => 'Turquie (Diyanet)',
-      MethodeCalcul.teheran => 'Institut géophysique de Téhéran',
-      MethodeCalcul.ameriqueNord => 'ISNA (Amérique du Nord)',
-    };
+  Future<void> _choisirSon(BuildContext context) {
+    final s = S.of(context);
+    return showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      builder: (contexteFeuille) {
+        final theme = Theme.of(contexteFeuille);
+        final couleurs = theme.extension<CouleursManarat>()!;
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  s.notifSonAdhan,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ),
+              for (final son in catalogueSonsAdhan)
+                ListTile(
+                  title: Text(nomSonAdhan(s, son)),
+                  selected: reglages.sonAdhan == son.id,
+                  selectedColor: theme.colorScheme.primary,
+                  trailing: reglages.sonAdhan == son.id
+                      ? Icone(Icones.check, size: 20, color: theme.colorScheme.primary)
+                      : null,
+                  onTap: () {
+                    reglages.changerSonAdhan(son.id);
+                    Navigator.of(contexteFeuille).pop();
+                  },
+                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: Text(
+                  s.notifAutresAdhans,
+                  style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
+
+class _CarteNotifPrieres extends StatelessWidget {
+  const _CarteNotifPrieres();
+
+  @override
+  Widget build(BuildContext context) => _ecouter(_contenu);
+
+  Widget _contenu(BuildContext context) {
+    final s = S.of(context);
+    final icones = {
+      'fajr': Icones.prayerFajr,
+      'dhuhr': Icones.prayerDhuhr,
+      'asr': Icones.prayerAsr,
+      'maghrib': Icones.prayerMaghrib,
+      'isha': Icones.prayerIsha,
+    };
+    return Card(
+      child: Column(
+        children: [
+          for (final cle in clesPrieres)
+            SwitchListTile(
+              secondary: Icone(icones[cle]!, size: 20),
+              title: Text(nomPriere(s, cle)),
+              value: reglages.notifPriere(cle),
+              onChanged: (actif) async {
+                await reglages.changerNotifPriere(cle, actif);
+                if (actif &&
+                    serviceNotifications.disponible &&
+                    !serviceNotifications.autorisees &&
+                    context.mounted) {
+                  await autoriserNotifications(context);
+                }
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CarteRappel extends StatelessWidget {
+  const _CarteRappel();
+
+  @override
+  Widget build(BuildContext context) => _ecouter(_contenu);
+
+  Widget _contenu(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+    String libelle(int minutes) =>
+        minutes > 0 ? s.priereRappelMinutes(minutes) : s.priereAucunRappel;
+
+    return Card(
+      child: ListTile(
+        leading: const Icone(Icones.bell, size: 20),
+        title: Text(s.priereRappelAvant),
+        subtitle: Text(
+          libelle(reglages.rappelAvantMinutes),
+          style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+        ),
+        trailing: const Icone(Icones.chevronRight, size: 18),
+        onTap: () => showModalBottomSheet<void>(
+          context: context,
+          useSafeArea: true,
+          builder: (contexteFeuille) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    s.priereRappelAvant,
+                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                for (final minutes in _optionsRappel)
+                  ListTile(
+                    title: Text(libelle(minutes)),
+                    selected: reglages.rappelAvantMinutes == minutes,
+                    selectedColor: theme.colorScheme.primary,
+                    trailing: reglages.rappelAvantMinutes == minutes
+                        ? Icone(Icones.check, size: 20, color: theme.colorScheme.primary)
+                        : null,
+                    onTap: () {
+                      reglages.changerRappelAvant(minutes);
+                      Navigator.of(contexteFeuille).pop();
+                    },
+                  ),
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CarteAjustements extends StatelessWidget {
+  const _CarteAjustements();
+
+  @override
+  Widget build(BuildContext context) => _ecouter(_contenu);
+
+  Widget _contenu(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+    return Card(
+      child: Column(
+        children: [
+          for (final cle in clesPrieres)
+            ListTile(
+              title: Text(nomPriere(s, cle)),
+              trailing: _Compteur(
+                valeur: s.priereAjustementValeur(_signe(reglages.ajustement(cle))),
+                couleur: couleurs.texteSecondaire,
+                style: theme.textTheme.bodyMedium,
+                infobulleMoins: s.ajustementMoins,
+                infobullePlus: s.ajustementPlus,
+                auMoins: reglages.ajustement(cle) > -_ajustementMax
+                    ? () => reglages.changerAjustement(cle, reglages.ajustement(cle) - 1)
+                    : null,
+                auPlus: reglages.ajustement(cle) < _ajustementMax
+                    ? () => reglages.changerAjustement(cle, reglages.ajustement(cle) + 1)
+                    : null,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CarteCalendrier extends StatelessWidget {
+  const _CarteCalendrier();
+
+  @override
+  Widget build(BuildContext context) => _ecouter(_contenu);
+
+  Widget _contenu(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+    final decalage = reglages.decalageRamadan;
+    return Card(
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(s.jeuneDecalageRamadan),
+            subtitle: Text(
+              decalage == 0
+                  ? '±0'
+                  : '${decalage > 0 ? '+' : ''}${s.jeuneDecalageJour(decalage)}',
+              style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+            ),
+            trailing: _Compteur(
+              valeur: null,
+              couleur: couleurs.texteSecondaire,
+              style: theme.textTheme.bodyMedium,
+              infobulleMoins: s.ajustementMoins,
+              infobullePlus: s.ajustementPlus,
+              auMoins: decalage > -1
+                  ? () => reglages.changerDecalageRamadan(decalage - 1)
+                  : null,
+              auPlus: decalage < 1
+                  ? () => reglages.changerDecalageRamadan(decalage + 1)
+                  : null,
+            ),
+          ),
+          const Divider(),
+          SwitchListTile(
+            title: Text(
+              reglages.dateChangeMaghrib
+                  ? s.calendrierChangeDateMaghrib
+                  : s.calendrierChangeDateMinuit,
+            ),
+            value: reglages.dateChangeMaghrib,
+            onChanged: reglages.changerDateChangeMaghrib,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Compteur extends StatelessWidget {
+  const _Compteur({
+    required this.valeur,
+    required this.couleur,
+    required this.style,
+    required this.infobulleMoins,
+    required this.infobullePlus,
+    required this.auMoins,
+    required this.auPlus,
+  });
+
+  /// Null : la valeur est affichée ailleurs (sous-titre).
+  final String? valeur;
+  final Color couleur;
+  final TextStyle? style;
+  final String infobulleMoins;
+  final String infobullePlus;
+  final VoidCallback? auMoins;
+  final VoidCallback? auPlus;
+
+  @override
+  Widget build(BuildContext context) {
+    final texte = valeur;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          tooltip: infobulleMoins,
+          onPressed: auMoins,
+          icon: Text('−', style: style?.copyWith(fontSize: 22, height: 1)),
+        ),
+        if (texte != null)
+          SizedBox(
+            width: 64,
+            child: Text(
+              texte,
+              textAlign: TextAlign.center,
+              style: style?.copyWith(color: couleur),
+            ),
+          ),
+        IconButton(
+          tooltip: infobullePlus,
+          onPressed: auPlus,
+          icon: Text('+', style: style?.copyWith(fontSize: 22, height: 1)),
+        ),
+      ],
+    );
+  }
+}
+
+String _signe(int minutes) => minutes == 0
+    ? '±0'
+    : minutes > 0
+        ? '+$minutes'
+        : '$minutes';

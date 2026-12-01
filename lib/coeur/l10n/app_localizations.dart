@@ -279,6 +279,24 @@ abstract class S {
   /// **'Bientôt disponible'**
   String get bientotDisponible;
 
+  /// No description provided for @bientot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt'**
+  String get bientot;
+
+  /// No description provided for @oui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui'**
+  String get oui;
+
+  /// No description provided for @non.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non'**
+  String get non;
+
   /// No description provided for @coranSourate.
   ///
   /// In fr, this message translates to:
@@ -375,6 +393,36 @@ abstract class S {
   /// **'Isha'**
   String get priereIsha;
 
+  /// No description provided for @priereAbrevFajr.
+  ///
+  /// In fr, this message translates to:
+  /// **'F'**
+  String get priereAbrevFajr;
+
+  /// No description provided for @priereAbrevDhuhr.
+  ///
+  /// In fr, this message translates to:
+  /// **'D'**
+  String get priereAbrevDhuhr;
+
+  /// No description provided for @priereAbrevAsr.
+  ///
+  /// In fr, this message translates to:
+  /// **'A'**
+  String get priereAbrevAsr;
+
+  /// No description provided for @priereAbrevMaghrib.
+  ///
+  /// In fr, this message translates to:
+  /// **'M'**
+  String get priereAbrevMaghrib;
+
+  /// No description provided for @priereAbrevIsha.
+  ///
+  /// In fr, this message translates to:
+  /// **'I'**
+  String get priereAbrevIsha;
+
   /// No description provided for @priereQibla.
   ///
   /// In fr, this message translates to:
@@ -417,6 +465,12 @@ abstract class S {
   /// **'Localisation auto ou manuelle'**
   String get priereLocalisationAuto;
 
+  /// No description provided for @priereCalcul.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calcul des horaires'**
+  String get priereCalcul;
+
   /// No description provided for @priereMethodeCalcul.
   ///
   /// In fr, this message translates to:
@@ -434,6 +488,12 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Standard'**
   String get priereEcoleStandard;
+
+  /// No description provided for @priereEcoleStandardDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Standard (chaféite, malikite, hanbalite)'**
+  String get priereEcoleStandardDetail;
 
   /// No description provided for @priereEcoleHanafi.
   ///
@@ -465,11 +525,443 @@ abstract class S {
   /// **'Oriente ton téléphone à plat'**
   String get priereInstructionQibla;
 
-  /// No description provided for @priereToutesPassees.
+  /// No description provided for @methodeLigueIslamique.
   ///
   /// In fr, this message translates to:
-  /// **'Toutes les prières sont passées'**
-  String get priereToutesPassees;
+  /// **'Ligue islamique mondiale'**
+  String get methodeLigueIslamique;
+
+  /// No description provided for @methodeEgypte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorité égyptienne'**
+  String get methodeEgypte;
+
+  /// No description provided for @methodeKarachi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Université de Karachi'**
+  String get methodeKarachi;
+
+  /// No description provided for @methodeUmmAlQura.
+  ///
+  /// In fr, this message translates to:
+  /// **'Umm al-Qura (La Mecque)'**
+  String get methodeUmmAlQura;
+
+  /// No description provided for @methodeDubai.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dubaï'**
+  String get methodeDubai;
+
+  /// No description provided for @methodeQatar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qatar'**
+  String get methodeQatar;
+
+  /// No description provided for @methodeKoweit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Koweït'**
+  String get methodeKoweit;
+
+  /// No description provided for @methodeMoonsighting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moonsighting Committee'**
+  String get methodeMoonsighting;
+
+  /// No description provided for @methodeSingapour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Singapour'**
+  String get methodeSingapour;
+
+  /// No description provided for @methodeTurquie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Turquie (Diyanet)'**
+  String get methodeTurquie;
+
+  /// No description provided for @methodeTeheran.
+  ///
+  /// In fr, this message translates to:
+  /// **'Institut de géophysique de Téhéran'**
+  String get methodeTeheran;
+
+  /// No description provided for @methodeAmeriqueNord.
+  ///
+  /// In fr, this message translates to:
+  /// **'ISNA (Amérique du Nord)'**
+  String get methodeAmeriqueNord;
+
+  /// No description provided for @moisHegirien1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mouharram'**
+  String get moisHegirien1;
+
+  /// No description provided for @moisHegirien2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Safar'**
+  String get moisHegirien2;
+
+  /// No description provided for @moisHegirien3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rabiʿ al-Awwal'**
+  String get moisHegirien3;
+
+  /// No description provided for @moisHegirien4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rabiʿ ath-Thani'**
+  String get moisHegirien4;
+
+  /// No description provided for @moisHegirien5.
+  ///
+  /// In fr, this message translates to:
+  /// **'Joumada al-Oula'**
+  String get moisHegirien5;
+
+  /// No description provided for @moisHegirien6.
+  ///
+  /// In fr, this message translates to:
+  /// **'Joumada ath-Thania'**
+  String get moisHegirien6;
+
+  /// No description provided for @moisHegirien7.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rajab'**
+  String get moisHegirien7;
+
+  /// No description provided for @moisHegirien8.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaʿbane'**
+  String get moisHegirien8;
+
+  /// No description provided for @moisHegirien9.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ramadan'**
+  String get moisHegirien9;
+
+  /// No description provided for @moisHegirien10.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chawwal'**
+  String get moisHegirien10;
+
+  /// No description provided for @moisHegirien11.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dhoul Qiʿda'**
+  String get moisHegirien11;
+
+  /// No description provided for @moisHegirien12.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dhoul Hijja'**
+  String get moisHegirien12;
+
+  /// No description provided for @dirN.
+  ///
+  /// In fr, this message translates to:
+  /// **'N'**
+  String get dirN;
+
+  /// No description provided for @dirNE.
+  ///
+  /// In fr, this message translates to:
+  /// **'N-E'**
+  String get dirNE;
+
+  /// No description provided for @dirE.
+  ///
+  /// In fr, this message translates to:
+  /// **'E'**
+  String get dirE;
+
+  /// No description provided for @dirSE.
+  ///
+  /// In fr, this message translates to:
+  /// **'S-E'**
+  String get dirSE;
+
+  /// No description provided for @dirS.
+  ///
+  /// In fr, this message translates to:
+  /// **'S'**
+  String get dirS;
+
+  /// No description provided for @dirSO.
+  ///
+  /// In fr, this message translates to:
+  /// **'S-O'**
+  String get dirSO;
+
+  /// No description provided for @dirO.
+  ///
+  /// In fr, this message translates to:
+  /// **'O'**
+  String get dirO;
+
+  /// No description provided for @dirNO.
+  ///
+  /// In fr, this message translates to:
+  /// **'N-O'**
+  String get dirNO;
+
+  /// No description provided for @abrevNord.
+  ///
+  /// In fr, this message translates to:
+  /// **'N'**
+  String get abrevNord;
+
+  /// No description provided for @abrevSud.
+  ///
+  /// In fr, this message translates to:
+  /// **'S'**
+  String get abrevSud;
+
+  /// No description provided for @abrevEst.
+  ///
+  /// In fr, this message translates to:
+  /// **'E'**
+  String get abrevEst;
+
+  /// No description provided for @abrevOuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'O'**
+  String get abrevOuest;
+
+  /// No description provided for @localisationTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta position'**
+  String get localisationTitre;
+
+  /// No description provided for @localisationExplication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manārat a besoin de ta position approximative pour calculer les horaires de prière et la direction de la Qibla. Elle reste sur ton téléphone et n\'est jamais envoyée.'**
+  String get localisationExplication;
+
+  /// No description provided for @localisationAutoriser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser la localisation'**
+  String get localisationAutoriser;
+
+  /// No description provided for @localisationRecherche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche de ta position…'**
+  String get localisationRecherche;
+
+  /// No description provided for @localisationRefusee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as refusé l\'accès à ta position. Autorise-le ou choisis une ville.'**
+  String get localisationRefusee;
+
+  /// No description provided for @localisationBloquee.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accès à ta position est bloqué. Autorise-le dans les réglages du téléphone ou choisis une ville.'**
+  String get localisationBloquee;
+
+  /// No description provided for @localisationOuvrirReglages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get localisationOuvrirReglages;
+
+  /// No description provided for @localisationGpsCoupe.
+  ///
+  /// In fr, this message translates to:
+  /// **'La localisation du téléphone est désactivée. Active-la ou choisis une ville.'**
+  String get localisationGpsCoupe;
+
+  /// No description provided for @localisationActiver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer la localisation'**
+  String get localisationActiver;
+
+  /// No description provided for @localisationEchec.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position introuvable pour le moment. Réessaie ou choisis une ville.'**
+  String get localisationEchec;
+
+  /// No description provided for @localisationChoisirVille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une ville'**
+  String get localisationChoisirVille;
+
+  /// No description provided for @localisationDernierePosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière position connue utilisée.'**
+  String get localisationDernierePosition;
+
+  /// No description provided for @localisationUtiliserMaPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser ma position'**
+  String get localisationUtiliserMaPosition;
+
+  /// No description provided for @localisationRechercherVille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une ville'**
+  String get localisationRechercherVille;
+
+  /// No description provided for @localisationAucuneVille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ville trouvée.'**
+  String get localisationAucuneVille;
+
+  /// No description provided for @localisationRequiseHoraires.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définis ta position pour afficher les horaires'**
+  String get localisationRequiseHoraires;
+
+  /// No description provided for @localisationRequiseQibla.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définis ta position pour connaître la direction de la Qibla.'**
+  String get localisationRequiseQibla;
+
+  /// No description provided for @localisationNonDefinie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position non définie'**
+  String get localisationNonDefinie;
+
+  /// No description provided for @localisationModeAuto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position automatique'**
+  String get localisationModeAuto;
+
+  /// No description provided for @localisationModeManuel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville choisie'**
+  String get localisationModeManuel;
+
+  /// No description provided for @localisationChanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get localisationChanger;
+
+  /// No description provided for @lieuPresDe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Près de {lieu}'**
+  String lieuPresDe(String lieu);
+
+  /// No description provided for @lieuCoordonnees.
+  ///
+  /// In fr, this message translates to:
+  /// **'{lat}° {ns} · {lon}° {eo}'**
+  String lieuCoordonnees(String lat, String ns, String lon, String eo);
+
+  /// No description provided for @qiblaDepuisNord.
+  ///
+  /// In fr, this message translates to:
+  /// **'depuis le nord géographique'**
+  String get qiblaDepuisNord;
+
+  /// No description provided for @qiblaOuvrirBoussole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la boussole'**
+  String get qiblaOuvrirBoussole;
+
+  /// No description provided for @qiblaFaceA.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu es face à la Qibla'**
+  String get qiblaFaceA;
+
+  /// No description provided for @qiblaTournerDroite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tourne de {degres}° vers la droite'**
+  String qiblaTournerDroite(int degres);
+
+  /// No description provided for @qiblaTournerGauche.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tourne de {degres}° vers la gauche'**
+  String qiblaTournerGauche(int degres);
+
+  /// No description provided for @qiblaCalibrer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calibre ta boussole : décris lentement un 8 avec le téléphone, loin des objets métalliques et des appareils électriques.'**
+  String get qiblaCalibrer;
+
+  /// No description provided for @qiblaCommentCalibrer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment calibrer la boussole ?'**
+  String get qiblaCommentCalibrer;
+
+  /// No description provided for @qiblaDirectionStatique.
+  ///
+  /// In fr, this message translates to:
+  /// **'La Qibla est à {degres}° du nord géographique, dans le sens des aiguilles d\'une montre.'**
+  String qiblaDirectionStatique(String degres);
+
+  /// No description provided for @qiblaLectureBoussole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture de la boussole…'**
+  String get qiblaLectureBoussole;
+
+  /// No description provided for @qiblaFiabilite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiabilité : {niveau}'**
+  String qiblaFiabilite(String niveau);
+
+  /// No description provided for @qiblaFiabiliteHaute.
+  ///
+  /// In fr, this message translates to:
+  /// **'élevée'**
+  String get qiblaFiabiliteHaute;
+
+  /// No description provided for @qiblaFiabiliteMoyenne.
+  ///
+  /// In fr, this message translates to:
+  /// **'moyenne'**
+  String get qiblaFiabiliteMoyenne;
+
+  /// No description provided for @qiblaFiabiliteFaible.
+  ///
+  /// In fr, this message translates to:
+  /// **'faible'**
+  String get qiblaFiabiliteFaible;
+
+  /// No description provided for @qiblaFiabiliteInconnue.
+  ///
+  /// In fr, this message translates to:
+  /// **'inconnue'**
+  String get qiblaFiabiliteInconnue;
 
   /// No description provided for @suiviTitre.
   ///
@@ -495,6 +987,12 @@ abstract class S {
   /// **'Appuyer pour marquer le jeûne'**
   String get suiviToucherPourMarquer;
 
+  /// No description provided for @suiviJourAVenir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour à venir'**
+  String get suiviJourAVenir;
+
   /// No description provided for @suiviAujourdhui.
   ///
   /// In fr, this message translates to:
@@ -512,6 +1010,24 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'{n} j'**
   String suiviJours(int n);
+
+  /// No description provided for @suiviPositionRequise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définis ta position pour cocher les prières d\'aujourd\'hui.'**
+  String get suiviPositionRequise;
+
+  /// No description provided for @suiviEvenementsMois.
+  ///
+  /// In fr, this message translates to:
+  /// **'Événements du mois'**
+  String get suiviEvenementsMois;
+
+  /// No description provided for @contenuBrouillon.
+  ///
+  /// In fr, this message translates to:
+  /// **'brouillon'**
+  String get contenuBrouillon;
 
   /// No description provided for @duaThemes.
   ///
@@ -759,34 +1275,40 @@ abstract class S {
   /// **'Les dates hégiriennes sont calculées et peuvent varier de ±1 jour selon l\'observation locale de la lune.'**
   String get priereCalendrierNote;
 
+  /// No description provided for @priereEvenementNouvelAn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel an hégirien'**
+  String get priereEvenementNouvelAn;
+
   /// No description provided for @priereEvenementRamadan.
   ///
   /// In fr, this message translates to:
-  /// **'Ramadan (brouillon)'**
+  /// **'Début du Ramadan'**
   String get priereEvenementRamadan;
 
   /// No description provided for @priereEvenementAidFitr.
   ///
   /// In fr, this message translates to:
-  /// **'Aïd al-Fitr (brouillon)'**
+  /// **'Aïd al-Fitr'**
   String get priereEvenementAidFitr;
 
   /// No description provided for @priereEvenementAidAdha.
   ///
   /// In fr, this message translates to:
-  /// **'Aïd al-Adha (brouillon)'**
+  /// **'Aïd al-Adha'**
   String get priereEvenementAidAdha;
 
   /// No description provided for @priereEvenementAchoura.
   ///
   /// In fr, this message translates to:
-  /// **'Achoura (brouillon)'**
+  /// **'Achoura'**
   String get priereEvenementAchoura;
 
   /// No description provided for @priereEvenementMawlid.
   ///
   /// In fr, this message translates to:
-  /// **'Mawlid (brouillon)'**
+  /// **'Mawlid'**
   String get priereEvenementMawlid;
 
   /// No description provided for @priereMoisPrecedent.
@@ -855,6 +1377,276 @@ abstract class S {
   /// **'Ajustement ± minutes'**
   String get priereAjustements;
 
+  /// No description provided for @priereAjustementValeur.
+  ///
+  /// In fr, this message translates to:
+  /// **'{valeur} min'**
+  String priereAjustementValeur(String valeur);
+
+  /// No description provided for @ajustementMoins.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diminuer'**
+  String get ajustementMoins;
+
+  /// No description provided for @ajustementPlus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Augmenter'**
+  String get ajustementPlus;
+
+  /// No description provided for @notifSonAdhan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son de l\'adhan'**
+  String get notifSonAdhan;
+
+  /// No description provided for @sonAdhanSysteme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son par défaut du téléphone'**
+  String get sonAdhanSysteme;
+
+  /// No description provided for @sonAdhanSilencieux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Silencieux (vibration)'**
+  String get sonAdhanSilencieux;
+
+  /// No description provided for @notifAutresAdhans.
+  ///
+  /// In fr, this message translates to:
+  /// **'D\'autres voix d\'adhan seront ajoutées plus tard.'**
+  String get notifAutresAdhans;
+
+  /// No description provided for @notifTest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer une notification de test'**
+  String get notifTest;
+
+  /// No description provided for @notifTestTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notification de test'**
+  String get notifTestTitre;
+
+  /// No description provided for @notifTestCorps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les notifications d\'adhan fonctionnent sur ce téléphone.'**
+  String get notifTestCorps;
+
+  /// No description provided for @notifTitreAdhan.
+  ///
+  /// In fr, this message translates to:
+  /// **'{priere} · {heure}'**
+  String notifTitreAdhan(String priere, String heure);
+
+  /// No description provided for @notifCorpsAdhan.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est l\'heure de la prière.'**
+  String get notifCorpsAdhan;
+
+  /// No description provided for @notifTitreRappel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{priere} dans {minutes} min'**
+  String notifTitreRappel(String priere, int minutes);
+
+  /// No description provided for @notifCorpsRappel.
+  ///
+  /// In fr, this message translates to:
+  /// **'À {heure}'**
+  String notifCorpsRappel(String heure);
+
+  /// No description provided for @notifCanalAdhan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adhan — {son}'**
+  String notifCanalAdhan(String son);
+
+  /// No description provided for @notifCanalAdhanDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notification à l\'heure de chaque prière'**
+  String get notifCanalAdhanDescription;
+
+  /// No description provided for @notifCanalRappel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels avant la prière'**
+  String get notifCanalRappel;
+
+  /// No description provided for @notifCanalRappelDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel quelques minutes avant chaque prière'**
+  String get notifCanalRappelDescription;
+
+  /// No description provided for @notifIndisponibles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications indisponibles sur cet appareil'**
+  String get notifIndisponibles;
+
+  /// No description provided for @notifNonAutorisees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications non autorisées'**
+  String get notifNonAutorisees;
+
+  /// No description provided for @notifPermissionTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications d\'adhan'**
+  String get notifPermissionTitre;
+
+  /// No description provided for @notifPermissionExplication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorise les notifications pour être prévenu à l\'heure de chaque prière, même téléphone verrouillé.'**
+  String get notifPermissionExplication;
+
+  /// No description provided for @notifAutoriser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser les notifications'**
+  String get notifAutoriser;
+
+  /// No description provided for @notifRefusees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications refusées. Tu peux les autoriser dans les réglages du téléphone.'**
+  String get notifRefusees;
+
+  /// No description provided for @notifModeExact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alarmes exactes : à la minute près'**
+  String get notifModeExact;
+
+  /// No description provided for @notifModeInexact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alarmes exactes non autorisées : la notification peut arriver avec quelques minutes de retard'**
+  String get notifModeInexact;
+
+  /// No description provided for @notifAlarmesExactesExplication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour une notification à la minute près, autorise « Alarmes et rappels » pour Manārat.'**
+  String get notifAlarmesExactesExplication;
+
+  /// No description provided for @notifAutoriserAlarmes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser les alarmes exactes'**
+  String get notifAutoriserAlarmes;
+
+  /// No description provided for @notifFiabiliteTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiabilité des notifications'**
+  String get notifFiabiliteTitre;
+
+  /// No description provided for @notifFiabiliteSuggestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur certains téléphones, l\'économie d\'énergie bloque les notifications programmées.'**
+  String get notifFiabiliteSuggestion;
+
+  /// No description provided for @notifFiabiliteVoir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseils'**
+  String get notifFiabiliteVoir;
+
+  /// No description provided for @notifFiabiliteIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur certains téléphones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), l\'économie d\'énergie supprime les notifications programmées. Pour recevoir l\'adhan à l\'heure :'**
+  String get notifFiabiliteIntro;
+
+  /// No description provided for @notifFiabiliteEtape1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorise le démarrage automatique de Manārat.'**
+  String get notifFiabiliteEtape1;
+
+  /// No description provided for @notifFiabiliteEtape2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Batterie : choisis « Aucune restriction » pour Manārat.'**
+  String get notifFiabiliteEtape2;
+
+  /// No description provided for @notifFiabiliteEtape3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouille Manārat dans les applis récentes (icône de cadenas).'**
+  String get notifFiabiliteEtape3;
+
+  /// No description provided for @notifFiabiliteOuvrir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages de l\'appli'**
+  String get notifFiabiliteOuvrir;
+
+  /// No description provided for @notifFiabiliteNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom exact de ces réglages varie selon le téléphone. Le démarrage automatique se trouve souvent dans l\'appli Sécurité.'**
+  String get notifFiabiliteNote;
+
+  /// No description provided for @notifDiagnostic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diagnostic des notifications'**
+  String get notifDiagnostic;
+
+  /// No description provided for @notifDiagDisponible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications disponibles'**
+  String get notifDiagDisponible;
+
+  /// No description provided for @notifDiagAutorisees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications autorisées'**
+  String get notifDiagAutorisees;
+
+  /// No description provided for @notifDiagExactes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alarmes exactes'**
+  String get notifDiagExactes;
+
+  /// No description provided for @notifDiagEnAttente.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =0{Aucune notification en attente sur l\'appareil} =1{1 notification en attente sur l\'appareil} other{{n} notifications en attente sur l\'appareil}}'**
+  String notifDiagEnAttente(int n);
+
+  /// No description provided for @notifDiagDerniere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière programmation : {date}'**
+  String notifDiagDerniere(String date);
+
+  /// No description provided for @notifPlanifieesNombre.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =0{Aucune notification programmée} =1{1 notification programmée} other{{n} notifications programmées}}'**
+  String notifPlanifieesNombre(int n);
+
+  /// No description provided for @notifAucunePlanifiee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification programmée.'**
+  String get notifAucunePlanifiee;
+
   /// No description provided for @jeuneQuestion.
   ///
   /// In fr, this message translates to:
@@ -884,6 +1676,12 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Non jeûné'**
   String get jeuneNon;
+
+  /// No description provided for @jeuneOui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeûné'**
+  String get jeuneOui;
 
   /// No description provided for @jeuneSupprimer.
   ///
@@ -933,6 +1731,12 @@ abstract class S {
   /// **'Suivi du jeûne et des prières'**
   String get suiviPrieresEtJeune;
 
+  /// No description provided for @suiviPriereFuture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore l\'heure'**
+  String get suiviPriereFuture;
+
   /// No description provided for @profilEffacerDonnees.
   ///
   /// In fr, this message translates to:
@@ -950,18 +1754,6 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Effacer'**
   String get profilEffacerBouton;
-
-  /// No description provided for @suiviPriereFuture.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pas encore l\'heure'**
-  String get suiviPriereFuture;
-
-  /// No description provided for @jeuneOui.
-  ///
-  /// In fr, this message translates to:
-  /// **'Jeûné'**
-  String get jeuneOui;
 
   /// No description provided for @hadithNiyyahIntro.
   ///

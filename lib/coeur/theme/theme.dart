@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ui/icone.dart';
 import 'couleurs.dart';
 import 'couleurs_coran.dart';
 import 'typographie.dart';
@@ -53,6 +54,11 @@ class ThemeManarat {
       textTheme: text,
       scaffoldBackgroundColor: p.fond,
       extensions: [CouleursManarat.depuisPalette(p), couleursCoran],
+
+      // Bouton retour des barres de titre : icône du catalogue, pas Material.
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => const Icone(Icones.navBack, size: 24),
+      ),
 
       appBarTheme: AppBarTheme(
         backgroundColor: p.fond,

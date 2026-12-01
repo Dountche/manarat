@@ -1,12 +1,17 @@
 import 'dart:async';
-import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
+import 'package:manarat/modules/accueil/ecrans/localisation_ui.dart';
+import 'package:manarat/modules/priere/ecrans/cadran_qibla.dart';
+import 'package:manarat/modules/priere/services/boussole.dart';
+import 'package:manarat/modules/priere/services/libelles_priere.dart';
 
 class EcranQibla extends StatefulWidget {
   const EcranQibla({super.key});
@@ -15,306 +20,348 @@ class EcranQibla extends StatefulWidget {
   State<EcranQibla> createState() => _EcranQiblaState();
 }
 
-class _EcranQiblaState extends State<EcranQibla> {
-  double? _capAppareil;
-  double? _bearingQibla;
+class _EcranQiblaState extends State<EcranQibla> with WidgetsBindingObserver {
+  final _lissage = LissageCirculaire();
   StreamSubscription<CompassEvent>? _abonnement;
-  bool _boussoleDisponible = true;
+  Timer? _surveillance;
+
+  double? _cap;
+  double? _precision;
+  double _declinaison = 0;
+  (double, double)? _positionDeclinaison;
+  int _secondesSansEvenement = 0;
+  bool _aRecuDesDonnees = false;
+  int _relancesSansDonnees = 0;
+  bool _boussoleIndisponible = false;
+  bool _aligne = false;
 
   @override
   void initState() {
     super.initState();
-    _calculerBearing();
-    localisation.addListener(_calculerBearing);
-    _ecouterBoussole();
+    WidgetsBinding.instance.addObserver(this);
+    localisation.addListener(_surPosition);
+    _surPosition();
+    _ecouter();
+    _surveillance =
+        Timer.periodic(const Duration(seconds: 1), (_) => _surveillerFlux());
   }
 
   @override
   void dispose() {
-    localisation.removeListener(_calculerBearing);
+    WidgetsBinding.instance.removeObserver(this);
+    localisation.removeListener(_surPosition);
+    _surveillance?.cancel();
     _abonnement?.cancel();
     super.dispose();
   }
 
-  void _calculerBearing() {
-    final pos = localisation.position;
-    if (pos == null) return;
-    setState(() {
-      _bearingQibla = calculPriere.directionQibla(
-        latitude: pos.latitude,
-        longitude: pos.longitude,
-      );
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState etat) {
+    if (etat == AppLifecycleState.resumed) {
+      _lissage.reinitialiser();
+      _relancer();
+    } else if (etat == AppLifecycleState.paused) {
+      _abonnement?.cancel();
+      _abonnement = null;
+    }
+  }
+
+  double? get _directionQibla {
+    final position = localisation.position;
+    if (position == null) return null;
+    return calculPriere.directionQibla(
+      latitude: position.latitude,
+      longitude: position.longitude,
+    );
+  }
+
+  void _surPosition() {
+    final position = localisation.position;
+    if (position == null) return;
+    final cle = (position.latitude, position.longitude);
+    if (_positionDeclinaison == cle) return;
+    _positionDeclinaison = cle;
+    declinaisonMagnetique(position.latitude, position.longitude).then((d) {
+      if (mounted) setState(() => _declinaison = d);
     });
   }
 
-  void _ecouterBoussole() {
-    _abonnement = FlutterCompass.events?.listen(
-      (event) {
-        if (mounted && event.heading != null) {
-          setState(() => _capAppareil = event.heading);
-        }
-      },
-      onError: (_) {
-        if (mounted) setState(() => _boussoleDisponible = false);
+  void _ecouter() {
+    _secondesSansEvenement = 0;
+    final flux = FlutterCompass.events;
+    if (flux == null) {
+      _boussoleIndisponible = true;
+      return;
+    }
+    _abonnement = flux.listen(
+      _surEvenement,
+      onError: (Object erreur) {
+        debugPrint('Boussole : $erreur');
+        if (mounted) setState(() => _boussoleIndisponible = true);
       },
     );
-    if (_abonnement == null) {
-      _boussoleDisponible = false;
+  }
+
+  void _relancer() {
+    _abonnement?.cancel();
+    _abonnement = null;
+    _ecouter();
+    if (mounted) setState(() {});
+  }
+
+  /// Appelée chaque seconde. La flèche ne doit jamais se figer : flux muet,
+  /// on se réabonne ; aucun cap reçu malgré une relance, direction statique.
+  void _surveillerFlux() {
+    if (!mounted) return;
+    _secondesSansEvenement++;
+    if (!_aRecuDesDonnees) {
+      if (_secondesSansEvenement < 4) return;
+      if (_relancesSansDonnees < 1) {
+        _relancesSansDonnees++;
+        _relancer();
+      } else if (!_boussoleIndisponible) {
+        setState(() => _boussoleIndisponible = true);
+      }
+    } else if (_secondesSansEvenement >= 6) {
+      _relancer();
     }
   }
+
+  void _surEvenement(CompassEvent evenement) {
+    final brut = evenement.heading;
+    if (brut == null || brut.isNaN) return;
+    // iOS envoie un cap vrai, négatif quand il est invalide.
+    if (defaultTargetPlatform == TargetPlatform.iOS && brut < 0) return;
+
+    final cap = _lissage.ajouter(normaliserDegres(brut + _declinaison));
+    _secondesSansEvenement = 0;
+    _aRecuDesDonnees = true;
+    _relancesSansDonnees = 0;
+
+    var aligne = false;
+    final direction = _directionQibla;
+    if (direction != null) {
+      final ecart = ecartAngulaire(cap, direction).abs();
+      aligne = _aligne
+          ? ecart <= seuilDesalignementDegres
+          : ecart <= seuilAlignementDegres;
+      if (aligne && !_aligne) HapticFeedback.lightImpact();
+    }
+    if (!mounted) return;
+    setState(() {
+      _cap = cap;
+      _precision = evenement.accuracy;
+      _aligne = aligne;
+      _boussoleIndisponible = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(s.priereQibla)),
+      body: SafeArea(
+        child: ListenableBuilder(
+          listenable: localisation,
+          builder: (context, _) {
+            final direction = _directionQibla;
+            if (direction == null) {
+              return const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Card(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
+                      child: ContenuLocalisation(),
+                    ),
+                  ),
+                ),
+              );
+            }
+            return _contenu(context, direction);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _contenu(BuildContext context, double direction) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+    final cap = _cap;
+    final enDirect = !_boussoleIndisponible && cap != null;
+    final fiabilite = fiabiliteBoussole(_precision);
+    final libelleDirection =
+        s.priereDirectionQibla(direction.toStringAsFixed(0), directionCardinale(s, direction));
+
+    final String consigne;
+    if (!enDirect) {
+      consigne = libelleDirection;
+    } else if (_aligne) {
+      consigne = s.qiblaFaceA;
+    } else {
+      final ecart = ecartAngulaire(cap, direction);
+      consigne = ecart > 0
+          ? s.qiblaTournerDroite(ecart.round())
+          : s.qiblaTournerGauche((-ecart).round());
+    }
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+      children: [
+        if (enDirect && fiabilite == FiabiliteBoussole.faible)
+          _Bandeau(
+            texte: s.qiblaCalibrer,
+            couleur: couleurs.terracotta,
+          ),
+        const SizedBox(height: 8),
+        Center(
+          child: CadranQibla(
+            directionQibla: direction,
+            cap: enDirect ? cap : 0,
+            repereFixe: enDirect,
+            aligne: enDirect && _aligne,
+            taille: 280,
+          ),
+        ),
+        const SizedBox(height: 24),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            consigne,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: enDirect && _aligne ? theme.colorScheme.primary : null,
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        if (enDirect)
+          Text(
+            '$libelleDirection · ${s.qiblaDepuisNord}',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(color: couleurs.texteSecondaire),
+          ),
+        const SizedBox(height: 16),
+        if (enDirect)
+          _LigneFiabilite(fiabilite: fiabilite)
+        else if (_boussoleIndisponible)
+          _Bandeau(
+            texte: '${s.priereQiblaNonDisponible}\n${s.qiblaDirectionStatique(direction.toStringAsFixed(0))}',
+            couleur: couleurs.texteOr,
+          )
+        else
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(strokeWidth: 2, color: couleurs.gold),
+              ),
+              const SizedBox(width: 10),
+              Text(s.qiblaLectureBoussole, style: theme.textTheme.bodyMedium),
+            ],
+          ),
+        const SizedBox(height: 16),
+        Text(
+          s.priereInstructionQibla,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+        ),
+        Center(
+          child: TextButton(
+            onPressed: () => _expliquerCalibration(context),
+            child: Text(s.qiblaCommentCalibrer),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _expliquerCalibration(BuildContext context) {
+    final s = S.of(context);
+    return showDialog<void>(
+      context: context,
+      builder: (contexteDialogue) => AlertDialog(
+        title: Text(s.qiblaCommentCalibrer),
+        content: Text(s.qiblaCalibrer),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(contexteDialogue).pop(),
+            child: Text(s.fermer),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Bandeau extends StatelessWidget {
+  const _Bandeau({required this.texte, required this.couleur});
+
+  final String texte;
+  final Color couleur;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: couleur.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icone(Icones.info, size: 18, color: couleur),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              texte,
+              style: theme.textTheme.bodySmall?.copyWith(color: couleur, height: 1.4),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LigneFiabilite extends StatelessWidget {
+  const _LigneFiabilite({required this.fiabilite});
+
+  final FiabiliteBoussole fiabilite;
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final theme = Theme.of(context);
     final couleurs = theme.extension<CouleursManarat>()!;
-
-    return Scaffold(
-      appBar: AppBar(title: Text(s.priereQibla)),
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (_bearingQibla != null) ...[
-                  SizedBox(
-                    width: 280,
-                    height: 280,
-                    child: CustomPaint(
-                      painter: _PeintreQibla(
-                        angleQibla: _bearingQibla!,
-                        capAppareil: _capAppareil ?? 0,
-                        boussoleActive: _boussoleDisponible &&
-                            _capAppareil != null,
-                        gold: couleurs.gold,
-                        primary: theme.colorScheme.primary,
-                        secondaire: couleurs.texteSecondaire,
-                        surSurface: theme.colorScheme.onSurface,
-                        fond: theme.colorScheme.surface,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    s.priereDirectionQibla(
-                      _bearingQibla!.toStringAsFixed(0),
-                      _directionCardinale(_bearingQibla!),
-                    ),
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    s.priereInstructionQibla,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: couleurs.texteSecondaire,
-                    ),
-                  ),
-                  if (!_boussoleDisponible) ...[
-                    const SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                        color: couleurs.terracotta.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icone(
-                            Icones.info,
-                            size: 18,
-                            color: couleurs.terracotta,
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              s.priereQiblaNonDisponible,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: couleurs.terracotta,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ] else ...[
-                  Icone(Icones.qibla, size: 64, color: couleurs.gold),
-                  const SizedBox(height: 16),
-                  Text(
-                    s.priereQibla,
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 8),
-                  if (localisation.chargement)
-                    CircularProgressIndicator(
-                      color: theme.colorScheme.primary,
-                    )
-                  else
-                    Text(
-                      s.priereInstructionQibla,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: couleurs.texteSecondaire,
-                      ),
-                    ),
-                ],
-              ],
-            ),
-          ),
+    final (libelle, couleur) = switch (fiabilite) {
+      FiabiliteBoussole.haute => (s.qiblaFiabiliteHaute, theme.colorScheme.primary),
+      FiabiliteBoussole.moyenne => (s.qiblaFiabiliteMoyenne, couleurs.texteOr),
+      FiabiliteBoussole.faible => (s.qiblaFiabiliteFaible, couleurs.terracotta),
+      FiabiliteBoussole.inconnue => (s.qiblaFiabiliteInconnue, couleurs.texteSecondaire),
+    };
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: couleur, shape: BoxShape.circle),
         ),
-      ),
+        const SizedBox(width: 8),
+        Text(
+          s.qiblaFiabilite(libelle),
+          style: theme.textTheme.bodyMedium?.copyWith(color: couleur, fontWeight: FontWeight.w600),
+        ),
+      ],
     );
   }
-
-  String _directionCardinale(double degres) {
-    const directions = ['N', 'N-E', 'E', 'S-E', 'S', 'S-O', 'O', 'N-O'];
-    final index = ((degres + 22.5) % 360 / 45).floor();
-    return directions[index];
-  }
-}
-
-class _PeintreQibla extends CustomPainter {
-  _PeintreQibla({
-    required this.angleQibla,
-    required this.capAppareil,
-    required this.boussoleActive,
-    required this.gold,
-    required this.primary,
-    required this.secondaire,
-    required this.surSurface,
-    required this.fond,
-  });
-
-  final double angleQibla;
-  final double capAppareil;
-  final bool boussoleActive;
-  final Color gold;
-  final Color primary;
-  final Color secondaire;
-  final Color surSurface;
-  final Color fond;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centre = Offset(size.width / 2, size.height / 2);
-    final rayon = size.width / 2 - 12;
-
-    final rotationBase = boussoleActive ? -capAppareil * math.pi / 180 : 0.0;
-
-    canvas.save();
-    canvas.translate(centre.dx, centre.dy);
-    canvas.rotate(rotationBase);
-
-    // Cercle extérieur
-    final cerclePaint = Paint()
-      ..color = gold
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3;
-    canvas.drawCircle(Offset.zero, rayon, cerclePaint);
-
-    // Marques cardinales
-    final marquePaint = Paint()
-      ..color = secondaire.withAlpha(120)
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
-
-    for (var i = 0; i < 8; i++) {
-      final angle = i * math.pi / 4 - math.pi / 2;
-      final interieur = i % 2 == 0 ? rayon - 14 : rayon - 9;
-      final p1 = Offset(
-        math.cos(angle) * interieur,
-        math.sin(angle) * interieur,
-      );
-      final p2 = Offset(
-        math.cos(angle) * rayon,
-        math.sin(angle) * rayon,
-      );
-      canvas.drawLine(p1, p2, marquePaint);
-    }
-
-    // Libellés N E S O
-    const libelles = ['N', 'E', 'S', 'O'];
-    for (var i = 0; i < 4; i++) {
-      final angle = i * math.pi / 2 - math.pi / 2;
-      final estNord = i == 0;
-      final tp = TextPainter(
-        text: TextSpan(
-          text: libelles[i],
-          style: TextStyle(
-            color: estNord ? primary : secondaire,
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      final pos = Offset(
-        math.cos(angle) * (rayon - 24) - tp.width / 2,
-        math.sin(angle) * (rayon - 24) - tp.height / 2,
-      );
-      tp.paint(canvas, pos);
-    }
-
-    // Aiguille Qibla
-    final qiblaRad = (angleQibla - 90) * math.pi / 180;
-
-    final aiguillePaint = Paint()..style = PaintingStyle.fill;
-    canvas.save();
-    canvas.rotate(qiblaRad);
-
-    // Pointe principale (or)
-    aiguillePaint.color = gold;
-    final cheminPrincipal = Path()
-      ..moveTo(0, -rayon * 0.7)
-      ..lineTo(10, 0)
-      ..lineTo(-10, 0)
-      ..close();
-    canvas.drawPath(cheminPrincipal, aiguillePaint);
-
-    // Queue (primary)
-    aiguillePaint.color = primary;
-    final cheminArriere = Path()
-      ..moveTo(0, rayon * 0.5)
-      ..lineTo(8, 0)
-      ..lineTo(-8, 0)
-      ..close();
-    canvas.drawPath(cheminArriere, aiguillePaint);
-
-    canvas.restore();
-
-    // Marqueur Kaaba sur le cercle
-    final angleMarqueur = qiblaRad - math.pi / 2;
-    final posMarqueur = Offset(
-      math.cos(angleMarqueur) * (rayon + 2),
-      math.sin(angleMarqueur) * (rayon + 2),
-    );
-    canvas.drawCircle(posMarqueur, 7, Paint()..color = gold);
-
-    final kaabaPaint = Paint()..color = surSurface;
-    final cheminKaaba = Path()
-      ..moveTo(posMarqueur.dx, posMarqueur.dy - 4)
-      ..lineTo(posMarqueur.dx + 3.5, posMarqueur.dy)
-      ..lineTo(posMarqueur.dx, posMarqueur.dy + 4)
-      ..lineTo(posMarqueur.dx - 3.5, posMarqueur.dy)
-      ..close();
-    canvas.drawPath(cheminKaaba, kaabaPaint);
-
-    // Centre
-    canvas.drawCircle(Offset.zero, 6, Paint()..color = gold);
-    canvas.drawCircle(Offset.zero, 3, Paint()..color = fond);
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_PeintreQibla oldDelegate) =>
-      angleQibla != oldDelegate.angleQibla ||
-      capAppareil != oldDelegate.capAppareil;
 }

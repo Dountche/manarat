@@ -35,6 +35,9 @@
   "precedent": "Précédent",
   "voirTout": "Voir tout",
   "bientotDisponible": "Bientôt disponible",
+  "bientot": "Bientôt",
+  "oui": "Oui",
+  "non": "Non",
 
   "coranSourate": "Sourate",
   "coranJuz": "Juz",
@@ -53,6 +56,11 @@
   "priereAsr": "Asr",
   "priereMaghrib": "Maghrib",
   "priereIsha": "Isha",
+  "priereAbrevFajr": "F",
+  "priereAbrevDhuhr": "D",
+  "priereAbrevAsr": "A",
+  "priereAbrevMaghrib": "M",
+  "priereAbrevIsha": "I",
   "priereQibla": "Qibla",
   "priereCalendrier": "Calendrier hégirien",
   "priereReglages": "Réglages",
@@ -69,9 +77,11 @@
     "placeholders": { "m": { "type": "int" } }
   },
   "priereLocalisationAuto": "Localisation auto ou manuelle",
+  "priereCalcul": "Calcul des horaires",
   "priereMethodeCalcul": "Méthode de calcul",
   "priereEcoleAsr": "École (Asr)",
   "priereEcoleStandard": "Standard",
+  "priereEcoleStandardDetail": "Standard (chaféite, malikite, hanbalite)",
   "priereEcoleHanafi": "Hanafi",
   "priereReglagesAdhan": "Réglages adhan",
   "priereRappelAvant": "Rappel avant",
@@ -80,18 +90,122 @@
     "placeholders": { "degrees": { "type": "String" }, "direction": { "type": "String" } }
   },
   "priereInstructionQibla": "Oriente ton téléphone à plat",
-  "priereToutesPassees": "Toutes les prières sont passées",
+
+  "methodeLigueIslamique": "Ligue islamique mondiale",
+  "methodeEgypte": "Autorité égyptienne",
+  "methodeKarachi": "Université de Karachi",
+  "methodeUmmAlQura": "Umm al-Qura (La Mecque)",
+  "methodeDubai": "Dubaï",
+  "methodeQatar": "Qatar",
+  "methodeKoweit": "Koweït",
+  "methodeMoonsighting": "Moonsighting Committee",
+  "methodeSingapour": "Singapour",
+  "methodeTurquie": "Turquie (Diyanet)",
+  "methodeTeheran": "Institut de géophysique de Téhéran",
+  "methodeAmeriqueNord": "ISNA (Amérique du Nord)",
+
+  "moisHegirien1": "Mouharram",
+  "moisHegirien2": "Safar",
+  "moisHegirien3": "Rabiʿ al-Awwal",
+  "moisHegirien4": "Rabiʿ ath-Thani",
+  "moisHegirien5": "Joumada al-Oula",
+  "moisHegirien6": "Joumada ath-Thania",
+  "moisHegirien7": "Rajab",
+  "moisHegirien8": "Chaʿbane",
+  "moisHegirien9": "Ramadan",
+  "moisHegirien10": "Chawwal",
+  "moisHegirien11": "Dhoul Qiʿda",
+  "moisHegirien12": "Dhoul Hijja",
+
+  "dirN": "N",
+  "dirNE": "N-E",
+  "dirE": "E",
+  "dirSE": "S-E",
+  "dirS": "S",
+  "dirSO": "S-O",
+  "dirO": "O",
+  "dirNO": "N-O",
+  "abrevNord": "N",
+  "abrevSud": "S",
+  "abrevEst": "E",
+  "abrevOuest": "O",
+
+  "localisationTitre": "Ta position",
+  "localisationExplication": "Manārat a besoin de ta position approximative pour calculer les horaires de prière et la direction de la Qibla. Elle reste sur ton téléphone et n'est jamais envoyée.",
+  "localisationAutoriser": "Autoriser la localisation",
+  "localisationRecherche": "Recherche de ta position…",
+  "localisationRefusee": "Tu as refusé l'accès à ta position. Autorise-le ou choisis une ville.",
+  "localisationBloquee": "L'accès à ta position est bloqué. Autorise-le dans les réglages du téléphone ou choisis une ville.",
+  "localisationOuvrirReglages": "Ouvrir les réglages",
+  "localisationGpsCoupe": "La localisation du téléphone est désactivée. Active-la ou choisis une ville.",
+  "localisationActiver": "Activer la localisation",
+  "localisationEchec": "Position introuvable pour le moment. Réessaie ou choisis une ville.",
+  "localisationChoisirVille": "Choisir une ville",
+  "localisationDernierePosition": "Dernière position connue utilisée.",
+  "localisationUtiliserMaPosition": "Utiliser ma position",
+  "localisationRechercherVille": "Rechercher une ville",
+  "localisationAucuneVille": "Aucune ville trouvée.",
+  "localisationRequiseHoraires": "Définis ta position pour afficher les horaires",
+  "localisationRequiseQibla": "Définis ta position pour connaître la direction de la Qibla.",
+  "localisationNonDefinie": "Position non définie",
+  "localisationModeAuto": "Position automatique",
+  "localisationModeManuel": "Ville choisie",
+  "localisationChanger": "Changer",
+  "lieuPresDe": "Près de {lieu}",
+  "@lieuPresDe": {
+    "placeholders": { "lieu": { "type": "String" } }
+  },
+  "lieuCoordonnees": "{lat}° {ns} · {lon}° {eo}",
+  "@lieuCoordonnees": {
+    "placeholders": {
+      "lat": { "type": "String" },
+      "ns": { "type": "String" },
+      "lon": { "type": "String" },
+      "eo": { "type": "String" }
+    }
+  },
+
+  "qiblaDepuisNord": "depuis le nord géographique",
+  "qiblaOuvrirBoussole": "Ouvrir la boussole",
+  "qiblaFaceA": "Tu es face à la Qibla",
+  "qiblaTournerDroite": "Tourne de {degres}° vers la droite",
+  "@qiblaTournerDroite": {
+    "placeholders": { "degres": { "type": "int" } }
+  },
+  "qiblaTournerGauche": "Tourne de {degres}° vers la gauche",
+  "@qiblaTournerGauche": {
+    "placeholders": { "degres": { "type": "int" } }
+  },
+  "qiblaCalibrer": "Calibre ta boussole : décris lentement un 8 avec le téléphone, loin des objets métalliques et des appareils électriques.",
+  "qiblaCommentCalibrer": "Comment calibrer la boussole ?",
+  "qiblaDirectionStatique": "La Qibla est à {degres}° du nord géographique, dans le sens des aiguilles d'une montre.",
+  "@qiblaDirectionStatique": {
+    "placeholders": { "degres": { "type": "String" } }
+  },
+  "qiblaLectureBoussole": "Lecture de la boussole…",
+  "qiblaFiabilite": "Fiabilité : {niveau}",
+  "@qiblaFiabilite": {
+    "placeholders": { "niveau": { "type": "String" } }
+  },
+  "qiblaFiabiliteHaute": "élevée",
+  "qiblaFiabiliteMoyenne": "moyenne",
+  "qiblaFiabiliteFaible": "faible",
+  "qiblaFiabiliteInconnue": "inconnue",
 
   "suiviTitre": "Suivi",
   "suiviJeune": "Jeûne",
   "suiviJeuneEnregistre": "Journée de jeûne enregistrée",
   "suiviToucherPourMarquer": "Appuyer pour marquer le jeûne",
+  "suiviJourAVenir": "Jour à venir",
   "suiviAujourdhui": "Aujourd'hui",
   "suiviSerie": "Série",
   "suiviJours": "{n} j",
   "@suiviJours": {
     "placeholders": { "n": { "type": "int" } }
   },
+  "suiviPositionRequise": "Définis ta position pour cocher les prières d'aujourd'hui.",
+  "suiviEvenementsMois": "Événements du mois",
+  "contenuBrouillon": "brouillon",
 
   "duaThemes": "Thèmes d'invocations",
   "duaMatinSoir": "Matin & soir",
@@ -142,11 +256,12 @@
 
   "priereChangerLieu": "Changer le lieu",
   "priereCalendrierNote": "Les dates hégiriennes sont calculées et peuvent varier de ±1 jour selon l'observation locale de la lune.",
-  "priereEvenementRamadan": "Ramadan (brouillon)",
-  "priereEvenementAidFitr": "Aïd al-Fitr (brouillon)",
-  "priereEvenementAidAdha": "Aïd al-Adha (brouillon)",
-  "priereEvenementAchoura": "Achoura (brouillon)",
-  "priereEvenementMawlid": "Mawlid (brouillon)",
+  "priereEvenementNouvelAn": "Nouvel an hégirien",
+  "priereEvenementRamadan": "Début du Ramadan",
+  "priereEvenementAidFitr": "Aïd al-Fitr",
+  "priereEvenementAidAdha": "Aïd al-Adha",
+  "priereEvenementAchoura": "Achoura",
+  "priereEvenementMawlid": "Mawlid",
   "priereMoisPrecedent": "Mois précédent",
   "priereMoisSuivant": "Mois suivant",
   "priereNotificationsActives": "Notifications de prière activées",
@@ -161,12 +276,83 @@
   "priereChourouqNote": "Chourouq (lever du soleil)",
   "priereQiblaNonDisponible": "Boussole non disponible sur cet appareil",
   "priereAjustements": "Ajustement ± minutes",
+  "priereAjustementValeur": "{valeur} min",
+  "@priereAjustementValeur": {
+    "placeholders": { "valeur": { "type": "String" } }
+  },
+  "ajustementMoins": "Diminuer",
+  "ajustementPlus": "Augmenter",
+
+  "notifSonAdhan": "Son de l'adhan",
+  "sonAdhanSysteme": "Son par défaut du téléphone",
+  "sonAdhanSilencieux": "Silencieux (vibration)",
+  "notifAutresAdhans": "D'autres voix d'adhan seront ajoutées plus tard.",
+  "notifTest": "Envoyer une notification de test",
+  "notifTestTitre": "Notification de test",
+  "notifTestCorps": "Les notifications d'adhan fonctionnent sur ce téléphone.",
+  "notifTitreAdhan": "{priere} · {heure}",
+  "@notifTitreAdhan": {
+    "placeholders": { "priere": { "type": "String" }, "heure": { "type": "String" } }
+  },
+  "notifCorpsAdhan": "C'est l'heure de la prière.",
+  "notifTitreRappel": "{priere} dans {minutes} min",
+  "@notifTitreRappel": {
+    "placeholders": { "priere": { "type": "String" }, "minutes": { "type": "int" } }
+  },
+  "notifCorpsRappel": "À {heure}",
+  "@notifCorpsRappel": {
+    "placeholders": { "heure": { "type": "String" } }
+  },
+  "notifCanalAdhan": "Adhan — {son}",
+  "@notifCanalAdhan": {
+    "placeholders": { "son": { "type": "String" } }
+  },
+  "notifCanalAdhanDescription": "Notification à l'heure de chaque prière",
+  "notifCanalRappel": "Rappels avant la prière",
+  "notifCanalRappelDescription": "Rappel quelques minutes avant chaque prière",
+  "notifIndisponibles": "Notifications indisponibles sur cet appareil",
+  "notifNonAutorisees": "Notifications non autorisées",
+  "notifPermissionTitre": "Notifications d'adhan",
+  "notifPermissionExplication": "Autorise les notifications pour être prévenu à l'heure de chaque prière, même téléphone verrouillé.",
+  "notifAutoriser": "Autoriser les notifications",
+  "notifRefusees": "Notifications refusées. Tu peux les autoriser dans les réglages du téléphone.",
+  "notifModeExact": "Alarmes exactes : à la minute près",
+  "notifModeInexact": "Alarmes exactes non autorisées : la notification peut arriver avec quelques minutes de retard",
+  "notifAlarmesExactesExplication": "Pour une notification à la minute près, autorise « Alarmes et rappels » pour Manārat.",
+  "notifAutoriserAlarmes": "Autoriser les alarmes exactes",
+  "notifFiabiliteTitre": "Fiabilité des notifications",
+  "notifFiabiliteSuggestion": "Sur certains téléphones, l'économie d'énergie bloque les notifications programmées.",
+  "notifFiabiliteVoir": "Conseils",
+  "notifFiabiliteIntro": "Sur certains téléphones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), l'économie d'énergie supprime les notifications programmées. Pour recevoir l'adhan à l'heure :",
+  "notifFiabiliteEtape1": "Autorise le démarrage automatique de Manārat.",
+  "notifFiabiliteEtape2": "Batterie : choisis « Aucune restriction » pour Manārat.",
+  "notifFiabiliteEtape3": "Verrouille Manārat dans les applis récentes (icône de cadenas).",
+  "notifFiabiliteOuvrir": "Ouvrir les réglages de l'appli",
+  "notifFiabiliteNote": "Le nom exact de ces réglages varie selon le téléphone. Le démarrage automatique se trouve souvent dans l'appli Sécurité.",
+  "notifDiagnostic": "Diagnostic des notifications",
+  "notifDiagDisponible": "Notifications disponibles",
+  "notifDiagAutorisees": "Notifications autorisées",
+  "notifDiagExactes": "Alarmes exactes",
+  "notifDiagEnAttente": "{n, plural, =0{Aucune notification en attente sur l'appareil} =1{1 notification en attente sur l'appareil} other{{n} notifications en attente sur l'appareil}}",
+  "@notifDiagEnAttente": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "notifDiagDerniere": "Dernière programmation : {date}",
+  "@notifDiagDerniere": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "notifPlanifieesNombre": "{n, plural, =0{Aucune notification programmée} =1{1 notification programmée} other{{n} notifications programmées}}",
+  "@notifPlanifieesNombre": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "notifAucunePlanifiee": "Aucune notification programmée.",
 
   "jeuneQuestion": "As-tu jeûné ce jour ?",
   "jeuneRamadan": "Ramadan",
   "jeuneSurerogatoire": "Surérogatoire",
   "jeuneRattrapage": "Rattrapage",
   "jeuneNon": "Non jeûné",
+  "jeuneOui": "Jeûné",
   "jeuneSupprimer": "Supprimer",
   "jeuneARattraper": "À rattraper",
   "jeuneDecalageRamadan": "Décalage début Ramadan",
@@ -177,17 +363,15 @@
   "calendrierChangeDateMaghrib": "Date hégirienne change au Maghrib",
   "calendrierChangeDateMinuit": "Date hégirienne change à minuit",
 
-  "suiviSerie": "Série",
   "suiviSerieJours": "{n} j",
   "@suiviSerieJours": {
     "placeholders": { "n": { "type": "int" } }
   },
   "suiviPrieresEtJeune": "Suivi du jeûne et des prières",
+  "suiviPriereFuture": "Pas encore l'heure",
   "profilEffacerDonnees": "Effacer mes données locales",
   "profilEffacerConfirmation": "Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.",
   "profilEffacerBouton": "Effacer",
-  "suiviPriereFuture": "Pas encore l'heure",
-  "jeuneOui": "Jeûné",
 
   "hadithNiyyahIntro": "Le Prophète ﷺ a dit :",
   "hadithNiyyahTexte": "« Les actes ne valent que par les intentions, et chaque homme n'aura que ce qu'il a eu réellement l'intention de faire. »",

@@ -24,7 +24,9 @@ class DepotReglages extends ChangeNotifier {
   int _decalageRamadan = 0;
   bool _dateChangeMaghrib = false;
   DateTime _datePremierLancement = DateTime(2000);
+  String _sonAdhan = 'systeme';
 
+  String get sonAdhan => _sonAdhan;
   int get decalageRamadan => _decalageRamadan;
   bool get dateChangeMaghrib => _dateChangeMaghrib;
   DateTime get datePremierLancement => _datePremierLancement;
@@ -79,6 +81,7 @@ class DepotReglages extends ChangeNotifier {
     }
     _decalageRamadan = int.tryParse(map['decalage_ramadan'] ?? '') ?? 0;
     _dateChangeMaghrib = map['date_change_maghrib'] == 'true';
+    _sonAdhan = map['son_adhan'] ?? 'systeme';
 
     final dateLancementStr = map['date_premier_lancement'];
     if (dateLancementStr != null) {
@@ -150,6 +153,12 @@ class DepotReglages extends ChangeNotifier {
   Future<void> changerDateChangeMaghrib(bool valeur) async {
     _dateChangeMaghrib = valeur;
     await _ecrire('date_change_maghrib', valeur.toString());
+    notifyListeners();
+  }
+
+  Future<void> changerSonAdhan(String id) async {
+    _sonAdhan = id;
+    await _ecrire('son_adhan', id);
     notifyListeners();
   }
 

@@ -57,8 +57,25 @@ class $JournalPrieresTable extends JournalPrieres
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _valideeAMeta = const VerificationMeta(
+    'valideeA',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, date, clePriere, accomplie];
+  late final GeneratedColumn<DateTime> valideeA = GeneratedColumn<DateTime>(
+    'validated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    date,
+    clePriere,
+    accomplie,
+    valideeA,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -96,6 +113,12 @@ class $JournalPrieresTable extends JournalPrieres
         accomplie.isAcceptableOrUnknown(data['completed']!, _accomplieMeta),
       );
     }
+    if (data.containsKey('validated_at')) {
+      context.handle(
+        _valideeAMeta,
+        valideeA.isAcceptableOrUnknown(data['validated_at']!, _valideeAMeta),
+      );
+    }
     return context;
   }
 
@@ -121,6 +144,10 @@ class $JournalPrieresTable extends JournalPrieres
         DriftSqlType.bool,
         data['${effectivePrefix}completed'],
       )!,
+      valideeA: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}validated_at'],
+      ),
     );
   }
 
@@ -135,11 +162,13 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
   final DateTime date;
   final String clePriere;
   final bool accomplie;
+  final DateTime? valideeA;
   const JournalPriere({
     required this.id,
     required this.date,
     required this.clePriere,
     required this.accomplie,
+    this.valideeA,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -148,6 +177,9 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
     map['date'] = Variable<DateTime>(date);
     map['prayer_key'] = Variable<String>(clePriere);
     map['completed'] = Variable<bool>(accomplie);
+    if (!nullToAbsent || valideeA != null) {
+      map['validated_at'] = Variable<DateTime>(valideeA);
+    }
     return map;
   }
 
@@ -157,6 +189,9 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
       date: Value(date),
       clePriere: Value(clePriere),
       accomplie: Value(accomplie),
+      valideeA: valideeA == null && nullToAbsent
+          ? const Value.absent()
+          : Value(valideeA),
     );
   }
 
@@ -170,6 +205,7 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
       date: serializer.fromJson<DateTime>(json['date']),
       clePriere: serializer.fromJson<String>(json['clePriere']),
       accomplie: serializer.fromJson<bool>(json['accomplie']),
+      valideeA: serializer.fromJson<DateTime?>(json['valideeA']),
     );
   }
   @override
@@ -180,6 +216,7 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
       'date': serializer.toJson<DateTime>(date),
       'clePriere': serializer.toJson<String>(clePriere),
       'accomplie': serializer.toJson<bool>(accomplie),
+      'valideeA': serializer.toJson<DateTime?>(valideeA),
     };
   }
 
@@ -188,11 +225,13 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
     DateTime? date,
     String? clePriere,
     bool? accomplie,
+    Value<DateTime?> valideeA = const Value.absent(),
   }) => JournalPriere(
     id: id ?? this.id,
     date: date ?? this.date,
     clePriere: clePriere ?? this.clePriere,
     accomplie: accomplie ?? this.accomplie,
+    valideeA: valideeA.present ? valideeA.value : this.valideeA,
   );
   JournalPriere copyWithCompanion(JournalPrieresCompanion data) {
     return JournalPriere(
@@ -200,6 +239,7 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
       date: data.date.present ? data.date.value : this.date,
       clePriere: data.clePriere.present ? data.clePriere.value : this.clePriere,
       accomplie: data.accomplie.present ? data.accomplie.value : this.accomplie,
+      valideeA: data.valideeA.present ? data.valideeA.value : this.valideeA,
     );
   }
 
@@ -209,13 +249,14 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
           ..write('id: $id, ')
           ..write('date: $date, ')
           ..write('clePriere: $clePriere, ')
-          ..write('accomplie: $accomplie')
+          ..write('accomplie: $accomplie, ')
+          ..write('valideeA: $valideeA')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, date, clePriere, accomplie);
+  int get hashCode => Object.hash(id, date, clePriere, accomplie, valideeA);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -223,7 +264,8 @@ class JournalPriere extends DataClass implements Insertable<JournalPriere> {
           other.id == this.id &&
           other.date == this.date &&
           other.clePriere == this.clePriere &&
-          other.accomplie == this.accomplie);
+          other.accomplie == this.accomplie &&
+          other.valideeA == this.valideeA);
 }
 
 class JournalPrieresCompanion extends UpdateCompanion<JournalPriere> {
@@ -231,17 +273,20 @@ class JournalPrieresCompanion extends UpdateCompanion<JournalPriere> {
   final Value<DateTime> date;
   final Value<String> clePriere;
   final Value<bool> accomplie;
+  final Value<DateTime?> valideeA;
   const JournalPrieresCompanion({
     this.id = const Value.absent(),
     this.date = const Value.absent(),
     this.clePriere = const Value.absent(),
     this.accomplie = const Value.absent(),
+    this.valideeA = const Value.absent(),
   });
   JournalPrieresCompanion.insert({
     this.id = const Value.absent(),
     required DateTime date,
     required String clePriere,
     this.accomplie = const Value.absent(),
+    this.valideeA = const Value.absent(),
   }) : date = Value(date),
        clePriere = Value(clePriere);
   static Insertable<JournalPriere> custom({
@@ -249,12 +294,14 @@ class JournalPrieresCompanion extends UpdateCompanion<JournalPriere> {
     Expression<DateTime>? date,
     Expression<String>? clePriere,
     Expression<bool>? accomplie,
+    Expression<DateTime>? valideeA,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (date != null) 'date': date,
       if (clePriere != null) 'prayer_key': clePriere,
       if (accomplie != null) 'completed': accomplie,
+      if (valideeA != null) 'validated_at': valideeA,
     });
   }
 
@@ -263,12 +310,14 @@ class JournalPrieresCompanion extends UpdateCompanion<JournalPriere> {
     Value<DateTime>? date,
     Value<String>? clePriere,
     Value<bool>? accomplie,
+    Value<DateTime?>? valideeA,
   }) {
     return JournalPrieresCompanion(
       id: id ?? this.id,
       date: date ?? this.date,
       clePriere: clePriere ?? this.clePriere,
       accomplie: accomplie ?? this.accomplie,
+      valideeA: valideeA ?? this.valideeA,
     );
   }
 
@@ -287,6 +336,9 @@ class JournalPrieresCompanion extends UpdateCompanion<JournalPriere> {
     if (accomplie.present) {
       map['completed'] = Variable<bool>(accomplie.value);
     }
+    if (valideeA.present) {
+      map['validated_at'] = Variable<DateTime>(valideeA.value);
+    }
     return map;
   }
 
@@ -296,7 +348,8 @@ class JournalPrieresCompanion extends UpdateCompanion<JournalPriere> {
           ..write('id: $id, ')
           ..write('date: $date, ')
           ..write('clePriere: $clePriere, ')
-          ..write('accomplie: $accomplie')
+          ..write('accomplie: $accomplie, ')
+          ..write('valideeA: $valideeA')
           ..write(')'))
         .toString();
   }
@@ -779,6 +832,7 @@ typedef $$JournalPrieresTableCreateCompanionBuilder =
       required DateTime date,
       required String clePriere,
       Value<bool> accomplie,
+      Value<DateTime?> valideeA,
     });
 typedef $$JournalPrieresTableUpdateCompanionBuilder =
     JournalPrieresCompanion Function({
@@ -786,6 +840,7 @@ typedef $$JournalPrieresTableUpdateCompanionBuilder =
       Value<DateTime> date,
       Value<String> clePriere,
       Value<bool> accomplie,
+      Value<DateTime?> valideeA,
     });
 
 class $$JournalPrieresTableFilterComposer
@@ -814,6 +869,11 @@ class $$JournalPrieresTableFilterComposer
 
   ColumnFilters<bool> get accomplie => $composableBuilder(
     column: $table.accomplie,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get valideeA => $composableBuilder(
+    column: $table.valideeA,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -846,6 +906,11 @@ class $$JournalPrieresTableOrderingComposer
     column: $table.accomplie,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<DateTime> get valideeA => $composableBuilder(
+    column: $table.valideeA,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$JournalPrieresTableAnnotationComposer
@@ -868,6 +933,9 @@ class $$JournalPrieresTableAnnotationComposer
 
   GeneratedColumn<bool> get accomplie =>
       $composableBuilder(column: $table.accomplie, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get valideeA =>
+      $composableBuilder(column: $table.valideeA, builder: (column) => column);
 }
 
 class $$JournalPrieresTableTableManager
@@ -907,11 +975,13 @@ class $$JournalPrieresTableTableManager
                 Value<DateTime> date = const Value.absent(),
                 Value<String> clePriere = const Value.absent(),
                 Value<bool> accomplie = const Value.absent(),
+                Value<DateTime?> valideeA = const Value.absent(),
               }) => JournalPrieresCompanion(
                 id: id,
                 date: date,
                 clePriere: clePriere,
                 accomplie: accomplie,
+                valideeA: valideeA,
               ),
           createCompanionCallback:
               ({
@@ -919,11 +989,13 @@ class $$JournalPrieresTableTableManager
                 required DateTime date,
                 required String clePriere,
                 Value<bool> accomplie = const Value.absent(),
+                Value<DateTime?> valideeA = const Value.absent(),
               }) => JournalPrieresCompanion.insert(
                 id: id,
                 date: date,
                 clePriere: clePriere,
                 accomplie: accomplie,
+                valideeA: valideeA,
               ),
           withReferenceMapper: (p0) => p0
               .map(

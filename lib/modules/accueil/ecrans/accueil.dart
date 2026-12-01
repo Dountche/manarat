@@ -4,48 +4,27 @@ import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
-import 'package:manarat/modules/accueil/services/localisation.dart';
+import 'package:manarat/modules/accueil/ecrans/localisation_ui.dart';
+import 'package:manarat/modules/priere/services/libelles_priere.dart';
 
-class Accueil extends StatefulWidget {
+class Accueil extends StatelessWidget {
   const Accueil({super.key});
 
   @override
-  State<Accueil> createState() => _AccueilState();
-}
-
-class _AccueilState extends State<Accueil> {
-  @override
-  void initState() {
-    super.initState();
-    if (localisation.etat == EtatLocalisation.jamaisDemandee) {
-      localisation.localiserAuto(reglages: reglages);
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
-    final couleurs = Theme.of(context).extension<CouleursManarat>()!;
-    final theme = Theme.of(context);
-
     return Scaffold(
       body: SafeArea(
-        child: ListenableBuilder(
-          listenable: Listenable.merge([serviceHoraires, localisation]),
-          builder: (context, _) {
-            return ListView(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
-              children: [
-                _Entete(s: s, couleurs: couleurs, theme: theme),
-                const SizedBox(height: 12),
-                _CarteHero(s: s, couleurs: couleurs, theme: theme),
-                const SizedBox(height: 12),
-                _GrilleRaccourcis(s: s, couleurs: couleurs, theme: theme),
-                const SizedBox(height: 12),
-                _CarteHadith(s: s, couleurs: couleurs, theme: theme),
-              ],
-            );
-          },
+        child: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          children: [
+            const _Entete(),
+            const SizedBox(height: 20),
+            const _CarteProchainePriere(),
+            const SizedBox(height: 20),
+            const _GrilleRaccourcis(),
+            const SizedBox(height: 20),
+            const _CarteHadith(),
+          ],
         ),
       ),
     );
@@ -53,35 +32,28 @@ class _AccueilState extends State<Accueil> {
 }
 
 class _Entete extends StatelessWidget {
-  const _Entete({required this.s, required this.couleurs, required this.theme});
-
-  final S s;
-  final CouleursManarat couleurs;
-  final ThemeData theme;
+  const _Entete();
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
     return Row(
       children: [
         Expanded(
           child: Text(
             s.accueilSalutation,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
-        SizedBox(
-          width: 48,
-          height: 48,
-          child: IconButton(
-            onPressed: () => context.push('/profil'),
-            icon: CircleAvatar(
-              radius: 20,
-              backgroundColor: couleurs.surfaceHaut,
-              child: Icone(Icones.navHome, size: 20, color: couleurs.texteSecondaire),
-            ),
-            tooltip: s.profil,
+        IconButton(
+          onPressed: () => context.push('/profil'),
+          tooltip: s.profil,
+          icon: CircleAvatar(
+            radius: 20,
+            backgroundColor: couleurs.surfaceHaut,
+            child: Icone(Icones.user, size: 20, color: couleurs.texteSecondaire),
           ),
         ),
       ],
@@ -89,96 +61,66 @@ class _Entete extends StatelessWidget {
   }
 }
 
-class _CarteHero extends StatelessWidget {
-  const _CarteHero({
-    required this.s,
-    required this.couleurs,
-    required this.theme,
-  });
-
-  final S s;
-  final CouleursManarat couleurs;
-  final ThemeData theme;
+class _CarteProchainePriere extends StatelessWidget {
+  const _CarteProchainePriere();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([serviceHoraires, localisation]),
+        builder: (context, _) => _contenu(context),
+      );
+
+  Widget _contenu(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
     final prochaine = serviceHoraires.prochaine;
     final compteARebours = serviceHoraires.compteARebours;
+    final sansPosition = localisation.position == null;
 
-    final heureTexte = prochaine != null
-        ? '${prochaine.heure.hour.toString().padLeft(2, '0')}:${prochaine.heure.minute.toString().padLeft(2, '0')}'
-        : '--:--';
-
-    final nomTexte = prochaine != null ? _nomPriere(s, prochaine.cle) : '';
-
-    String texteCompteARebours = '';
-    if (compteARebours != null) {
-      final heures = compteARebours.inHours;
-      final minutes = compteARebours.inMinutes.remainder(60).abs();
-      if (heures > 0) {
-        texteCompteARebours = s.priereCompteAReboursH(heures, minutes.toString().padLeft(2, '0'));
-      } else {
-        texteCompteARebours = s.priereCompteAReboursM(minutes.clamp(1, 59));
-      }
-    }
-
-    return GestureDetector(
-      onTap: () => context.go('/priere'),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          gradient: couleurs.gradientHero,
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        gradient: couleurs.gradientHero,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
           borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          children: [
-            Text(
-              s.accueilProchainePriere,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: couleurs.surGradientHero.withValues(alpha: 0.8),
-              ),
-            ),
-            const SizedBox(height: 4),
-            if (prochaine != null) ...[
-              Text(
-                '$nomTexte · $heureTexte',
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  color: couleurs.surGradientHero,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (texteCompteARebours.isNotEmpty) ...[
-                const SizedBox(height: 2),
+          onTap: sansPosition ? null : () => context.go('/priere'),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
                 Text(
-                  texteCompteARebours,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: couleurs.surGradientHero.withValues(alpha: 0.8),
+                  s.accueilProchainePriere,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: couleurs.surGradientHero.withAlpha(200),
                   ),
                 ),
-              ],
-            ] else ...[
-              if (localisation.chargement)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
+                const SizedBox(height: 4),
+                if (sansPosition)
+                  const ContenuLocalisation(surGradient: true)
+                else if (prochaine != null && compteARebours != null) ...[
+                  Text(
+                    '${nomPriere(s, prochaine.cle)} · ${formaterHeure(prochaine.heure)}',
+                    style: theme.textTheme.headlineSmall?.copyWith(
                       color: couleurs.surGradientHero,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                )
-              else
-                Text(
-                  s.priereLocalisationAuto,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: couleurs.surGradientHero,
+                  const SizedBox(height: 2),
+                  Text(
+                    formaterCompteARebours(s, compteARebours),
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: couleurs.surGradientHero.withAlpha(200),
+                    ),
                   ),
-                ),
-            ],
-          ],
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -186,70 +128,94 @@ class _CarteHero extends StatelessWidget {
 }
 
 class _GrilleRaccourcis extends StatelessWidget {
-  const _GrilleRaccourcis({required this.s, required this.couleurs, required this.theme});
-
-  final S s;
-  final CouleursManarat couleurs;
-  final ThemeData theme;
+  const _GrilleRaccourcis();
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     final raccourcis = [
-      _DonneesRaccourci(Icones.navQuran, s.navCoran, () => context.go('/coran')),
-      _DonneesRaccourci(Icones.tasbih, 'Tasbih', () => context.go('/dua')),
-      _DonneesRaccourci(Icones.qibla, s.priereQibla, () => context.push('/qibla')),
-      _DonneesRaccourci(Icones.dua, s.navDua, () => context.go('/dua')),
-      _DonneesRaccourci(Icones.courses, s.apprendreCours, () => context.go('/apprendre')),
-      _DonneesRaccourci(Icones.discover, s.apprendreDecouvrir, () {}),
+      (Icones.mushaf, s.navCoran, null),
+      (Icones.tasbih, s.duaTasbih, null),
+      (Icones.qibla, s.priereQibla, () => context.push('/qibla')),
+      (Icones.dua, s.navDua, null),
+      (Icones.courses, s.apprendreCours, null),
+      (Icones.discover, s.apprendreDecouvrir, null),
     ];
 
     return GridView.count(
       crossAxisCount: 3,
-      mainAxisSpacing: 6,
-      crossAxisSpacing: 6,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      children: raccourcis.map((r) => _TuileRaccourci(donnees: r, couleurs: couleurs, theme: theme)).toList(),
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      children: [
+        for (final (icone, libelle, action) in raccourcis)
+          _TuileRaccourci(icone: icone, libelle: libelle, auToucher: action),
+      ],
     );
   }
 }
 
-class _DonneesRaccourci {
+/// Sans action : l'écran n'est pas prêt, la tuile est désactivée et le dit.
+class _TuileRaccourci extends StatelessWidget {
+  const _TuileRaccourci({
+    required this.icone,
+    required this.libelle,
+    required this.auToucher,
+  });
+
   final Icones icone;
   final String libelle;
-  final VoidCallback auToucher;
-
-  const _DonneesRaccourci(this.icone, this.libelle, this.auToucher);
-}
-
-class _TuileRaccourci extends StatelessWidget {
-  const _TuileRaccourci({required this.donnees, required this.couleurs, required this.theme});
-
-  final _DonneesRaccourci donnees;
-  final CouleursManarat couleurs;
-  final ThemeData theme;
+  final VoidCallback? auToucher;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: couleurs.surface,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: donnees.auToucher,
-        borderRadius: BorderRadius.circular(12),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icone(donnees.icone, size: 24),
-            const SizedBox(height: 6),
-            Text(
-              donnees.libelle,
-              style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+    final actif = auToucher != null;
+
+    return Semantics(
+      button: true,
+      enabled: actif,
+      label: actif ? libelle : '$libelle, ${s.bientotDisponible}',
+      excludeSemantics: true,
+      child: Material(
+        color: theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: couleurs.surfaceHaut),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: auToucher,
+          child: Opacity(
+            opacity: actif ? 1 : 0.5,
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icone(icone, size: 28, color: theme.colorScheme.primary),
+                  const SizedBox(height: 8),
+                  Text(
+                    libelle,
+                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (!actif)
+                    Text(
+                      s.bientot,
+                      style: theme.textTheme.labelSmall?.copyWith(color: couleurs.texteSecondaire),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -257,18 +223,13 @@ class _TuileRaccourci extends StatelessWidget {
 }
 
 class _CarteHadith extends StatelessWidget {
-  const _CarteHadith({
-    required this.s,
-    required this.couleurs,
-    required this.theme,
-  });
-
-  final S s;
-  final CouleursManarat couleurs;
-  final ThemeData theme;
+  const _CarteHadith();
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -277,22 +238,18 @@ class _CarteHadith extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icone(Icones.navQuran, size: 18, color: couleurs.gold),
+                Icone(Icones.mushaf, size: 18, color: couleurs.gold),
                 const SizedBox(width: 8),
                 Text(
                   s.accueilHadithDuJour,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(
               s.hadithNiyyahIntro,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Text(
@@ -305,24 +262,11 @@ class _CarteHadith extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               s.hadithNiyyahSource,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: couleurs.texteSecondaire,
-              ),
+              style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-String _nomPriere(S s, String cle) {
-  return switch (cle) {
-    'fajr' => s.priereFajr,
-    'dhuhr' => s.priereDhuhr,
-    'asr' => s.priereAsr,
-    'maghrib' => s.priereMaghrib,
-    'isha' => s.priereIsha,
-    _ => cle,
-  };
 }

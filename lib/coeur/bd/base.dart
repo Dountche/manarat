@@ -11,6 +11,7 @@ class JournalPrieres extends Table {
   TextColumn get clePriere => text().named('prayer_key')();
   BoolColumn get accomplie =>
       boolean().named('completed').withDefault(const Constant(false))();
+  DateTimeColumn get valideeA => dateTime().named('validated_at').nullable()();
 }
 
 @DataClassName('JournalJeune')
@@ -36,5 +37,14 @@ class BaseDonnees extends _$BaseDonnees {
   BaseDonnees.pourTest(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (migrateur, depuis, vers) async {
+          if (depuis < 2) {
+            await migrateur.addColumn(journalPrieres, journalPrieres.valideeA);
+          }
+        },
+      );
 }

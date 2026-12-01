@@ -1,7 +1,9 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:manarat/coeur/services/depot_reglages.dart';
+import 'package:manarat/modules/accueil/services/villes.dart';
 
 enum ModeLocalisation { auto, manuel }
 
@@ -11,167 +13,333 @@ enum EtatLocalisation {
   disponible,
   refusee,
   refuseeDefinitivement,
-  gpsCoup,
+  gpsCoupe,
   echec,
 }
 
-class DonneesPosition {
+enum PermissionPosition { accordee, refusee, refuseeDefinitivement }
+
+class Coordonnees {
+  const Coordonnees(this.latitude, this.longitude);
+
   final double latitude;
   final double longitude;
-  final String nomAffiche;
-  final ModeLocalisation mode;
-  final DateTime dateFix;
+}
 
+class DonneesPosition {
   const DonneesPosition({
     required this.latitude,
     required this.longitude,
-    required this.nomAffiche,
     required this.mode,
     required this.dateFix,
   });
+
+  final double latitude;
+  final double longitude;
+  final ModeLocalisation mode;
+  final DateTime dateFix;
 }
 
-class Localisation extends ChangeNotifier {
+/// Accès à la position de l'appareil, injectable pour les tests.
+abstract class SourcePosition {
+  Future<bool> serviceActif();
+  Future<PermissionPosition> verifierPermission();
+  Future<PermissionPosition> demanderPermission();
+  Future<Coordonnees?> positionActuelle(Duration delai);
+  Future<Coordonnees?> dernierePositionConnue();
+  Future<void> ouvrirReglagesAppli();
+  Future<void> ouvrirReglagesLocalisation();
+}
+
+class SourcePositionGeolocator implements SourcePosition {
+  GeolocatorPlatform get _geo => GeolocatorPlatform.instance;
+
+  @override
+  Future<bool> serviceActif() => _geo.isLocationServiceEnabled();
+
+  @override
+  Future<PermissionPosition> verifierPermission() async =>
+      _convertir(await _geo.checkPermission());
+
+  @override
+  Future<PermissionPosition> demanderPermission() async =>
+      _convertir(await _geo.requestPermission());
+
+  @override
+  Future<Coordonnees?> positionActuelle(Duration delai) async {
+    try {
+      final p = await _geo.getCurrentPosition(
+        locationSettings: LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: delai,
+        ),
+      );
+      return Coordonnees(p.latitude, p.longitude);
+    } on TimeoutException {
+      return null;
+    }
+  }
+
+  @override
+  Future<Coordonnees?> dernierePositionConnue() async {
+    final p = await _geo.getLastKnownPosition();
+    return p == null ? null : Coordonnees(p.latitude, p.longitude);
+  }
+
+  @override
+  Future<void> ouvrirReglagesAppli() => _geo.openAppSettings();
+
+  @override
+  Future<void> ouvrirReglagesLocalisation() => _geo.openLocationSettings();
+
+  PermissionPosition _convertir(LocationPermission permission) {
+    return switch (permission) {
+      LocationPermission.always ||
+      LocationPermission.whileInUse =>
+        PermissionPosition.accordee,
+      LocationPermission.deniedForever =>
+        PermissionPosition.refuseeDefinitivement,
+      LocationPermission.denied ||
+      LocationPermission.unableToDetermine =>
+        PermissionPosition.refusee,
+    };
+  }
+}
+
+/// Source de vérité de la position : automatique (GPS, au premier plan
+/// uniquement) ou ville choisie à la main. Persistée dans `reglages`.
+class Localisation extends ChangeNotifier with WidgetsBindingObserver {
+  Localisation({
+    required this._source,
+    required this._reglages,
+    DateTime Function()? horloge,
+  }) : _horloge = horloge ?? DateTime.now;
+
+  static const delaiRecherche = Duration(seconds: 15);
+  static const agePositionAActualiser = Duration(minutes: 30);
+
+  static const _cleLatitude = 'position_lat';
+  static const _cleLongitude = 'position_lon';
+  static const _cleMode = 'position_mode';
+  static const _cleDate = 'position_date';
+  static const _cleDejaDemandee = 'localisation_demandee';
+
+  final SourcePosition _source;
+  final DepotReglages _reglages;
+  final DateTime Function() _horloge;
+
   DonneesPosition? _position;
+  LieuProche? _lieu;
   EtatLocalisation _etat = EtatLocalisation.jamaisDemandee;
-  String? _erreur;
+  ModeLocalisation _mode = ModeLocalisation.auto;
+  bool _dejaDemandee = false;
+  Future<void>? _operation;
+  bool _observe = false;
 
   DonneesPosition? get position => _position;
+  LieuProche? get lieu => _lieu;
   EtatLocalisation get etat => _etat;
-  String? get erreur => _erreur;
-  bool get disponible => _position != null;
+  ModeLocalisation get mode => _mode;
   bool get chargement => _etat == EtatLocalisation.recherche;
+  bool get disponible => _position != null;
 
-  Future<void> restaurerPosition(DepotReglages reglages) async {
-    final lat = double.tryParse(await reglages.lireValeur('position_lat') ?? '');
-    final lon = double.tryParse(await reglages.lireValeur('position_lon') ?? '');
-    final nom = await reglages.lireValeur('position_nom');
+  Future<void> restaurer() async {
+    final lat = double.tryParse(await _reglages.lireValeur(_cleLatitude) ?? '');
+    final lon = double.tryParse(await _reglages.lireValeur(_cleLongitude) ?? '');
+    final date = DateTime.tryParse(await _reglages.lireValeur(_cleDate) ?? '');
+    _mode = await _reglages.lireValeur(_cleMode) == ModeLocalisation.manuel.name
+        ? ModeLocalisation.manuel
+        : ModeLocalisation.auto;
+    _dejaDemandee = await _reglages.lireValeur(_cleDejaDemandee) == 'true';
+
     if (lat != null && lon != null) {
       _position = DonneesPosition(
         latitude: lat,
         longitude: lon,
-        nomAffiche: nom ?? '${lat.toStringAsFixed(2)}, ${lon.toStringAsFixed(2)}',
-        mode: ModeLocalisation.auto,
-        dateFix: DateTime.now(),
+        mode: _mode,
+        dateFix: date ?? DateTime.fromMillisecondsSinceEpoch(0),
       );
+      _lieu = villeLaPlusProche(lat, lon);
       _etat = EtatLocalisation.disponible;
+    }
+    notifyListeners();
+  }
+
+  void observerCycleDeVie() {
+    if (_observe) return;
+    WidgetsBinding.instance.addObserver(this);
+    _observe = true;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(verifierAuRetour());
+  }
+
+  /// Au démarrage : jamais de boîte de dialogue, seulement si l'autorisation
+  /// existe déjà.
+  Future<void> verifierSansDemander() => _executer(_verifierSansDemander);
+
+  /// Après un passage par les réglages du téléphone, ou si la position date.
+  Future<void> verifierAuRetour() async {
+    if (_operation != null || _mode == ModeLocalisation.manuel) return;
+    final enErreur = switch (_etat) {
+      EtatLocalisation.refusee ||
+      EtatLocalisation.refuseeDefinitivement ||
+      EtatLocalisation.gpsCoupe ||
+      EtatLocalisation.echec =>
+        true,
+      _ => false,
+    };
+    final perimee = _position != null &&
+        _horloge().difference(_position!.dateFix) > agePositionAActualiser;
+    if (enErreur || perimee) await verifierSansDemander();
+  }
+
+  /// Action de l'utilisateur (« Autoriser », « Réessayer », « Utiliser ma
+  /// position ») : affiche la demande du système si nécessaire.
+  Future<void> demanderEtLocaliser() => _executer(() async {
+        await _changerMode(ModeLocalisation.auto);
+        var permission = await _source.verifierPermission();
+        if (permission != PermissionPosition.accordee) {
+          permission = await _source.demanderPermission();
+          _dejaDemandee = true;
+          await _reglages.ecrireValeur(_cleDejaDemandee, 'true');
+        }
+        if (_appliquerRefus(permission)) return;
+        await _localiser();
+      });
+
+  Future<void> choisirVille(Ville ville) async {
+    await _changerMode(ModeLocalisation.manuel);
+    await _definirPosition(Coordonnees(ville.latitude, ville.longitude));
+  }
+
+  Future<void> ouvrirReglagesAppli() => _source.ouvrirReglagesAppli();
+
+  Future<void> ouvrirReglagesLocalisation() =>
+      _source.ouvrirReglagesLocalisation();
+
+  /// Après « Effacer mes données locales ».
+  void reinitialiser() {
+    _position = null;
+    _lieu = null;
+    _mode = ModeLocalisation.auto;
+    _dejaDemandee = false;
+    _etat = EtatLocalisation.jamaisDemandee;
+    notifyListeners();
+  }
+
+  Future<void> _verifierSansDemander() async {
+    if (_mode == ModeLocalisation.manuel) {
+      if (_position != null) _etat = EtatLocalisation.disponible;
       notifyListeners();
+      return;
     }
-  }
-
-  Future<void> _persisterPosition(DepotReglages reglages) async {
-    if (_position == null) return;
-    await reglages.ecrireValeur('position_lat', _position!.latitude.toString());
-    await reglages.ecrireValeur('position_lon', _position!.longitude.toString());
-    await reglages.ecrireValeur('position_nom', _position!.nomAffiche);
-  }
-
-  void definirManuellement({
-    required double latitude,
-    required double longitude,
-    String? nom,
-    DepotReglages? reglages,
-  }) {
-    _position = DonneesPosition(
-      latitude: latitude,
-      longitude: longitude,
-      nomAffiche: nom ?? '${latitude.toStringAsFixed(2)}, ${longitude.toStringAsFixed(2)}',
-      mode: ModeLocalisation.manuel,
-      dateFix: DateTime.now(),
-    );
-    _etat = EtatLocalisation.disponible;
-    _erreur = null;
-    if (reglages != null) _persisterPosition(reglages);
+    final permission = await _source.verifierPermission();
+    if (permission == PermissionPosition.accordee) {
+      await _localiser();
+      return;
+    }
+    _etat = switch (permission) {
+      PermissionPosition.refuseeDefinitivement =>
+        EtatLocalisation.refuseeDefinitivement,
+      _ => _dejaDemandee
+          ? EtatLocalisation.refusee
+          : EtatLocalisation.jamaisDemandee,
+    };
     notifyListeners();
   }
 
-  Future<void> localiserAuto({DepotReglages? reglages}) async {
-    if (_etat == EtatLocalisation.recherche) return;
-
-    _etat = EtatLocalisation.recherche;
-    _erreur = null;
-    notifyListeners();
-
-    try {
-      final serviceActif = await GeolocatorPlatform.instance.isLocationServiceEnabled();
-      if (!serviceActif) {
-        _etat = EtatLocalisation.gpsCoup;
-        _erreur = 'GPS désactivé';
-        notifyListeners();
-        return;
-      }
-
-      var permission = await GeolocatorPlatform.instance.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await GeolocatorPlatform.instance.requestPermission();
-        if (permission == LocationPermission.denied) {
-          _etat = EtatLocalisation.refusee;
-          _erreur = 'Permission refusée';
-          notifyListeners();
-          return;
-        }
-      }
-      if (permission == LocationPermission.deniedForever) {
+  /// Vrai si la permission n'est pas accordée (l'état est alors mis à jour).
+  bool _appliquerRefus(PermissionPosition permission) {
+    switch (permission) {
+      case PermissionPosition.accordee:
+        return false;
+      case PermissionPosition.refusee:
+        _etat = EtatLocalisation.refusee;
+      case PermissionPosition.refuseeDefinitivement:
         _etat = EtatLocalisation.refuseeDefinitivement;
-        _erreur = 'Permission bloquée définitivement';
-        notifyListeners();
-        return;
-      }
-
-      // Dernière position connue (instantané, peut être null au tout premier lancement)
-      final derniere = await GeolocatorPlatform.instance.getLastKnownPosition();
-      if (derniere != null && _position == null) {
-        _position = DonneesPosition(
-          latitude: derniere.latitude,
-          longitude: derniere.longitude,
-          nomAffiche: '${derniere.latitude.toStringAsFixed(2)}, ${derniere.longitude.toStringAsFixed(2)}',
-          mode: ModeLocalisation.auto,
-          dateFix: DateTime.now(),
-        );
-        _etat = EtatLocalisation.disponible;
-        notifyListeners();
-      }
-
-      // Position fraîche (GPS)
-      final pos = await GeolocatorPlatform.instance.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 30),
-        ),
-      );
-
-      String nomAffiche = '${pos.latitude.toStringAsFixed(2)}, ${pos.longitude.toStringAsFixed(2)}';
-      try {
-        final placemarks = await Geocoding().placemarkFromCoordinates(pos.latitude, pos.longitude);
-        if (placemarks.isNotEmpty) {
-          final p = placemarks.first;
-          final parties = <String>[
-            if (p.locality != null && p.locality!.isNotEmpty) p.locality!,
-            if (p.country != null && p.country!.isNotEmpty) p.country!,
-          ];
-          if (parties.isNotEmpty) nomAffiche = parties.join(', ');
-        }
-      } catch (_) {}
-
-      _position = DonneesPosition(
-        latitude: pos.latitude,
-        longitude: pos.longitude,
-        nomAffiche: nomAffiche,
-        mode: ModeLocalisation.auto,
-        dateFix: DateTime.now(),
-      );
-      _etat = EtatLocalisation.disponible;
-      _erreur = null;
-      if (reglages != null) await _persisterPosition(reglages);
-    } catch (e) {
-      if (_position != null) {
-        _etat = EtatLocalisation.disponible;
-        _erreur = null;
-      } else {
-        _etat = EtatLocalisation.echec;
-        _erreur = e.toString();
-      }
     }
     notifyListeners();
+    return true;
+  }
+
+  Future<void> _localiser() async {
+    if (!await _source.serviceActif()) {
+      _etat = EtatLocalisation.gpsCoupe;
+      notifyListeners();
+      return;
+    }
+    _etat = EtatLocalisation.recherche;
+    notifyListeners();
+
+    final coordonnees = await _sansErreur(() => _source.positionActuelle(delaiRecherche)) ??
+        await _sansErreur(_source.dernierePositionConnue);
+
+    // L'utilisateur a choisi une ville pendant la recherche : son choix prime.
+    if (_mode == ModeLocalisation.manuel) return;
+
+    if (coordonnees == null) {
+      _etat = EtatLocalisation.echec;
+      notifyListeners();
+      return;
+    }
+    await _definirPosition(coordonnees);
+  }
+
+  Future<void> _definirPosition(Coordonnees c) async {
+    final maintenant = _horloge();
+    _position = DonneesPosition(
+      latitude: c.latitude,
+      longitude: c.longitude,
+      mode: _mode,
+      dateFix: maintenant,
+    );
+    _lieu = villeLaPlusProche(c.latitude, c.longitude);
+    _etat = EtatLocalisation.disponible;
+    notifyListeners();
+    await _reglages.ecrireValeur(_cleLatitude, c.latitude.toString());
+    await _reglages.ecrireValeur(_cleLongitude, c.longitude.toString());
+    await _reglages.ecrireValeur(_cleDate, maintenant.toIso8601String());
+  }
+
+  Future<void> _changerMode(ModeLocalisation mode) async {
+    if (_mode == mode) return;
+    _mode = mode;
+    await _reglages.ecrireValeur(_cleMode, mode.name);
+  }
+
+  Future<void> _executer(Future<void> Function() action) {
+    final enCours = _operation;
+    if (enCours != null) return enCours;
+    final operation = () async {
+      try {
+        await action();
+      } catch (e) {
+        debugPrint('Localisation : $e');
+        _etat = EtatLocalisation.echec;
+        notifyListeners();
+      } finally {
+        _operation = null;
+      }
+    }();
+    _operation = operation;
+    return operation;
+  }
+
+  Future<T?> _sansErreur<T>(Future<T?> Function() action) async {
+    try {
+      return await action();
+    } catch (e) {
+      debugPrint('Localisation : $e');
+      return null;
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_observe) WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 }

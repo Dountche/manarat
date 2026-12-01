@@ -11,7 +11,8 @@ import 'package:manarat/modules/profil/ecrans/profil.dart';
 import 'package:manarat/modules/profil/ecrans/parametres.dart';
 import 'package:manarat/modules/suivi/ecrans/suivi.dart';
 import 'package:manarat/modules/suivi/ecrans/plan_lecture.dart';
-import 'package:manarat/modules/priere/ecrans/calendrier_hegirien.dart';
+import 'package:manarat/modules/priere/ecrans/diagnostic_notifications.dart';
+import 'package:manarat/modules/priere/ecrans/fiabilite_notifications.dart';
 import 'package:manarat/modules/priere/ecrans/reglages_adhan.dart';
 import 'package:manarat/modules/priere/ecrans/qibla.dart';
 import 'package:manarat/coeur/theme/apercu_theme.dart';
@@ -50,17 +51,24 @@ final GoRouter routeur = GoRouter(
               builder: (context, state) => const EcranPriere(),
               routes: [
                 GoRoute(
-                  path: 'calendrier',
-                  parentNavigatorKey: _cleNavigateurRacine,
-                  builder: (context, state) =>
-                      const EcranCalendrierHegirien(),
-                ),
-                GoRoute(
                   path: 'reglages-adhan',
                   parentNavigatorKey: _cleNavigateurRacine,
                   builder: (context, state) =>
                       const EcranReglagesAdhan(),
                 ),
+                GoRoute(
+                  path: 'fiabilite-notifications',
+                  parentNavigatorKey: _cleNavigateurRacine,
+                  builder: (context, state) =>
+                      const EcranFiabiliteNotifications(),
+                ),
+                if (kDebugMode)
+                  GoRoute(
+                    path: 'diagnostic-notifications',
+                    parentNavigatorKey: _cleNavigateurRacine,
+                    builder: (context, state) =>
+                        const EcranDiagnosticNotifications(),
+                  ),
               ],
             ),
           ],

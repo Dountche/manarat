@@ -137,6 +137,7 @@ Future<void> _confirmerEffacement(BuildContext context, S s, CouleursManarat cou
   if (confirme == true && context.mounted) {
     await depotSuivi.effacerToutesDonnees();
     await reglages.charger();
+    localisation.reinitialiser();
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(s.profilEffacerDonnees)),
