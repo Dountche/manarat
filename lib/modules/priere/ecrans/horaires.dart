@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:manarat/coeur/appli.dart';
@@ -8,7 +9,9 @@ import 'package:manarat/modules/accueil/ecrans/localisation_ui.dart';
 import 'package:manarat/modules/accueil/services/localisation.dart';
 import 'package:manarat/modules/priere/ecrans/cadran_qibla.dart';
 import 'package:manarat/modules/priere/ecrans/selecteurs_calcul.dart';
+import 'package:manarat/modules/priere/services/boussole.dart';
 import 'package:manarat/modules/priere/services/libelles_priere.dart';
+import 'package:manarat/modules/priere/services/suivi_boussole.dart';
 
 /// Chaque carte s'abonne elle-même aux services qu'elle lit : un widget
 /// `const` renvoyé par un builder parent ne serait jamais reconstruit.
@@ -291,12 +294,80 @@ class _LigneLieu extends StatelessWidget {
   }
 }
 
-class _SectionQibla extends StatelessWidget {
+/// Cadran vivant, comme sur l'écran Qibla. Le capteur ne tourne que si la
+/// carte est à l'écran : onglet caché, écran par-dessus ou appli en
+/// arrière-plan coupent la lecture (TickerMode).
+class _SectionQibla extends StatefulWidget {
   const _SectionQibla();
 
   @override
+  State<_SectionQibla> createState() => _SectionQiblaState();
+}
+
+class _SectionQiblaState extends State<_SectionQibla> {
+  final _boussole = SuiviBoussole();
+  final _alignement = DetecteurAlignement();
+  ValueListenable<TickerModeData>? _visible;
+
+  @override
+  void initState() {
+    super.initState();
+    localisation.addListener(_mettreAJourActivation);
+    _boussole.addListener(_surCap);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final visible = TickerMode.getValuesNotifier(context);
+    if (!identical(visible, _visible)) {
+      _visible?.removeListener(_mettreAJourActivation);
+      _visible = visible..addListener(_mettreAJourActivation);
+    }
+    _mettreAJourActivation();
+  }
+
+  @override
+  void dispose() {
+    localisation.removeListener(_mettreAJourActivation);
+    _visible?.removeListener(_mettreAJourActivation);
+    _boussole.removeListener(_surCap);
+    _boussole.dispose();
+    super.dispose();
+  }
+
+  void _mettreAJourActivation() {
+    final position = localisation.position;
+    if (position != null && (_visible?.value.enabled ?? false)) {
+      _boussole.definirPosition(position.latitude, position.longitude);
+      _boussole.demarrer();
+    } else {
+      _boussole.arreter();
+    }
+  }
+
+  void _surCap() {
+    final cap = _boussole.cap;
+    final direction = _directionQibla;
+    if (_boussole.enDirect && cap != null && direction != null) {
+      _alignement.mettreAJour(cap: cap, direction: direction);
+    } else {
+      _alignement.reinitialiser();
+    }
+  }
+
+  double? get _directionQibla {
+    final position = localisation.position;
+    if (position == null) return null;
+    return calculPriere.directionQibla(
+      latitude: position.latitude,
+      longitude: position.longitude,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: localisation,
+        listenable: Listenable.merge([localisation, _boussole]),
         builder: (context, _) => _contenu(context),
       );
 
@@ -304,13 +375,9 @@ class _SectionQibla extends StatelessWidget {
     final s = S.of(context);
     final theme = Theme.of(context);
     final couleurs = theme.extension<CouleursManarat>()!;
-    final position = localisation.position;
-    final direction = position == null
-        ? null
-        : calculPriere.directionQibla(
-            latitude: position.latitude,
-            longitude: position.longitude,
-          );
+    final direction = _directionQibla;
+    final cap = _boussole.cap;
+    final enDirect = _boussole.enDirect && cap != null;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -339,7 +406,12 @@ class _SectionQibla extends StatelessWidget {
                     direction.toStringAsFixed(0),
                     directionCardinale(s, direction),
                   ),
-                  child: CadranQibla(directionQibla: direction),
+                  child: CadranQibla(
+                    directionQibla: direction,
+                    cap: enDirect ? cap : 0,
+                    repereFixe: enDirect,
+                    aligne: enDirect && _alignement.aligne,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Text(

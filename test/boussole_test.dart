@@ -71,4 +71,24 @@ void main() {
     expect(seuilAlignementDegres, 3);
     expect(seuilDesalignementDegres, greaterThan(seuilAlignementDegres));
   });
+
+  test('détecteur d\'alignement : une seule vibration, pas de clignotement', () {
+    final detecteur = DetecteurAlignement();
+    expect(detecteur.mettreAJour(cap: 60, direction: 65), isFalse);
+    expect(detecteur.aligne, isFalse);
+
+    expect(detecteur.mettreAJour(cap: 63, direction: 65), isTrue);
+    expect(detecteur.mettreAJour(cap: 61, direction: 65), isFalse);
+    expect(detecteur.aligne, isTrue);
+
+    expect(detecteur.mettreAJour(cap: 59, direction: 65), isFalse);
+    expect(detecteur.aligne, isFalse);
+
+    expect(detecteur.mettreAJour(cap: 66, direction: 65), isTrue);
+  });
+
+  test('alignement à travers le nord : cap 359°, Qibla 1°', () {
+    final detecteur = DetecteurAlignement();
+    expect(detecteur.mettreAJour(cap: 359, direction: 1), isTrue);
+  });
 }

@@ -60,6 +60,24 @@ FiabiliteBoussole fiabiliteBoussole(double? precisionDegres) {
 const seuilAlignementDegres = 3.0;
 const seuilDesalignementDegres = 5.0;
 
+class DetecteurAlignement {
+  bool _aligne = false;
+
+  bool get aligne => _aligne;
+
+  /// Vrai seulement au moment où l'alignement commence (vibration).
+  bool mettreAJour({required double cap, required double direction}) {
+    final ecart = ecartAngulaire(cap, direction).abs();
+    final avant = _aligne;
+    _aligne = avant
+        ? ecart <= seuilDesalignementDegres
+        : ecart <= seuilAlignementDegres;
+    return _aligne && !avant;
+  }
+
+  void reinitialiser() => _aligne = false;
+}
+
 /// Déclinaison magnétique (est positive). Android renvoie un cap magnétique :
 /// on la calcule avec le modèle magnétique mondial embarqué dans le système.
 /// iOS fournit déjà un cap vrai : 0.

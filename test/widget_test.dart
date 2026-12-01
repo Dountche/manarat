@@ -1,10 +1,12 @@
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/bd/base.dart';
 import 'package:manarat/main.dart';
 import 'package:manarat/modules/accueil/services/localisation.dart';
+import 'package:manarat/modules/priere/ecrans/cadran_qibla.dart';
 import 'package:manarat/modules/priere/ecrans/horaires.dart';
 import 'package:manarat/modules/suivi/ecrans/suivi.dart';
 
@@ -64,6 +66,13 @@ void main() {
   });
 
   testWidgets('Onglet Prière : horaires, Qibla, réglages ; onglet Suivi : calendrier', (tester) async {
+    // Boussole simulée : téléphone orienté à 30°.
+    tester.binding.defaultBinaryMessenger.setMockStreamHandler(
+      const EventChannel('hemanthraj/flutter_compass'),
+      MockStreamHandler.inline(onListen: (arguments, sortie) {
+        sortie.success([30.0, 30.0, 15.0]);
+      }),
+    );
     await demarrer(
       tester,
       source: SourcePositionFactice(),
@@ -94,6 +103,11 @@ void main() {
     await tester.scrollUntilVisible(find.text('Ouvrir la boussole'), 300,
         scrollable: listeHoraires);
     expect(find.text('Ouvrir la boussole'), findsOneWidget);
+    await patienter(tester, 2);
+    final cadran = tester.widget<CadranQibla>(find.byType(CadranQibla));
+    expect(cadran.cap, closeTo(30, 0.01), reason: 'le cadran de la carte suit le téléphone');
+    expect(cadran.repereFixe, isTrue);
+    expect(cadran.directionQibla, closeTo(65, 1));
     await tester.scrollUntilVisible(find.text('Méthode de calcul'), 300,
         scrollable: listeHoraires);
     expect(find.text('Ligue islamique mondiale'), findsOneWidget);
