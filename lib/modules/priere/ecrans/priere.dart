@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/modules/priere/ecrans/horaires.dart';
 import 'package:manarat/modules/suivi/ecrans/suivi.dart';
