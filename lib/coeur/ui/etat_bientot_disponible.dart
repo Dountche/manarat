@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
