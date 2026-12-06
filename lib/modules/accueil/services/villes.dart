@@ -1,14 +1,55 @@
 import 'dart:math' as math;
 
 class Ville {
-  const Ville(this.nom, this.pays, this.latitude, this.longitude);
+  const Ville(
+    this.nom,
+    this.pays,
+    this.latitude,
+    this.longitude, {
+    this.agglomeration,
+  });
 
   final String nom;
   final String pays;
   final double latitude;
   final double longitude;
 
-  String get libelle => pays.isEmpty ? nom : '$nom, $pays';
+  /// Pour une commune : la ville dont elle fait partie (« Abidjan »).
+  final String? agglomeration;
+
+  /// « Koumassi, Abidjan » pour une commune, « Bouaké, Côte d'Ivoire » sinon.
+  String get libelle {
+    final agglo = agglomeration;
+    if (agglo != null) return '$nom, $agglo';
+    return pays.isEmpty ? nom : '$nom, $pays';
+  }
+
+  /// Sous-titre dans la liste de choix.
+  String get contexte {
+    final agglo = agglomeration;
+    if (agglo != null) return pays.isEmpty ? agglo : '$agglo, $pays';
+    return pays;
+  }
+}
+
+/// Commune d'une grande ville, décrite par plusieurs points répartis sur son
+/// territoire : le point le plus proche donne la commune, ce qui suit ses
+/// limites à quelques centaines de mètres près. Le premier point est son centre.
+class Commune {
+  const Commune(this.nom, this.agglomeration, this.pays, this.points);
+
+  final String nom;
+  final String agglomeration;
+  final String pays;
+  final List<(double, double)> points;
+
+  Ville get commeVille => Ville(
+        nom,
+        pays,
+        points.first.$1,
+        points.first.$2,
+        agglomeration: agglomeration,
+      );
 }
 
 class LieuProche {
@@ -28,34 +69,55 @@ double distanceKm(double lat1, double lon1, double lat2, double lon2) {
   return 2 * rayonTerreKm * math.asin(math.min(1, math.sqrt(a)));
 }
 
-LieuProche villeLaPlusProche(double latitude, double longitude) {
-  var meilleure = villes.first;
+/// Commune ou ville la plus proche, sans aucun accès réseau. Une ville
+/// découpée en communes (Abidjan) n'est jamais nommée en bloc : ce sont ses
+/// communes qui la représentent.
+LieuProche lieuLePlusProche(double latitude, double longitude) {
+  final agglomerations = {for (final c in communes) c.agglomeration};
+  Ville? meilleur;
   var meilleureDistance = double.infinity;
+
+  for (final commune in communes) {
+    for (final (lat, lon) in commune.points) {
+      final d = distanceKm(latitude, longitude, lat, lon);
+      if (d < meilleureDistance) {
+        meilleur = commune.commeVille;
+        meilleureDistance = d;
+      }
+    }
+  }
   for (final ville in villes) {
+    if (agglomerations.contains(ville.nom)) continue;
     final d = distanceKm(latitude, longitude, ville.latitude, ville.longitude);
     if (d < meilleureDistance) {
-      meilleure = ville;
+      meilleur = ville;
       meilleureDistance = d;
     }
   }
-  return LieuProche(meilleure, meilleureDistance);
+  return LieuProche(meilleur!, meilleureDistance);
 }
 
-/// Recherche sans accents ni casse ; les villes dont le nom commence par la
-/// requête passent en premier.
+/// Villes et communes proposées au choix manuel.
+final List<Ville> lieuxAuChoix = [
+  ...villes,
+  for (final commune in communes) commune.commeVille,
+];
+
+/// Recherche sans accents ni casse, sur le nom, la ville et le pays ; les
+/// lieux dont le nom commence par la requête passent en premier.
 List<Ville> rechercherVilles(String requete) {
   final q = normaliserTexte(requete);
-  final triees = [...villes]
+  final tries = [...lieuxAuChoix]
     ..sort((a, b) => normaliserTexte(a.nom).compareTo(normaliserTexte(b.nom)));
-  if (q.isEmpty) return triees;
+  if (q.isEmpty) return tries;
   final debut = <Ville>[];
   final contient = <Ville>[];
-  for (final ville in triees) {
-    final nom = normaliserTexte(ville.nom);
+  for (final lieu in tries) {
+    final nom = normaliserTexte(lieu.nom);
     if (nom.startsWith(q)) {
-      debut.add(ville);
-    } else if (nom.contains(q) || normaliserTexte(ville.pays).contains(q)) {
-      contient.add(ville);
+      debut.add(lieu);
+    } else if (nom.contains(q) || normaliserTexte(lieu.contexte).contains(q)) {
+      contient.add(lieu);
     }
   }
   return [...debut, ...contient];
@@ -81,6 +143,66 @@ String normaliserTexte(String texte) {
   }
   return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
 }
+
+/// Les 10 communes de la ville d'Abidjan. Bingerville, Anyama et Songon
+/// (district d'Abidjan) sont des villes de la liste principale.
+const communes = <Commune>[
+  Commune('Plateau', 'Abidjan', "Côte d'Ivoire", [(5.322, -4.019)]),
+  Commune('Adjamé', 'Abidjan', "Côte d'Ivoire", [
+    (5.355, -4.022),
+    (5.372, -4.015),
+  ]),
+  Commune('Attécoubé', 'Abidjan', "Côte d'Ivoire", [
+    (5.335, -4.043),
+    (5.322, -4.058),
+    (5.365, -4.045),
+  ]),
+  Commune('Yopougon', 'Abidjan', "Côte d'Ivoire", [
+    (5.340, -4.075),
+    (5.360, -4.080),
+    (5.322, -4.097),
+    (5.330, -4.120),
+    (5.375, -4.095),
+  ]),
+  Commune('Abobo', 'Abidjan', "Côte d'Ivoire", [
+    (5.418, -4.017),
+    (5.440, -4.035),
+    (5.455, -4.052),
+    (5.418, -3.997),
+  ]),
+  Commune('Cocody', 'Abidjan', "Côte d'Ivoire", [
+    (5.345, -3.990),
+    (5.370, -3.997),
+    (5.398, -3.990),
+    (5.365, -3.965),
+    (5.372, -3.945),
+    (5.378, -3.925),
+    (5.340, -3.935),
+    (5.333, -3.968),
+  ]),
+  Commune('Treichville', 'Abidjan', "Côte d'Ivoire", [
+    (5.295, -4.008),
+    (5.300, -3.999),
+  ]),
+  Commune('Marcory', 'Abidjan', "Côte d'Ivoire", [
+    (5.302, -3.985),
+    (5.282, -3.975),
+    (5.298, -3.968),
+  ]),
+  Commune('Koumassi', 'Abidjan', "Côte d'Ivoire", [
+    (5.295, -3.948),
+    (5.302, -3.930),
+    (5.285, -3.940),
+  ]),
+  Commune('Port-Bouët', 'Abidjan', "Côte d'Ivoire", [
+    (5.252, -3.930),
+    (5.260, -4.000),
+    (5.257, -3.968),
+    (5.250, -3.900),
+    (5.258, -3.870),
+    (5.245, -3.840),
+  ]),
+];
 
 /// Villes principales (coordonnées du centre, 2 décimales : ≈ 1 km, sans effet
 /// mesurable sur les horaires). Données géographiques, aucune API réseau.

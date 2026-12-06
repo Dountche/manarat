@@ -219,6 +219,14 @@ class _FeuilleChoixLieuState extends State<_FeuilleChoixLieu> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                subtitle: localisation.mode == ModeLocalisation.auto &&
+                        localisation.precisionReduite
+                    ? Text(
+                        s.localisationPreciser,
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: couleurs.texteSecondaire),
+                      )
+                    : null,
                 onTap: () {
                   Navigator.of(context).pop();
                   localisation.demanderEtLocaliser();
@@ -262,10 +270,10 @@ class _FeuilleChoixLieuState extends State<_FeuilleChoixLieu> {
                           final ville = _resultats[index];
                           return ListTile(
                             title: Text(ville.nom),
-                            subtitle: ville.pays.isEmpty
+                            subtitle: ville.contexte.isEmpty
                                 ? null
                                 : Text(
-                                    ville.pays,
+                                    ville.contexte,
                                     style: theme.textTheme.bodySmall
                                         ?.copyWith(color: couleurs.texteSecondaire),
                                   ),

@@ -80,6 +80,7 @@ void main() {
         'position_lat': '5.35',
         'position_lon': '-4.01',
         'position_mode': 'manuel',
+        'position_lieu': "Abidjan||Côte d'Ivoire",
       },
     );
     await patienter(tester);

@@ -42,20 +42,26 @@ void main() {
 
   group('nom du lieu, sans aucun accès réseau', () {
     test('dans la ville', () {
-      final p = position(5.35, -4.01);
-      expect(libelleLieu(s, p, villeLaPlusProche(p.latitude, p.longitude)),
-          "Abidjan, Côte d'Ivoire");
+      final p = position(7.69, -5.03);
+      expect(libelleLieu(s, p, lieuLePlusProche(p.latitude, p.longitude)),
+          "Bouaké, Côte d'Ivoire");
+    });
+
+    test('commune d\'Abidjan', () {
+      final p = position(5.292, -3.945);
+      expect(libelleLieu(s, p, lieuLePlusProche(p.latitude, p.longitude)),
+          'Koumassi, Abidjan');
     });
 
     test('à une vingtaine de km d\'une ville : « Près de »', () {
       final p = position(5.70, -4.20);
-      expect(libelleLieu(s, p, villeLaPlusProche(p.latitude, p.longitude)),
+      expect(libelleLieu(s, p, lieuLePlusProche(p.latitude, p.longitude)),
           startsWith('Près de '));
     });
 
     test('loin de toute ville connue : coordonnées', () {
       final p = position(0, -30);
-      expect(libelleLieu(s, p, villeLaPlusProche(p.latitude, p.longitude)),
+      expect(libelleLieu(s, p, lieuLePlusProche(p.latitude, p.longitude)),
           '0,00° N · 30,00° O');
     });
   });

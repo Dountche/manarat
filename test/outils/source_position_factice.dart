@@ -11,11 +11,19 @@ class SourcePositionFactice implements SourcePosition {
     this.derniere,
     this.attente,
     this.erreur,
+    this.reduite = false,
+    this.passeEnPrecise = true,
   });
 
   PermissionPosition permission;
   PermissionPosition reponseDemande;
   bool serviceEstActif;
+
+  /// Accès « Approximative » seulement.
+  bool reduite;
+
+  /// Réponse de l'utilisateur à la proposition de passer en « Précise ».
+  bool passeEnPrecise;
   Coordonnees? position;
   Coordonnees? derniere;
   Future<void>? attente;
@@ -40,8 +48,12 @@ class SourcePositionFactice implements SourcePosition {
   Future<PermissionPosition> demanderPermission() async {
     demandes++;
     permission = reponseDemande;
+    if (passeEnPrecise) reduite = false;
     return reponseDemande;
   }
+
+  @override
+  Future<bool> precisionReduite() async => reduite;
 
   @override
   Future<Coordonnees?> positionActuelle(Duration delai) async {

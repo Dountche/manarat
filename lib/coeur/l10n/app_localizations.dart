@@ -861,6 +861,18 @@ abstract class S {
   /// **'Ville choisie'**
   String get localisationModeManuel;
 
+  /// No description provided for @localisationModeApproximatif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position approximative'**
+  String get localisationModeApproximatif;
+
+  /// No description provided for @localisationPreciser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position approximative : touche pour autoriser la position précise (commune exacte).'**
+  String get localisationPreciser;
+
   /// No description provided for @localisationChanger.
   ///
   /// In fr, this message translates to:

@@ -408,6 +408,13 @@ class SFr extends S {
   String get localisationModeManuel => 'Ville choisie';
 
   @override
+  String get localisationModeApproximatif => 'Position approximative';
+
+  @override
+  String get localisationPreciser =>
+      'Position approximative : touche pour autoriser la position précise (commune exacte).';
+
+  @override
   String get localisationChanger => 'Changer';
 
   @override

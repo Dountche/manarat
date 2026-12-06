@@ -246,7 +246,7 @@ class _LigneLieu extends StatelessWidget {
     final position = localisation.position;
     final texte = position == null
         ? s.localisationNonDefinie
-        : '${libelleLieu(s, position, localisation.lieu)} · ${localisation.mode == ModeLocalisation.auto ? s.localisationModeAuto : s.localisationModeManuel}';
+        : '${libelleLieu(s, position, localisation.lieu)} · ${_libelleMode(s)}';
 
     return InkWell(
       onTap: () => ouvrirChoixLieu(context),
@@ -292,6 +292,13 @@ class _LigneLieu extends StatelessWidget {
       ),
     );
   }
+}
+
+String _libelleMode(S s) {
+  if (localisation.mode == ModeLocalisation.manuel) return s.localisationModeManuel;
+  return localisation.precisionReduite
+      ? s.localisationModeApproximatif
+      : s.localisationModeAuto;
 }
 
 /// Cadran vivant, comme sur l'écran Qibla. Le capteur ne tourne que si la
