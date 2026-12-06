@@ -54,7 +54,7 @@ void main() {
       expect(l.etat, EtatLocalisation.disponible);
       expect(l.mode, ModeLocalisation.auto);
       expect(l.position!.latitude, 5.35);
-      expect(l.lieu!.ville.nom, 'Abidjan');
+      expect(l.lieu!.ville.agglomeration, 'Abidjan');
       expect(await reglages.lireValeur('position_lat'), '5.35');
       expect(await reglages.lireValeur('position_lon'), '-4.01');
       expect(await reglages.lireValeur('localisation_demandee'), 'true');
@@ -189,7 +189,80 @@ void main() {
       await l.choisirVille(villes.firstWhere((v) => v.nom == 'Man'));
       await l.demanderEtLocaliser();
       expect(l.mode, ModeLocalisation.auto);
-      expect(l.lieu!.ville.nom, 'Abidjan');
+      expect(l.lieu!.ville.agglomeration, 'Abidjan');
+    });
+
+    test('le lieu choisi est affiché tel quel, même après redémarrage', () async {
+      final l = creer(SourcePositionFactice());
+      final abidjanVille = villes.firstWhere((v) => v.nom == 'Abidjan');
+      await l.choisirVille(abidjanVille);
+      expect(l.lieu!.ville.libelle, "Abidjan, Côte d'Ivoire");
+
+      final relance = creer(SourcePositionFactice());
+      await relance.restaurer();
+      expect(relance.lieu!.ville.libelle, "Abidjan, Côte d'Ivoire");
+    });
+
+    test('une commune choisie reste cette commune', () async {
+      final l = creer(SourcePositionFactice());
+      final cocody = lieuxAuChoix.firstWhere((v) => v.nom == 'Cocody');
+      await l.choisirVille(cocody);
+
+      final relance = creer(SourcePositionFactice());
+      await relance.restaurer();
+      expect(relance.lieu!.ville.libelle, 'Cocody, Abidjan');
+    });
+  });
+
+  group('Position précise', () {
+    const koumassi = Coordonnees(5.292, -3.945);
+
+    test('démarrage avec accès approximatif : aucune demande, signalé comme approximatif', () async {
+      final source = SourcePositionFactice(
+        permission: PermissionPosition.accordee,
+        reduite: true,
+        position: koumassi,
+      );
+      final l = creer(source);
+      await l.verifierSansDemander();
+      expect(source.demandes, 0);
+      expect(l.precisionReduite, isTrue);
+    });
+
+    test('« Utiliser ma position » propose de passer en précise', () async {
+      final source = SourcePositionFactice(
+        permission: PermissionPosition.accordee,
+        reduite: true,
+        position: koumassi,
+      );
+      final l = creer(source);
+      await l.demanderEtLocaliser();
+      expect(source.demandes, 1);
+      expect(l.precisionReduite, isFalse);
+      expect(l.lieu!.ville.libelle, 'Koumassi, Abidjan');
+    });
+
+    test('refus de la position précise : on garde l\'approximative, sans erreur', () async {
+      final source = SourcePositionFactice(
+        permission: PermissionPosition.accordee,
+        reduite: true,
+        passeEnPrecise: false,
+        position: koumassi,
+      );
+      final l = creer(source);
+      await l.demanderEtLocaliser();
+      expect(l.etat, EtatLocalisation.disponible);
+      expect(l.precisionReduite, isTrue);
+    });
+
+    test('accès déjà précis : aucune demande', () async {
+      final source = SourcePositionFactice(
+        permission: PermissionPosition.accordee,
+        position: koumassi,
+      );
+      final l = creer(source);
+      await l.demanderEtLocaliser();
+      expect(source.demandes, 0);
     });
   });
 

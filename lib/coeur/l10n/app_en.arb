@@ -150,6 +150,8 @@
   "localisationNonDefinie": "Location not set",
   "localisationModeAuto": "Automatic location",
   "localisationModeManuel": "Chosen city",
+  "localisationModeApproximatif": "Approximate location",
+  "localisationPreciser": "Approximate location: tap to allow precise location (exact district).",
   "localisationChanger": "Change",
   "lieuPresDe": "Near {lieu}",
   "@lieuPresDe": {

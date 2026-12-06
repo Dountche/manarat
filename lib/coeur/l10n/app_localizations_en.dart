@@ -407,6 +407,13 @@ class SEn extends S {
   String get localisationModeManuel => 'Chosen city';
 
   @override
+  String get localisationModeApproximatif => 'Approximate location';
+
+  @override
+  String get localisationPreciser =>
+      'Approximate location: tap to allow precise location (exact district).';
+
+  @override
   String get localisationChanger => 'Change';
 
   @override

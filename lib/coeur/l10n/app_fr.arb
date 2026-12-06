@@ -150,6 +150,8 @@
   "localisationNonDefinie": "Position non définie",
   "localisationModeAuto": "Position automatique",
   "localisationModeManuel": "Ville choisie",
+  "localisationModeApproximatif": "Position approximative",
+  "localisationPreciser": "Position approximative : touche pour autoriser la position précise (commune exacte).",
   "localisationChanger": "Changer",
   "lieuPresDe": "Près de {lieu}",
   "@lieuPresDe": {

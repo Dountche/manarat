@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Position approximative, au premier plan uniquement : suffisante pour les
-         horaires et la Qibla. Jamais de localisation en arrière-plan. -->
+    <!-- Position au premier plan uniquement, jamais en arrière-plan. Android 12+
+         laisse choisir « Précise » (commune exacte) ou « Approximative ». -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <!-- Notifications d'adhan programmées. -->
