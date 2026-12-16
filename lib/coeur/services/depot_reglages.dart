@@ -23,12 +23,16 @@ class DepotReglages extends ChangeNotifier {
   };
   int _decalageRamadan = 0;
   bool _dateChangeMaghrib = false;
+  String _prenom = '';
   DateTime _datePremierLancement = DateTime(2000);
   String _sonAdhan = 'systeme';
 
   String get sonAdhan => _sonAdhan;
   int get decalageRamadan => _decalageRamadan;
   bool get dateChangeMaghrib => _dateChangeMaghrib;
+
+  /// Prénom local, facultatif : reste sur le téléphone, jamais envoyé.
+  String get prenom => _prenom;
   DateTime get datePremierLancement => _datePremierLancement;
 
   final Map<String, int> _ajustements = {
@@ -105,6 +109,7 @@ class DepotReglages extends ChangeNotifier {
     _decalageRamadan = int.tryParse(map['decalage_ramadan'] ?? '') ?? 0;
     _dateChangeMaghrib = map['date_change_maghrib'] == 'true';
     _sonAdhan = map['son_adhan'] ?? 'systeme';
+    _prenom = map['prenom'] ?? '';
 
     final dateLancementStr = map['date_premier_lancement'];
     if (dateLancementStr != null) {
@@ -117,6 +122,16 @@ class DepotReglages extends ChangeNotifier {
       _datePremierLancement = DateTime(n.year, n.month, n.day);
       await _ecrire('date_premier_lancement', _datePremierLancement.toIso8601String());
     }
+  }
+
+  static const longueurMaxPrenom = 40;
+
+  Future<void> changerPrenom(String valeur) async {
+    var propre = valeur.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (propre.length > longueurMaxPrenom) propre = propre.substring(0, longueurMaxPrenom);
+    _prenom = propre;
+    await _ecrire('prenom', propre);
+    notifyListeners();
   }
 
   Future<void> changerTheme(ChoixTheme valeur) async {

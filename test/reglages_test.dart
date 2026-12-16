@@ -138,4 +138,19 @@ void main() {
     expect(depot2.notifPriere('fajr'), false);
     expect(depot2.notifPriere('dhuhr'), true);
   });
+
+  group('Prénom local', () {
+    test('vide par défaut', () => expect(depot.prenom, ''));
+
+    test('nettoyé, limité et mémorisé', () async {
+      await depot.changerPrenom('  Awa   Marie ');
+      expect(depot.prenom, 'Awa Marie');
+      await depot.changerPrenom('x' * 60);
+      expect(depot.prenom.length, DepotReglages.longueurMaxPrenom);
+      await depot.changerPrenom('Kader');
+      final relu = DepotReglages(bdTest);
+      await relu.charger();
+      expect(relu.prenom, 'Kader');
+    });
+  });
 }

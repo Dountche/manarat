@@ -924,7 +924,7 @@ class SAr extends S {
 
   @override
   String get profilEffacerConfirmation =>
-      'All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.';
+      'Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.';
 
   @override
   String get profilEffacerBouton => 'Erase';
@@ -1020,4 +1020,48 @@ class SAr extends S {
   String widgetPriereNonFaite(String priere) {
     return '$priere : non notée';
   }
+
+  @override
+  String accueilSalutationPrenom(String prenom) {
+    return 'السّلام عليكم، $prenom';
+  }
+
+  @override
+  String get profilDonneesLocales => 'Tes données restent sur ce téléphone.';
+
+  @override
+  String profilSerie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'série $n jours',
+      one: 'série 1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profilSerieZero => 'Commence ta série aujourd\'hui';
+
+  @override
+  String get profilPrenomTitre => 'Ton prénom';
+
+  @override
+  String get profilPrenomAide =>
+      'Facultatif. Il reste sur ce téléphone et n\'est jamais envoyé.';
+
+  @override
+  String get profilModifierPrenom => 'Modifier le prénom';
+
+  @override
+  String get enregistrer => 'Enregistrer';
+
+  @override
+  String get profilExportSujet => 'Mes données Manārat';
+
+  @override
+  String get profilExportErreur => 'L\'export n\'a pas pu être préparé.';
+
+  @override
+  String get profilEffacerFait => 'Données locales effacées';
 }

@@ -461,7 +461,7 @@
   "suiviPrieresEtJeune": "متابعة الصيام والصلاة",
   "suiviPriereFuture": "Not yet time",
   "profilEffacerDonnees": "Erase my local data",
-  "profilEffacerConfirmation": "All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.",
+  "profilEffacerConfirmation": "Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.",
   "profilEffacerBouton": "Erase",
   "hadithNiyyahIntro": "The Prophet ﷺ said:",
   "hadithNiyyahTexte": "\"Actions are but by intentions, and every person will have only what they intended.\"",
@@ -496,5 +496,16 @@
   "widgetJeune": "Jeûne",
   "widgetPasDeJeune": "Pas de jeûne noté",
   "widgetPriereFaite": "{priere} : accomplie",
-  "widgetPriereNonFaite": "{priere} : non notée"
+  "widgetPriereNonFaite": "{priere} : non notée",
+  "accueilSalutationPrenom": "السّلام عليكم، {prenom}",
+  "profilDonneesLocales": "Tes données restent sur ce téléphone.",
+  "profilSerie": "{n, plural, =1{série 1 jour} other{série {n} jours}}",
+  "profilSerieZero": "Commence ta série aujourd'hui",
+  "profilPrenomTitre": "Ton prénom",
+  "profilPrenomAide": "Facultatif. Il reste sur ce téléphone et n'est jamais envoyé.",
+  "profilModifierPrenom": "Modifier le prénom",
+  "enregistrer": "Enregistrer",
+  "profilExportSujet": "Mes données Manārat",
+  "profilExportErreur": "L'export n'a pas pu être préparé.",
+  "profilEffacerFait": "Données locales effacées"
 }

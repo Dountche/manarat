@@ -42,9 +42,15 @@ class _Entete extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(
-            s.accueilSalutation,
-            style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+          // Abonné aux réglages : le widget parent est const.
+          child: ListenableBuilder(
+            listenable: reglages,
+            builder: (context, _) => Text(
+              reglages.prenom.isEmpty
+                  ? s.accueilSalutation
+                  : s.accueilSalutationPrenom(reglages.prenom),
+              style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
           ),
         ),
         IconButton(

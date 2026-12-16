@@ -924,7 +924,7 @@ class SEn extends S {
 
   @override
   String get profilEffacerConfirmation =>
-      'All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.';
+      'The following will be deleted from this phone:\n• your prayer log\n• your fasting log\n• all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders\n• scheduled prayer notifications\n\nThis cannot be undone.';
 
   @override
   String get profilEffacerBouton => 'Erase';
@@ -1020,4 +1020,48 @@ class SEn extends S {
   String widgetPriereNonFaite(String priere) {
     return '$priere: not logged';
   }
+
+  @override
+  String accueilSalutationPrenom(String prenom) {
+    return 'As Salamou\'alaykoum, $prenom';
+  }
+
+  @override
+  String get profilDonneesLocales => 'Your data stays on this phone.';
+
+  @override
+  String profilSerie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profilSerieZero => 'Start your streak today';
+
+  @override
+  String get profilPrenomTitre => 'Your first name';
+
+  @override
+  String get profilPrenomAide =>
+      'Optional. It stays on this phone and is never sent.';
+
+  @override
+  String get profilModifierPrenom => 'Edit first name';
+
+  @override
+  String get enregistrer => 'Save';
+
+  @override
+  String get profilExportSujet => 'My Manārat data';
+
+  @override
+  String get profilExportErreur => 'The export could not be prepared.';
+
+  @override
+  String get profilEffacerFait => 'Local data deleted';
 }

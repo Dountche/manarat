@@ -1758,7 +1758,7 @@ abstract class S {
   /// No description provided for @profilEffacerConfirmation.
   ///
   /// In fr, this message translates to:
-  /// **'Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.'**
+  /// **'Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.'**
   String get profilEffacerConfirmation;
 
   /// No description provided for @profilEffacerBouton.
@@ -1928,6 +1928,72 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'{priere} : non notée'**
   String widgetPriereNonFaite(String priere);
+
+  /// No description provided for @accueilSalutationPrenom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salam ʿalaykum, {prenom}'**
+  String accueilSalutationPrenom(String prenom);
+
+  /// No description provided for @profilDonneesLocales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes données restent sur ce téléphone.'**
+  String get profilDonneesLocales;
+
+  /// No description provided for @profilSerie.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{série 1 jour} other{série {n} jours}}'**
+  String profilSerie(int n);
+
+  /// No description provided for @profilSerieZero.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commence ta série aujourd\'hui'**
+  String get profilSerieZero;
+
+  /// No description provided for @profilPrenomTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton prénom'**
+  String get profilPrenomTitre;
+
+  /// No description provided for @profilPrenomAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif. Il reste sur ce téléphone et n\'est jamais envoyé.'**
+  String get profilPrenomAide;
+
+  /// No description provided for @profilModifierPrenom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le prénom'**
+  String get profilModifierPrenom;
+
+  /// No description provided for @enregistrer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get enregistrer;
+
+  /// No description provided for @profilExportSujet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes données Manārat'**
+  String get profilExportSujet;
+
+  /// No description provided for @profilExportErreur.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'export n\'a pas pu être préparé.'**
+  String get profilExportErreur;
+
+  /// No description provided for @profilEffacerFait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données locales effacées'**
+  String get profilEffacerFait;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

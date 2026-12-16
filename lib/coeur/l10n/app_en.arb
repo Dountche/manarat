@@ -461,7 +461,7 @@
   "suiviPrieresEtJeune": "Fasting & prayer tracking",
   "suiviPriereFuture": "Not yet time",
   "profilEffacerDonnees": "Erase my local data",
-  "profilEffacerConfirmation": "All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.",
+  "profilEffacerConfirmation": "The following will be deleted from this phone:\n• your prayer log\n• your fasting log\n• all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders\n• scheduled prayer notifications\n\nThis cannot be undone.",
   "profilEffacerBouton": "Erase",
   "hadithNiyyahIntro": "The Prophet ﷺ said:",
   "hadithNiyyahTexte": "\"Actions are but by intentions, and every person will have only what they intended.\"",
@@ -496,5 +496,16 @@
   "widgetJeune": "Fast",
   "widgetPasDeJeune": "No fast logged",
   "widgetPriereFaite": "{priere}: done",
-  "widgetPriereNonFaite": "{priere}: not logged"
+  "widgetPriereNonFaite": "{priere}: not logged",
+  "accueilSalutationPrenom": "As Salamou'alaykoum, {prenom}",
+  "profilDonneesLocales": "Your data stays on this phone.",
+  "profilSerie": "{n, plural, =1{1-day streak} other{{n}-day streak}}",
+  "profilSerieZero": "Start your streak today",
+  "profilPrenomTitre": "Your first name",
+  "profilPrenomAide": "Optional. It stays on this phone and is never sent.",
+  "profilModifierPrenom": "Edit first name",
+  "enregistrer": "Save",
+  "profilExportSujet": "My Manārat data",
+  "profilExportErreur": "The export could not be prepared.",
+  "profilEffacerFait": "Local data deleted"
 }
