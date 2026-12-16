@@ -292,8 +292,7 @@ class _Pastille extends StatelessWidget {
           height: 48,
           child: Center(
             child: Container(
-              constraints: const BoxConstraints(minWidth: 36, minHeight: 30),
-              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: actif ? theme.colorScheme.primary : null,
                 borderRadius: BorderRadius.circular(99),
