@@ -32,7 +32,7 @@ class VueHoraires extends StatelessWidget {
             if (sansPosition)
               const Card(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
+                  padding: EdgeInsetsDirectional.fromSTEB(20, 20, 20, 8),
                   child: ContenuLocalisation(),
                 ),
               )
@@ -58,9 +58,9 @@ class _CarteCompteARebours extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: Listenable.merge([serviceHoraires, localisation, reglages]),
-        builder: (context, _) => _contenu(context),
-      );
+    listenable: Listenable.merge([serviceHoraires, localisation, reglages]),
+    builder: (context, _) => _contenu(context),
+  );
 
   Widget _contenu(BuildContext context) {
     final s = S.of(context);
@@ -106,13 +106,18 @@ class _CarteCompteARebours extends StatelessWidget {
                 SizedBox(
                   width: 24,
                   height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, color: surPrimaire),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    color: surPrimaire,
+                  ),
                 )
               else
                 Text(
                   s.localisationRequiseHoraires,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(color: surPrimaire),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: surPrimaire,
+                  ),
                 ),
               const SizedBox(height: 10),
               Text(
@@ -135,9 +140,9 @@ class _ListeHoraires extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: serviceHoraires,
-        builder: (context, _) => _contenu(context),
-      );
+    listenable: serviceHoraires,
+    builder: (context, _) => _contenu(context),
+  );
 
   Widget _contenu(BuildContext context) {
     final s = S.of(context);
@@ -154,7 +159,8 @@ class _ListeHoraires extends StatelessWidget {
               (
                 entree.cle,
                 formaterHeure(entree.heure),
-                prochaine?.cle == entree.cle && _memeJour(prochaine!.heure, entree.heure),
+                prochaine?.cle == entree.cle &&
+                    _memeJour(prochaine!.heure, entree.heure),
                 entree.heure.isBefore(maintenant),
               ),
           ];
@@ -165,47 +171,63 @@ class _ListeHoraires extends StatelessWidget {
         child: Column(
           children: [
             for (final (cle, heure, estProchaine, estPassee) in lignes)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              nomPriere(s, cle),
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                color: _couleur(theme, couleurs, horaires == null,
-                                    estProchaine, estPassee && !estProchaine),
-                                fontWeight:
-                                    estProchaine ? FontWeight.w700 : FontWeight.w400,
+              // Lu d'un bloc par le lecteur d'écran : « Fajr, 04:56 ».
+              MergeSemantics(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                nomPriere(s, cle),
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: _couleur(
+                                    theme,
+                                    couleurs,
+                                    horaires == null,
+                                    estProchaine,
+                                    estPassee && !estProchaine,
+                                  ),
+                                  fontWeight: estProchaine
+                                      ? FontWeight.w700
+                                      : FontWeight.w400,
+                                ),
                               ),
                             ),
-                          ),
-                          if (estProchaine) ...[
-                            const SizedBox(width: 6),
-                            Container(
-                              width: 7,
-                              height: 7,
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.primary,
-                                shape: BoxShape.circle,
+                            if (estProchaine) ...[
+                              const SizedBox(width: 6),
+                              Container(
+                                width: 7,
+                                height: 7,
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.primary,
+                                  shape: BoxShape.circle,
+                                ),
                               ),
-                            ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
-                    ),
-                    Text(
-                      heure,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: _couleur(theme, couleurs, horaires == null,
-                            estProchaine, estPassee && !estProchaine),
-                        fontWeight: estProchaine ? FontWeight.w700 : FontWeight.w400,
+                      Text(
+                        heure,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: _couleur(
+                            theme,
+                            couleurs,
+                            horaires == null,
+                            estProchaine,
+                            estPassee && !estProchaine,
+                          ),
+                          fontWeight: estProchaine
+                              ? FontWeight.w700
+                              : FontWeight.w400,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
           ],
@@ -235,9 +257,9 @@ class _LigneLieu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: localisation,
-        builder: (context, _) => _contenu(context),
-      );
+    listenable: localisation,
+    builder: (context, _) => _contenu(context),
+  );
 
   Widget _contenu(BuildContext context) {
     final s = S.of(context);
@@ -295,7 +317,9 @@ class _LigneLieu extends StatelessWidget {
 }
 
 String _libelleMode(S s) {
-  if (localisation.mode == ModeLocalisation.manuel) return s.localisationModeManuel;
+  if (localisation.mode == ModeLocalisation.manuel) {
+    return s.localisationModeManuel;
+  }
   return localisation.precisionReduite
       ? s.localisationModeApproximatif
       : s.localisationModeAuto;
@@ -374,9 +398,9 @@ class _SectionQiblaState extends State<_SectionQibla> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: Listenable.merge([localisation, _boussole]),
-        builder: (context, _) => _contenu(context),
-      );
+    listenable: Listenable.merge([localisation, _boussole]),
+    builder: (context, _) => _contenu(context),
+  );
 
   Widget _contenu(BuildContext context) {
     final s = S.of(context);
@@ -396,16 +420,24 @@ class _SectionQiblaState extends State<_SectionQibla> {
             children: [
               Text(
                 s.priereQibla,
-                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 16),
               if (direction == null) ...[
-                Icone(Icones.qibla, size: 48, color: couleurs.texteSecondaire.withAlpha(110)),
+                Icone(
+                  Icones.qibla,
+                  size: 48,
+                  color: couleurs.texteSecondaire.withAlpha(110),
+                ),
                 const SizedBox(height: 12),
                 Text(
                   s.localisationRequiseQibla,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: couleurs.texteSecondaire),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: couleurs.texteSecondaire,
+                  ),
                 ),
               ] else ...[
                 Semantics(
@@ -426,18 +458,26 @@ class _SectionQiblaState extends State<_SectionQibla> {
                     direction.toStringAsFixed(0),
                     directionCardinale(s, direction),
                   ),
-                  style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   s.qiblaDepuisNord,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: couleurs.texteSecondaire),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: couleurs.texteSecondaire,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
                   onPressed: () => context.push('/qibla'),
-                  icon: Icone(Icones.qibla, size: 18, color: theme.colorScheme.primary),
+                  icon: Icone(
+                    Icones.qibla,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
                   label: Text(s.qiblaOuvrirBoussole),
                 ),
               ],
@@ -454,22 +494,24 @@ class _CarteReglages extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: Listenable.merge([reglages, serviceNotifications]),
-        builder: (context, _) => _contenu(context),
-      );
+    listenable: Listenable.merge([reglages, serviceNotifications]),
+    builder: (context, _) => _contenu(context),
+  );
 
   Widget _contenu(BuildContext context) {
     final s = S.of(context);
     final theme = Theme.of(context);
     final couleurs = theme.extension<CouleursManarat>()!;
-    final styleValeur = theme.textTheme.bodyMedium?.copyWith(color: couleurs.texteSecondaire);
+    final styleValeur = theme.textTheme.bodyMedium?.copyWith(
+      color: couleurs.texteSecondaire,
+    );
     final statutNotifications = !serviceNotifications.disponible
         ? s.notifIndisponibles
         : !serviceNotifications.autorisees
-            ? s.notifNonAutorisees
-            : reglages.auMoinsUneNotifActive
-                ? s.priereNotificationsActives
-                : s.priereNotificationsDesactivees;
+        ? s.notifNonAutorisees
+        : reglages.auMoinsUneNotifActive
+        ? s.priereNotificationsActives
+        : s.priereNotificationsDesactivees;
 
     return Card(
       child: Padding(
@@ -493,15 +535,27 @@ class _CarteReglages extends StatelessWidget {
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(s.priereEcoleAsr),
-              trailing: Text(nomEcoleAsr(s, reglages.ecoleAsr), style: styleValeur),
+              trailing: Text(
+                nomEcoleAsr(s, reglages.ecoleAsr),
+                style: styleValeur,
+              ),
               onTap: () => choisirEcoleAsr(context),
             ),
             Divider(color: couleurs.texteSecondaire.withAlpha(40), height: 1),
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(s.priereReglagesAdhan),
-              subtitle: Text(statutNotifications, style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire)),
-              trailing: Icone(Icones.chevronRight, size: 18, color: couleurs.texteSecondaire),
+              subtitle: Text(
+                statutNotifications,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: couleurs.texteSecondaire,
+                ),
+              ),
+              trailing: Icone(
+                Icones.chevronRight,
+                size: 18,
+                color: couleurs.texteSecondaire,
+              ),
               onTap: () => context.push('/priere/reglages-adhan'),
             ),
           ],
