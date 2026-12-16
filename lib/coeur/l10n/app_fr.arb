@@ -487,5 +487,28 @@
   "notifAutorisees": "Notifications autorisées",
   "langueFrancais": "Français",
   "langueAnglais": "English",
-  "langueArabe": "العربية"
+  "langueArabe": "العربية",
+  "widgetProchainePriere": "Prochaine prière",
+  "widgetDans": "dans %s",
+  "widgetSansPosition": "Ouvre Manārat pour choisir ta position",
+  "widgetAOuvrir": "Ouvre Manārat pour mettre à jour",
+  "widgetPrieres": "Prières",
+  "widgetJeune": "Jeûne",
+  "widgetPasDeJeune": "Pas de jeûne noté",
+  "widgetPriereFaite": "{priere} : accomplie",
+  "@widgetPriereFaite": {
+    "placeholders": {
+      "priere": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetPriereNonFaite": "{priere} : non notée",
+  "@widgetPriereNonFaite": {
+    "placeholders": {
+      "priere": {
+        "type": "String"
+      }
+    }
+  }
 }

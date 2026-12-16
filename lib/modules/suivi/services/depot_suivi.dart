@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:manarat/coeur/bd/base.dart';
 
@@ -8,6 +9,9 @@ class DepotSuivi {
 
   final BaseDonnees _bd;
   final DateTime Function() _horloge;
+
+  /// Incrémenté à chaque écriture : les widgets d'écran d'accueil s'y abonnent.
+  final modifications = ValueNotifier<int>(0);
 
   // ---------- journal des prières
 
@@ -36,6 +40,7 @@ class DepotSuivi {
             valideeA: Value(_horloge()),
           ));
     }
+    modifications.value++;
   }
 
   Future<Map<String, bool>> prieresParJour(DateTime date) async {
@@ -108,6 +113,7 @@ class DepotSuivi {
             type: type,
           ));
     }
+    modifications.value++;
   }
 
   /// Un seul type par jour ; `null` = non jeûné.
@@ -121,6 +127,7 @@ class DepotSuivi {
             type: type,
           ));
     }
+    modifications.value++;
   }
 
   /// Type de jeûne par jour, sur [debut, fin).
@@ -253,6 +260,7 @@ class DepotSuivi {
     await _bd.delete(_bd.journalPrieres).go();
     await _bd.delete(_bd.journalJeunes).go();
     await _bd.delete(_bd.reglages).go();
+    modifications.value++;
   }
 
   DateTime _jourDe(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
