@@ -23,8 +23,21 @@ void main() {
     expect(depot.theme, ChoixTheme.systeme);
   });
 
-  test('La langue par défaut est fr', () {
-    expect(depot.langue, 'fr');
+  group('Langue par défaut = langue du téléphone si prise en charge', () {
+    Future<String> langueAuDemarrage(String telephone) async {
+      final d = DepotReglages(bdTest, langueSysteme: () => telephone);
+      await d.charger();
+      return d.langue;
+    }
+
+    test('téléphone en anglais → en', () async => expect(await langueAuDemarrage('en'), 'en'));
+    test('téléphone en arabe → ar', () async => expect(await langueAuDemarrage('ar'), 'ar'));
+    test('téléphone en espagnol → fr', () async => expect(await langueAuDemarrage('es'), 'fr'));
+
+    test('un choix enregistré l\'emporte sur le téléphone', () async {
+      await depot.changerLangue('fr');
+      expect(await langueAuDemarrage('en'), 'fr');
+    });
   });
 
   test('Changer le thème persiste et se relit', () async {
@@ -45,13 +58,30 @@ void main() {
     expect(depot2.langue, 'ar');
   });
 
-  test('L\'échelle de texte persiste', () async {
-    await depot.changerEchelleTexte(1.2);
-    expect(depot.echelleTexte, 1.2);
+  test('La taille du texte par défaut est normale (1,0)', () {
+    expect(depot.echelleTexte, 1.0);
+  });
 
+  test('La taille du texte persiste', () async {
+    await depot.changerEchelleTexte(1.3);
     final depot2 = DepotReglages(bdTest);
     await depot2.charger();
-    expect(depot2.echelleTexte, 1.2);
+    expect(depot2.echelleTexte, 1.3);
+  });
+
+  test('Une ancienne valeur du curseur revient au pas le plus proche, jamais sous 1,0', () async {
+    expect(DepotReglages.echelleProche(0.8), 1.0);
+    expect(DepotReglages.echelleProche(1.2), 1.15);
+    expect(DepotReglages.echelleProche(1.4), 1.3);
+    await depot.changerEchelleTexte(0.9);
+    expect(depot.echelleTexte, 1.0);
+  });
+
+  test('Le contraste élevé persiste', () async {
+    await depot.changerContrasteEleve(true);
+    final depot2 = DepotReglages(bdTest);
+    await depot2.charger();
+    expect(depot2.contrasteEleve, isTrue);
   });
 
   test('La méthode de calcul par défaut est ligue islamique', () {

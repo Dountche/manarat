@@ -5,6 +5,7 @@ import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/ui/icone.dart';
+import 'package:manarat/modules/priere/ecrans/carte_calendrier_hegirien.dart';
 import 'package:manarat/modules/priere/ecrans/selecteurs_calcul.dart';
 import 'package:manarat/modules/priere/services/libelles_priere.dart';
 import 'package:manarat/modules/priere/services/sons_adhan.dart';
@@ -103,7 +104,7 @@ class EcranReglagesAdhan extends StatelessWidget {
               const _CarteAjustements(),
               const SizedBox(height: 20),
               _Titre(s.priereCalendrier),
-              const _CarteCalendrier(),
+              const CarteCalendrierHegirien(),
               const SizedBox(height: 20),
               Card(
                 child: ListTile(
@@ -452,7 +453,7 @@ class _CarteAjustements extends StatelessWidget {
           for (final cle in clesPrieres)
             ListTile(
               title: Text(nomPriere(s, cle)),
-              trailing: _Compteur(
+              trailing: CompteurPasAPas(
                 valeur: s.priereAjustementValeur(_signe(reglages.ajustement(cle))),
                 couleur: couleurs.texteSecondaire,
                 style: theme.textTheme.bodyMedium,
@@ -468,108 +469,6 @@ class _CarteAjustements extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-}
-
-class _CarteCalendrier extends StatelessWidget {
-  const _CarteCalendrier();
-
-  @override
-  Widget build(BuildContext context) => _ecouter(_contenu);
-
-  Widget _contenu(BuildContext context) {
-    final s = S.of(context);
-    final theme = Theme.of(context);
-    final couleurs = theme.extension<CouleursManarat>()!;
-    final decalage = reglages.decalageRamadan;
-    return Card(
-      child: Column(
-        children: [
-          ListTile(
-            title: Text(s.jeuneDecalageRamadan),
-            subtitle: Text(
-              decalage == 0
-                  ? '±0'
-                  : '${decalage > 0 ? '+' : ''}${s.jeuneDecalageJour(decalage)}',
-              style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
-            ),
-            trailing: _Compteur(
-              valeur: null,
-              couleur: couleurs.texteSecondaire,
-              style: theme.textTheme.bodyMedium,
-              infobulleMoins: s.ajustementMoins,
-              infobullePlus: s.ajustementPlus,
-              auMoins: decalage > -1
-                  ? () => reglages.changerDecalageRamadan(decalage - 1)
-                  : null,
-              auPlus: decalage < 1
-                  ? () => reglages.changerDecalageRamadan(decalage + 1)
-                  : null,
-            ),
-          ),
-          const Divider(),
-          SwitchListTile(
-            title: Text(
-              reglages.dateChangeMaghrib
-                  ? s.calendrierChangeDateMaghrib
-                  : s.calendrierChangeDateMinuit,
-            ),
-            value: reglages.dateChangeMaghrib,
-            onChanged: reglages.changerDateChangeMaghrib,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Compteur extends StatelessWidget {
-  const _Compteur({
-    required this.valeur,
-    required this.couleur,
-    required this.style,
-    required this.infobulleMoins,
-    required this.infobullePlus,
-    required this.auMoins,
-    required this.auPlus,
-  });
-
-  /// Null : la valeur est affichée ailleurs (sous-titre).
-  final String? valeur;
-  final Color couleur;
-  final TextStyle? style;
-  final String infobulleMoins;
-  final String infobullePlus;
-  final VoidCallback? auMoins;
-  final VoidCallback? auPlus;
-
-  @override
-  Widget build(BuildContext context) {
-    final texte = valeur;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          tooltip: infobulleMoins,
-          onPressed: auMoins,
-          icon: Text('−', style: style?.copyWith(fontSize: 22, height: 1)),
-        ),
-        if (texte != null)
-          SizedBox(
-            width: 64,
-            child: Text(
-              texte,
-              textAlign: TextAlign.center,
-              style: style?.copyWith(color: couleur),
-            ),
-          ),
-        IconButton(
-          tooltip: infobullePlus,
-          onPressed: auPlus,
-          icon: Text('+', style: style?.copyWith(fontSize: 22, height: 1)),
-        ),
-      ],
     );
   }
 }

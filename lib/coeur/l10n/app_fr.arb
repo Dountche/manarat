@@ -1,19 +1,15 @@
 {
   "@@locale": "fr",
-
   "nomApp": "Manārat",
-
   "navAccueil": "Accueil",
   "navCoran": "Coran",
   "navPriere": "Prière",
   "navDua": "Du'a",
   "navApprendre": "Apprendre",
-
   "accueilSalutation": "Salam ʿalaykum",
   "accueilProchainePriere": "Prochaine prière",
   "accueilHadithDuJour": "Hadith du jour",
   "accueilReprendre": "Reprendre",
-
   "profil": "Profil",
   "reglages": "Paramètres",
   "themeClair": "Clair",
@@ -22,7 +18,6 @@
   "themeSysteme": "Système",
   "themeLibelle": "Thème",
   "langueLibelle": "Langue",
-
   "rechercher": "Rechercher",
   "favoris": "Favoris",
   "telecharger": "Télécharger",
@@ -38,7 +33,6 @@
   "bientot": "Bientôt",
   "oui": "Oui",
   "non": "Non",
-
   "coranSourate": "Sourate",
   "coranJuz": "Juz",
   "coranPage": "Page",
@@ -48,7 +42,6 @@
   "coranTafsir": "Tafsir",
   "coranRecitateur": "Récitateur",
   "coranTraduction": "Traduction",
-
   "priereHoraires": "Horaires de prière",
   "priereFajr": "Fajr",
   "priereChourouq": "Chourouq",
@@ -66,15 +59,30 @@
   "priereReglages": "Réglages",
   "priereProchaineDans": "{name} dans",
   "@priereProchaineDans": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "priereCompteAReboursH": "{h}h {m}min",
   "@priereCompteAReboursH": {
-    "placeholders": { "h": { "type": "int" }, "m": { "type": "String" } }
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
   },
   "priereCompteAReboursM": "{m}min",
   "@priereCompteAReboursM": {
-    "placeholders": { "m": { "type": "int" } }
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
   },
   "priereLocalisationAuto": "Localisation auto ou manuelle",
   "priereCalcul": "Calcul des horaires",
@@ -87,10 +95,16 @@
   "priereRappelAvant": "Rappel avant",
   "priereDirectionQibla": "{degrees}° {direction}",
   "@priereDirectionQibla": {
-    "placeholders": { "degrees": { "type": "String" }, "direction": { "type": "String" } }
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
   },
   "priereInstructionQibla": "Oriente ton téléphone à plat",
-
   "methodeLigueIslamique": "Ligue islamique mondiale",
   "methodeEgypte": "Autorité égyptienne",
   "methodeKarachi": "Université de Karachi",
@@ -103,7 +117,6 @@
   "methodeTurquie": "Turquie (Diyanet)",
   "methodeTeheran": "Institut de géophysique de Téhéran",
   "methodeAmeriqueNord": "ISNA (Amérique du Nord)",
-
   "moisHegirien1": "Mouharram",
   "moisHegirien2": "Safar",
   "moisHegirien3": "Rabiʿ al-Awwal",
@@ -116,7 +129,6 @@
   "moisHegirien10": "Chawwal",
   "moisHegirien11": "Dhoul Qiʿda",
   "moisHegirien12": "Dhoul Hijja",
-
   "dirN": "N",
   "dirNE": "N-E",
   "dirE": "E",
@@ -129,7 +141,6 @@
   "abrevSud": "S",
   "abrevEst": "E",
   "abrevOuest": "O",
-
   "localisationTitre": "Ta position",
   "localisationExplication": "Manārat a besoin de ta position approximative pour calculer les horaires de prière et la direction de la Qibla. Elle reste sur ton téléphone et n'est jamais envoyée.",
   "localisationAutoriser": "Autoriser la localisation",
@@ -155,45 +166,71 @@
   "localisationChanger": "Changer",
   "lieuPresDe": "Près de {lieu}",
   "@lieuPresDe": {
-    "placeholders": { "lieu": { "type": "String" } }
+    "placeholders": {
+      "lieu": {
+        "type": "String"
+      }
+    }
   },
   "lieuCoordonnees": "{lat}° {ns} · {lon}° {eo}",
   "@lieuCoordonnees": {
     "placeholders": {
-      "lat": { "type": "String" },
-      "ns": { "type": "String" },
-      "lon": { "type": "String" },
-      "eo": { "type": "String" }
+      "lat": {
+        "type": "String"
+      },
+      "ns": {
+        "type": "String"
+      },
+      "lon": {
+        "type": "String"
+      },
+      "eo": {
+        "type": "String"
+      }
     }
   },
-
   "qiblaDepuisNord": "depuis le nord géographique",
   "qiblaOuvrirBoussole": "Ouvrir la boussole",
   "qiblaFaceA": "Tu es face à la Qibla",
   "qiblaTournerDroite": "Tourne de {degres}° vers la droite",
   "@qiblaTournerDroite": {
-    "placeholders": { "degres": { "type": "int" } }
+    "placeholders": {
+      "degres": {
+        "type": "int"
+      }
+    }
   },
   "qiblaTournerGauche": "Tourne de {degres}° vers la gauche",
   "@qiblaTournerGauche": {
-    "placeholders": { "degres": { "type": "int" } }
+    "placeholders": {
+      "degres": {
+        "type": "int"
+      }
+    }
   },
   "qiblaCalibrer": "Calibre ta boussole : décris lentement un 8 avec le téléphone, loin des objets métalliques et des appareils électriques.",
   "qiblaCommentCalibrer": "Comment calibrer la boussole ?",
   "qiblaDirectionStatique": "La Qibla est à {degres}° du nord géographique, dans le sens des aiguilles d'une montre.",
   "@qiblaDirectionStatique": {
-    "placeholders": { "degres": { "type": "String" } }
+    "placeholders": {
+      "degres": {
+        "type": "String"
+      }
+    }
   },
   "qiblaLectureBoussole": "Lecture de la boussole…",
   "qiblaFiabilite": "Fiabilité : {niveau}",
   "@qiblaFiabilite": {
-    "placeholders": { "niveau": { "type": "String" } }
+    "placeholders": {
+      "niveau": {
+        "type": "String"
+      }
+    }
   },
   "qiblaFiabiliteHaute": "élevée",
   "qiblaFiabiliteMoyenne": "moyenne",
   "qiblaFiabiliteFaible": "faible",
   "qiblaFiabiliteInconnue": "inconnue",
-
   "suiviTitre": "Suivi",
   "suiviJeune": "Jeûne",
   "suiviJeuneEnregistre": "Journée de jeûne enregistrée",
@@ -203,18 +240,20 @@
   "suiviSerie": "Série",
   "suiviJours": "{n} j",
   "@suiviJours": {
-    "placeholders": { "n": { "type": "int" } }
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
   "suiviPositionRequise": "Définis ta position pour cocher les prières d'aujourd'hui.",
   "suiviEvenementsMois": "Événements du mois",
   "contenuBrouillon": "brouillon",
-
   "duaThemes": "Thèmes d'invocations",
   "duaMatinSoir": "Matin & soir",
   "duaTasbih": "Tasbih",
   "duaNomsDAllah": "99 noms d'Allah",
   "duaDhikr": "Dhikr",
-
   "apprendreCours": "Cours",
   "apprendreFiqh": "Fiqh",
   "apprendreAqida": "Croyance",
@@ -227,7 +266,6 @@
   "apprendreVerrouille": "Verrouillé",
   "apprendreValide": "Validé",
   "apprendreEnCours": "En cours",
-
   "profilTitre": "Mon profil",
   "profilInvite": "Invité",
   "profilCreerCompte": "Créer un compte",
@@ -235,18 +273,23 @@
   "profilSupprimerCompte": "Supprimer mon compte",
   "profilSuivi": "Suivi du jeûne & des prières",
   "profilPlanLecture": "Plan de lecture",
-
   "suiviPrieresDuJour": "Prières du jour",
   "suiviPrieresSur": "{fait} / {total}",
   "@suiviPrieresSur": {
-    "placeholders": { "fait": { "type": "int" }, "total": { "type": "int" } }
+    "placeholders": {
+      "fait": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "suiviJeuneRamadan": "Ramadan",
   "suiviJeuneSurerogatoires": "Surérogatoires",
   "suiviJeuneARattraper": "À rattraper",
   "suiviCetteSemaine": "Cette semaine",
   "suiviPlanLectureTitre": "Plan de lecture",
-
   "reglagesLangue": "Langue",
   "reglagesTheme": "Thème",
   "reglagesTailleTexte": "Taille du texte",
@@ -255,7 +298,6 @@
   "reglagesAPropos": "À propos",
   "reglagesAProposSousTitre": "Open source · licences · signaler une erreur",
   "reglagesLecteurEcran": "Lecteur d'écran",
-
   "priereChangerLieu": "Changer le lieu",
   "priereCalendrierNote": "Les dates hégiriennes sont calculées et peuvent varier de ±1 jour selon l'observation locale de la lune.",
   "priereEvenementNouvelAn": "Nouvel an hégirien",
@@ -271,7 +313,11 @@
   "priereAucunRappel": "Aucun rappel",
   "priereRappelMinutes": "{m} min avant",
   "@priereRappelMinutes": {
-    "placeholders": { "m": { "type": "int" } }
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
   },
   "priereAdhanDefaut": "Par défaut",
   "priereNotifParPriere": "Notification par prière",
@@ -280,11 +326,14 @@
   "priereAjustements": "Ajustement ± minutes",
   "priereAjustementValeur": "{valeur} min",
   "@priereAjustementValeur": {
-    "placeholders": { "valeur": { "type": "String" } }
+    "placeholders": {
+      "valeur": {
+        "type": "String"
+      }
+    }
   },
   "ajustementMoins": "Diminuer",
   "ajustementPlus": "Augmenter",
-
   "notifSonAdhan": "Son de l'adhan",
   "sonAdhanSysteme": "Son par défaut du téléphone",
   "sonAdhanSilencieux": "Silencieux (vibration)",
@@ -294,20 +343,42 @@
   "notifTestCorps": "Les notifications d'adhan fonctionnent sur ce téléphone.",
   "notifTitreAdhan": "{priere} · {heure}",
   "@notifTitreAdhan": {
-    "placeholders": { "priere": { "type": "String" }, "heure": { "type": "String" } }
+    "placeholders": {
+      "priere": {
+        "type": "String"
+      },
+      "heure": {
+        "type": "String"
+      }
+    }
   },
   "notifCorpsAdhan": "C'est l'heure de la prière.",
   "notifTitreRappel": "{priere} dans {minutes} min",
   "@notifTitreRappel": {
-    "placeholders": { "priere": { "type": "String" }, "minutes": { "type": "int" } }
+    "placeholders": {
+      "priere": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "notifCorpsRappel": "À {heure}",
   "@notifCorpsRappel": {
-    "placeholders": { "heure": { "type": "String" } }
+    "placeholders": {
+      "heure": {
+        "type": "String"
+      }
+    }
   },
   "notifCanalAdhan": "Adhan — {son}",
   "@notifCanalAdhan": {
-    "placeholders": { "son": { "type": "String" } }
+    "placeholders": {
+      "son": {
+        "type": "String"
+      }
+    }
   },
   "notifCanalAdhanDescription": "Notification à l'heure de chaque prière",
   "notifCanalRappel": "Rappels avant la prière",
@@ -337,18 +408,29 @@
   "notifDiagExactes": "Alarmes exactes",
   "notifDiagEnAttente": "{n, plural, =0{Aucune notification en attente sur l'appareil} =1{1 notification en attente sur l'appareil} other{{n} notifications en attente sur l'appareil}}",
   "@notifDiagEnAttente": {
-    "placeholders": { "n": { "type": "int" } }
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
   "notifDiagDerniere": "Dernière programmation : {date}",
   "@notifDiagDerniere": {
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "notifPlanifieesNombre": "{n, plural, =0{Aucune notification programmée} =1{1 notification programmée} other{{n} notifications programmées}}",
   "@notifPlanifieesNombre": {
-    "placeholders": { "n": { "type": "int" } }
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
   "notifAucunePlanifiee": "Aucune notification programmée.",
-
   "jeuneQuestion": "As-tu jeûné ce jour ?",
   "jeuneRamadan": "Ramadan",
   "jeuneSurerogatoire": "Surérogatoire",
@@ -360,22 +442,50 @@
   "jeuneDecalageRamadan": "Décalage début Ramadan",
   "jeuneDecalageJour": "{n} jour",
   "@jeuneDecalageJour": {
-    "placeholders": { "n": { "type": "int" } }
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
   "calendrierChangeDateMaghrib": "Date hégirienne change au Maghrib",
   "calendrierChangeDateMinuit": "Date hégirienne change à minuit",
-
   "suiviSerieJours": "{n} j",
   "@suiviSerieJours": {
-    "placeholders": { "n": { "type": "int" } }
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
   "suiviPrieresEtJeune": "Suivi du jeûne et des prières",
   "suiviPriereFuture": "Pas encore l'heure",
   "profilEffacerDonnees": "Effacer mes données locales",
   "profilEffacerConfirmation": "Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.",
   "profilEffacerBouton": "Effacer",
-
   "hadithNiyyahIntro": "Le Prophète ﷺ a dit :",
   "hadithNiyyahTexte": "« Les actes ne valent que par les intentions, et chaque homme n'aura que ce qu'il a eu réellement l'intention de faire. »",
-  "hadithNiyyahSource": "Rapporté par Al-Bukhârî & Muslim — Livre des Révélations, hadith n°1"
+  "hadithNiyyahSource": "Rapporté par Al-Bukhârî & Muslim — Livre des Révélations, hadith n°1",
+  "reglagesTailleNormal": "Normal",
+  "reglagesTailleGrand": "Grand",
+  "reglagesTailleTresGrand": "Très grand",
+  "reglagesApercuTexte": "Aperçu : le texte de l'appli s'affiche à cette taille.",
+  "reglagesTelechargements": "Téléchargements",
+  "telechargementsVide": "Aucun téléchargement pour le moment. Le Coran et l'audio apparaîtront ici.",
+  "telechargementsEspace": "Espace utilisé : {taille} Mo",
+  "@telechargementsEspace": {
+    "placeholders": {
+      "taille": {
+        "type": "int"
+      }
+    }
+  },
+  "reglagesLecteurDetecte": "Détecté",
+  "reglagesLecteurNonDetecte": "Non détecté",
+  "reglagesLecteurExplication": "Manārat est compatible avec TalkBack (Android) et VoiceOver (iPhone) : boutons, horaires et compteurs sont annoncés. Le lecteur d'écran s'active dans les réglages d'accessibilité du téléphone.",
+  "reglagesContrasteSysteme": "Activé par le téléphone",
+  "notifAutorisees": "Notifications autorisées",
+  "langueFrancais": "Français",
+  "langueAnglais": "English",
+  "langueArabe": "العربية"
 }

@@ -2,113 +2,151 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
+import 'package:manarat/coeur/services/depot_reglages.dart';
 import 'package:manarat/coeur/theme/couleurs.dart';
 import 'package:manarat/coeur/theme/theme.dart';
 import 'package:manarat/coeur/ui/icone.dart';
+import 'package:manarat/modules/priere/ecrans/carte_calendrier_hegirien.dart';
 
-class EcranParametres extends StatelessWidget {
+/// Maquette « Paramètres » : une carte de 7 lignes, puis (ajout validé) le
+/// calendrier hégirien, puis la carte « À propos ».
+class EcranParametres extends StatefulWidget {
   const EcranParametres({super.key});
+
+  @override
+  State<EcranParametres> createState() => _EcranParametresState();
+}
+
+class _EcranParametresState extends State<EcranParametres> {
+  @override
+  void initState() {
+    super.initState();
+    serviceNotifications.rafraichirEtat();
+  }
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final theme = Theme.of(context);
-    final couleurs = Theme.of(context).extension<CouleursManarat>()!;
+    final couleurs = theme.extension<CouleursManarat>()!;
+    final styleValeur = theme.textTheme.bodyMedium?.copyWith(color: couleurs.texteSecondaire);
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icone(Icones.chevronLeft, size: 24),
-          tooltip: s.precedent,
-        ),
-        title: Text(s.reglages),
-      ),
+      appBar: AppBar(title: Text(s.reglages)),
       body: ListenableBuilder(
-        listenable: reglages,
+        listenable: Listenable.merge([reglages, serviceNotifications]),
         builder: (context, _) {
+          final contrasteSysteme = MediaQuery.highContrastOf(context);
+          final lecteurActif = MediaQuery.accessibleNavigationOf(context);
           return ListView(
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
             children: [
               Card(
                 child: Column(
                   children: [
-                    // ---------- langue
                     ListTile(
-                      title: Text(s.reglagesLangue, style: theme.textTheme.bodyMedium),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _PiluleLangue('FR', reglages.langue == 'fr', () => reglages.changerLangue('fr'), theme),
-                          const SizedBox(width: 4),
-                          _PiluleLangue('EN', reglages.langue == 'en', () => reglages.changerLangue('en'), theme),
-                          const SizedBox(width: 4),
-                          _PiluleLangue('AR', reglages.langue == 'ar', () => reglages.changerLangue('ar'), theme),
-                        ],
-                      ),
+                      title: Text(s.reglagesLangue),
+                      trailing: const _ChoixLangue(),
                     ),
                     const Divider(),
-
-                    // ---------- thème
                     ListTile(
-                      title: Text(s.reglagesTheme, style: theme.textTheme.bodyMedium),
-                      trailing: Text(
-                        _libelleTheme(reglages.theme, s),
-                        style: theme.textTheme.bodyMedium?.copyWith(color: couleurs.texteSecondaire),
-                      ),
-                      onTap: () => _montrerChoixTheme(context, s),
+                      title: Text(s.reglagesTheme),
+                      trailing: Text(_libelleTheme(reglages.theme, s), style: styleValeur),
+                      onTap: () => _choisirTheme(context),
                     ),
                     const Divider(),
-
-                    // ---------- taille du texte
                     ListTile(
-                      title: Text(s.reglagesTailleTexte, style: theme.textTheme.bodyMedium),
-                      subtitle: Slider(
-                        value: reglages.echelleTexte,
-                        min: 0.8,
-                        max: 1.4,
-                        divisions: 6,
-                        label: '${(reglages.echelleTexte * 100).round()}%',
-                        onChanged: (v) => reglages.changerEchelleTexte(v),
+                      title: Text(s.reglagesTailleTexte),
+                      subtitle: Text(
+                        s.reglagesApercuTexte,
+                        style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
                       ),
+                      trailing: const _ChoixTaille(),
                     ),
                     const Divider(),
-
-                    // ---------- notifications
                     ListTile(
-                      title: Text(s.reglagesNotifications, style: theme.textTheme.bodyMedium),
+                      title: Text(s.reglagesNotifications),
+                      subtitle: Text(
+                        !serviceNotifications.disponible
+                            ? s.notifIndisponibles
+                            : serviceNotifications.autorisees
+                                ? s.notifAutorisees
+                                : s.notifNonAutorisees,
+                        style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                      ),
+                      trailing: serviceNotifications.disponible && !serviceNotifications.autorisees
+                          ? TextButton(
+                              onPressed: localisation.ouvrirReglagesAppli,
+                              child: Text(s.localisationOuvrirReglages),
+                            )
+                          : const Icone(Icones.chevronRight, size: 16),
+                      onTap: () => context.push('/priere/reglages-adhan'),
+                    ),
+                    const Divider(),
+                    ListTile(
+                      title: Text(s.reglagesTelechargements),
                       trailing: const Icone(Icones.chevronRight, size: 16),
-                      onTap: () {},
+                      onTap: () => context.push('/profil/reglages/telechargements'),
                     ),
                     const Divider(),
-
-                    // ---------- contraste élevé
                     SwitchListTile(
-                      title: Text(s.reglagesContrasteEleve, style: theme.textTheme.bodyMedium),
-                      value: reglages.contrasteEleve,
-                      onChanged: (v) => reglages.changerContrasteEleve(v),
+                      title: Text(s.reglagesContrasteEleve),
+                      subtitle: contrasteSysteme
+                          ? Text(
+                              s.reglagesContrasteSysteme,
+                              style: theme.textTheme.bodySmall
+                                  ?.copyWith(color: couleurs.texteSecondaire),
+                            )
+                          : null,
+                      value: reglages.contrasteEleve || contrasteSysteme,
+                      onChanged: contrasteSysteme ? null : reglages.changerContrasteEleve,
+                    ),
+                    const Divider(),
+                    ListTile(
+                      title: Text(s.reglagesLecteurEcran),
+                      trailing: Text(
+                        lecteurActif ? s.reglagesLecteurDetecte : s.reglagesLecteurNonDetecte,
+                        style: styleValeur,
+                      ),
+                      onTap: () => showDialog<void>(
+                        context: context,
+                        builder: (contexteDialogue) => AlertDialog(
+                          title: Text(s.reglagesLecteurEcran),
+                          content: Text(s.reglagesLecteurExplication),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.of(contexteDialogue).pop(),
+                              child: Text(s.fermer),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-
-              const SizedBox(height: 12),
-
-              // ---------- à propos
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+                child: Text(
+                  s.priereCalendrier,
+                  style: theme.textTheme.titleSmall?.copyWith(color: couleurs.texteSecondaire),
+                ),
+              ),
+              const CarteCalendrierHegirien(),
+              const SizedBox(height: 20),
               Card(
                 child: ListTile(
-                  title: Text(s.reglagesAPropos, style: theme.textTheme.bodyMedium),
+                  title: Text(
+                    s.reglagesAPropos,
+                    style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700),
+                  ),
                   subtitle: Text(
                     s.reglagesAProposSousTitre,
                     style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
                   ),
                   trailing: const Icone(Icones.chevronRight, size: 16),
-                  onTap: () => showAboutDialog(
-                    context: context,
-                    applicationName: s.nomApp,
-                    applicationVersion: '1.0.0-alpha',
-                    applicationLegalese: 'Open source · Gratuit · Sans pub',
-                  ),
+                  onTap: () => showLicensePage(context: context, applicationName: s.nomApp),
                 ),
               ),
             ],
@@ -118,42 +156,45 @@ class EcranParametres extends StatelessWidget {
     );
   }
 
-  String _libelleTheme(ChoixTheme choix, S s) {
-    switch (choix) {
-      case ChoixTheme.systeme:
-        return s.themeSysteme;
-      case ChoixTheme.clair:
-        return s.themeClair;
-      case ChoixTheme.sombre:
-        return s.themeSombre;
-      case ChoixTheme.lecture:
-        return s.themeLecture;
-    }
-  }
+  String _libelleTheme(ChoixTheme choix, S s) => switch (choix) {
+        ChoixTheme.systeme => s.themeSysteme,
+        ChoixTheme.clair => s.themeClair,
+        ChoixTheme.sombre => s.themeSombre,
+        ChoixTheme.lecture => s.themeLecture,
+      };
 
-  void _montrerChoixTheme(BuildContext context, S s) {
-    showModalBottomSheet(
+  void _choisirTheme(BuildContext context) {
+    final s = S.of(context);
+    showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) {
+      useSafeArea: true,
+      builder: (contexteFeuille) {
+        final theme = Theme.of(contexteFeuille);
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 12),
-              Text(s.reglagesTheme, style: Theme.of(ctx).textTheme.titleMedium),
-              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  s.reglagesTheme,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ),
               for (final choix in ChoixTheme.values)
                 ListTile(
                   title: Text(_libelleTheme(choix, s)),
+                  selected: reglages.theme == choix,
+                  selectedColor: theme.colorScheme.primary,
                   trailing: reglages.theme == choix
-                      ? Icone(Icones.check, size: 20, color: Theme.of(ctx).colorScheme.primary)
+                      ? Icone(Icones.check, size: 20, color: theme.colorScheme.primary)
                       : null,
                   onTap: () {
                     reglages.changerTheme(choix);
-                    Navigator.pop(ctx);
+                    Navigator.of(contexteFeuille).pop();
                   },
                 ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
             ],
           ),
         );
@@ -162,31 +203,107 @@ class EcranParametres extends StatelessWidget {
   }
 }
 
-class _PiluleLangue extends StatelessWidget {
-  const _PiluleLangue(this.code, this.actif, this.auToucher, this.theme);
-
-  final String code;
-  final bool actif;
-  final VoidCallback auToucher;
-  final ThemeData theme;
+/// « FR · EN · AR » : trois pastilles, cibles de 48 dp.
+class _ChoixLangue extends StatelessWidget {
+  const _ChoixLangue();
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: auToucher,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: actif ? theme.colorScheme.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(99),
-          border: actif ? null : Border.all(color: theme.colorScheme.outline),
-        ),
-        child: Text(
-          code,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: actif ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
+    final s = S.of(context);
+    final langues = [
+      ('fr', 'FR', s.langueFrancais),
+      ('en', 'EN', s.langueAnglais),
+      ('ar', 'AR', s.langueArabe),
+    ];
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final (code, abreviation, nom) in langues)
+          _Pastille(
+            texte: abreviation,
+            libelle: nom,
+            actif: reglages.langue == code,
+            auToucher: () => reglages.changerLangue(code),
+          ),
+      ],
+    );
+  }
+}
+
+/// « A A A » : trois tailles croissantes.
+class _ChoixTaille extends StatelessWidget {
+  const _ChoixTaille();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final libelles = [s.reglagesTailleNormal, s.reglagesTailleGrand, s.reglagesTailleTresGrand];
+    const tailles = [13.0, 16.0, 19.0];
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < DepotReglages.echellesTexte.length; i++)
+          _Pastille(
+            texte: 'A',
+            libelle: libelles[i],
+            taille: tailles[i],
+            actif: reglages.echelleTexte == DepotReglages.echellesTexte[i],
+            auToucher: () => reglages.changerEchelleTexte(DepotReglages.echellesTexte[i]),
+          ),
+      ],
+    );
+  }
+}
+
+class _Pastille extends StatelessWidget {
+  const _Pastille({
+    required this.texte,
+    required this.libelle,
+    required this.actif,
+    required this.auToucher,
+    this.taille = 12,
+  });
+
+  final String texte;
+  final String libelle;
+  final bool actif;
+  final VoidCallback auToucher;
+  final double taille;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      selected: actif,
+      label: libelle,
+      excludeSemantics: true,
+      child: InkResponse(
+        onTap: auToucher,
+        radius: 24,
+        child: SizedBox(
+          width: 44,
+          height: 48,
+          child: Center(
+            child: Container(
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 30),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: actif ? theme.colorScheme.primary : null,
+                borderRadius: BorderRadius.circular(99),
+                border: actif ? null : Border.all(color: theme.colorScheme.outline),
+              ),
+              child: Text(
+                texte,
+                // La taille des « A » montre les trois pas : elle ne suit pas le réglage.
+                textScaler: TextScaler.noScaling,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontSize: taille,
+                  fontWeight: FontWeight.w700,
+                  color: actif ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
+                ),
+              ),
+            ),
           ),
         ),
       ),

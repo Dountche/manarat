@@ -939,4 +939,54 @@ class SAr extends S {
   @override
   String get hadithNiyyahSource =>
       'Reported by Al-Bukhārī & Muslim — Book of Revelation, hadith no. 1';
+
+  @override
+  String get reglagesTailleNormal => 'Normal';
+
+  @override
+  String get reglagesTailleGrand => 'Grand';
+
+  @override
+  String get reglagesTailleTresGrand => 'Très grand';
+
+  @override
+  String get reglagesApercuTexte =>
+      'Aperçu : le texte de l\'appli s\'affiche à cette taille.';
+
+  @override
+  String get reglagesTelechargements => 'Téléchargements';
+
+  @override
+  String get telechargementsVide =>
+      'Aucun téléchargement pour le moment. Le Coran et l\'audio apparaîtront ici.';
+
+  @override
+  String telechargementsEspace(int taille) {
+    return 'Espace utilisé : $taille Mo';
+  }
+
+  @override
+  String get reglagesLecteurDetecte => 'Détecté';
+
+  @override
+  String get reglagesLecteurNonDetecte => 'Non détecté';
+
+  @override
+  String get reglagesLecteurExplication =>
+      'Manārat est compatible avec TalkBack (Android) et VoiceOver (iPhone) : boutons, horaires et compteurs sont annoncés. Le lecteur d\'écran s\'active dans les réglages d\'accessibilité du téléphone.';
+
+  @override
+  String get reglagesContrasteSysteme => 'Activé par le téléphone';
+
+  @override
+  String get notifAutorisees => 'Notifications autorisées';
+
+  @override
+  String get langueFrancais => 'Français';
+
+  @override
+  String get langueAnglais => 'English';
+
+  @override
+  String get langueArabe => 'العربية';
 }
