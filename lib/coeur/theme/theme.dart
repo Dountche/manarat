@@ -15,6 +15,13 @@ class ThemeManarat {
   static ThemeData lecture =
       _construire(PaletteManarat.lecture, Brightness.light, CouleursCoran.lecture);
 
+  static ThemeData clairContraste =
+      _construire(PaletteManarat.clairContraste, Brightness.light, CouleursCoran.clair);
+  static ThemeData sombreContraste =
+      _construire(PaletteManarat.sombreContraste, Brightness.dark, CouleursCoran.sombre);
+  static ThemeData lectureContraste =
+      _construire(PaletteManarat.lectureContraste, Brightness.light, CouleursCoran.lecture);
+
   static ThemeData _construire(PaletteManarat p, Brightness brightness, CouleursCoran couleursCoran) {
     final colorScheme = ColorScheme(
       brightness: brightness,

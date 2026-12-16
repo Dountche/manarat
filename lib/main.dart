@@ -23,28 +23,18 @@ class AppManarat extends StatelessWidget {
       builder: (context, _) {
         final choix = reglages.theme;
 
-        final ThemeMode modeTheme;
-        final ThemeData? themeClairEffectif;
-        final ThemeData? themeSombreEffectif;
+        // Contraste renforcé : réglage de l'appli ou du téléphone.
+        final contraste = reglages.contrasteEleve || MediaQuery.highContrastOf(context);
+        final clair = contraste ? ThemeManarat.clairContraste : ThemeManarat.clair;
+        final sombre = contraste ? ThemeManarat.sombreContraste : ThemeManarat.sombre;
+        final lecture = contraste ? ThemeManarat.lectureContraste : ThemeManarat.lecture;
 
-        switch (choix) {
-          case ChoixTheme.systeme:
-            modeTheme = ThemeMode.system;
-            themeClairEffectif = ThemeManarat.clair;
-            themeSombreEffectif = ThemeManarat.sombre;
-          case ChoixTheme.clair:
-            modeTheme = ThemeMode.light;
-            themeClairEffectif = ThemeManarat.clair;
-            themeSombreEffectif = null;
-          case ChoixTheme.sombre:
-            modeTheme = ThemeMode.dark;
-            themeClairEffectif = null;
-            themeSombreEffectif = ThemeManarat.sombre;
-          case ChoixTheme.lecture:
-            modeTheme = ThemeMode.light;
-            themeClairEffectif = ThemeManarat.lecture;
-            themeSombreEffectif = null;
-        }
+        final (ThemeMode modeTheme, ThemeData themeClair, ThemeData themeSombre) = switch (choix) {
+          ChoixTheme.systeme => (ThemeMode.system, clair, sombre),
+          ChoixTheme.clair => (ThemeMode.light, clair, sombre),
+          ChoixTheme.sombre => (ThemeMode.dark, clair, sombre),
+          ChoixTheme.lecture => (ThemeMode.light, lecture, sombre),
+        };
 
         // Taille choisie × taille du téléphone, plafonnée à 2,0 au total.
         final echelleSysteme = MediaQuery.textScalerOf(context).scale(1);
@@ -57,8 +47,8 @@ class AppManarat extends StatelessWidget {
           child: MaterialApp.router(
             title: 'Manārat',
             debugShowCheckedModeBanner: false,
-            theme: themeClairEffectif ?? ThemeManarat.clair,
-            darkTheme: themeSombreEffectif ?? ThemeManarat.sombre,
+            theme: themeClair,
+            darkTheme: themeSombre,
             themeMode: modeTheme,
             routerConfig: routeur,
             localizationsDelegates: const [
