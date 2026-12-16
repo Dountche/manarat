@@ -1,0 +1,153 @@
+package com.dountche.manarat.widgets
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import com.dountche.manarat.MainActivity
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.Calendar
+import java.util.Locale
+
+/**
+ * Données des widgets d'écran d'accueil, préparées et traduites par l'appli
+ * (lib/modules/widgets/services/service_widgets.dart). Le code natif ne
+ * calcule rien : il choisit le jour courant et affiche.
+ */
+object DonneesWidgets {
+    private const val PREFERENCES = "manarat_widgets"
+    private const val CLE = "donnees"
+    const val ACTION_MAJ = "com.dountche.manarat.MAJ_WIDGETS"
+    const val EXTRA_ROUTE = "route"
+
+    fun enregistrer(contexte: Context, json: String) {
+        contexte.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+            .edit().putString(CLE, json).apply()
+        mettreAJourTous(contexte)
+    }
+
+    fun lire(contexte: Context): JSONObject? {
+        val json = contexte.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+            .getString(CLE, null) ?: return null
+        return try {
+            JSONObject(json).takeIf { it.optInt("version") == 1 }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    fun jours(donnees: JSONObject): JSONArray = donnees.optJSONArray("jours") ?: JSONArray()
+
+    /** Indice du jour civil courant dans les données, ou -1 si elles sont trop anciennes. */
+    fun indiceDuJour(donnees: JSONObject, maintenant: Long): Int {
+        val c = Calendar.getInstance().apply { timeInMillis = maintenant }
+        val iso = String.format(
+            Locale.ROOT, "%04d-%02d-%02d",
+            c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH)
+        )
+        val jours = jours(donnees)
+        for (i in 0 until jours.length()) {
+            if (jours.getJSONObject(i).optString("date") == iso) return i
+        }
+        return -1
+    }
+
+    /** Date hégirienne (et mois en arabe) ; elle avance au Maghrib si le réglage l'indique. */
+    fun hijri(jour: JSONObject, maintenant: Long): Pair<String, String?> {
+        val maghrib = jour.optLong("maghrib", 0L)
+        val soir = maghrib > 0L && maintenant >= maghrib && jour.has("hijriSoir")
+        val libelle = jour.optString(if (soir) "hijriSoir" else "hijri")
+        val cleArabe = if (soir) "hijriArabeSoir" else "hijriArabe"
+        val arabe = if (jour.isNull(cleArabe)) null else jour.optString(cleArabe)
+        return libelle to arabe
+    }
+
+    fun texte(o: JSONObject, cle: String): String? = if (o.isNull(cle)) null else o.optString(cle)
+
+    fun libelle(donnees: JSONObject, cle: String): String =
+        donnees.optJSONObject("libelles")?.optString(cle) ?: ""
+
+    fun ouvrir(contexte: Context, route: String, code: Int): PendingIntent {
+        val intention = Intent(contexte, MainActivity::class.java).apply {
+            action = Intent.ACTION_VIEW
+            // Donnée distincte par route : sinon Android réutilise le même PendingIntent.
+            data = Uri.parse("manarat://widget$route")
+            putExtra(EXTRA_ROUTE, route)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
+        return PendingIntent.getActivity(
+            contexte, code, intention,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun ids(contexte: Context, classe: Class<*>): IntArray =
+        AppWidgetManager.getInstance(contexte).getAppWidgetIds(ComponentName(contexte, classe))
+
+    fun mettreAJourTous(contexte: Context) {
+        val gestionnaire = AppWidgetManager.getInstance(contexte)
+        val horaires = ids(contexte, WidgetHoraires::class.java)
+        if (horaires.isNotEmpty()) {
+            val vue = WidgetHoraires.construire(contexte)
+            horaires.forEach { gestionnaire.updateAppWidget(it, vue) }
+        }
+        val suivi = ids(contexte, WidgetSuivi::class.java)
+        if (suivi.isNotEmpty()) {
+            val vue = WidgetSuivi.construire(contexte)
+            suivi.forEach { gestionnaire.updateAppWidget(it, vue) }
+        }
+        planifier(contexte)
+    }
+
+    /**
+     * Prochain rafraîchissement : prochaine prière, Maghrib (date hégirienne)
+     * ou minuit, au plus tôt. Aucun réveil si aucun widget n'est posé.
+     */
+    fun planifier(contexte: Context) {
+        val alarmes = contexte.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val intention = PendingIntent.getBroadcast(
+            contexte, 0,
+            Intent(contexte, RecepteurWidgets::class.java).setAction(ACTION_MAJ),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val aucunWidget = ids(contexte, WidgetHoraires::class.java).isEmpty() &&
+            ids(contexte, WidgetSuivi::class.java).isEmpty()
+        if (aucunWidget) {
+            alarmes.cancel(intention)
+            return
+        }
+        val maintenant = System.currentTimeMillis()
+        var prochain = Calendar.getInstance().apply {
+            timeInMillis = maintenant
+            add(Calendar.DAY_OF_MONTH, 1)
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 1)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        lire(contexte)?.let { donnees ->
+            val jours = jours(donnees)
+            for (i in 0 until jours.length()) {
+                val jour = jours.getJSONObject(i)
+                val maghrib = jour.optLong("maghrib", 0L)
+                if (maghrib > maintenant) prochain = minOf(prochain, maghrib)
+                val prieres = jour.optJSONArray("prieres") ?: continue
+                for (j in 0 until prieres.length()) {
+                    val instant = prieres.getJSONObject(j).optLong("instant")
+                    if (instant > maintenant) prochain = minOf(prochain, instant)
+                }
+            }
+        }
+        val exacte = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmes.canScheduleExactAlarms()
+        if (exacte) {
+            alarmes.setExactAndAllowWhileIdle(AlarmManager.RTC, prochain, intention)
+        } else {
+            alarmes.setAndAllowWhileIdle(AlarmManager.RTC, prochain, intention)
+        }
+    }
+}

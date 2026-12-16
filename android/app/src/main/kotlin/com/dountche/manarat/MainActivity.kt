@@ -1,13 +1,40 @@
 package com.dountche.manarat
 
+import android.content.Intent
 import android.hardware.GeomagneticField
+import com.dountche.manarat.widgets.DonneesWidgets
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var canalWidgets: MethodChannel? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Widgets d'écran d'accueil : l'appli envoie les données, un widget touché
+        // renvoie l'écran à ouvrir.
+        canalWidgets = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "manarat/widgets").apply {
+            setMethodCallHandler { appel, resultat ->
+                when (appel.method) {
+                    "mettreAJour" -> {
+                        val json = appel.arguments as? String
+                        if (json == null) {
+                            resultat.error("arguments", "JSON attendu", null)
+                        } else {
+                            DonneesWidgets.enregistrer(applicationContext, json)
+                            resultat.success(null)
+                        }
+                    }
+                    "routeInitiale" -> {
+                        val route = intent?.getStringExtra(DonneesWidgets.EXTRA_ROUTE)
+                        intent?.removeExtra(DonneesWidgets.EXTRA_ROUTE)
+                        resultat.success(route)
+                    }
+                    else -> resultat.notImplemented()
+                }
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "manarat/boussole")
             .setMethodCallHandler { appel, resultat ->
                 if (appel.method != "declinaison") {
@@ -29,5 +56,11 @@ class MainActivity : FlutterActivity() {
                 )
                 resultat.success(champ.declination.toDouble())
             }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val route = intent.getStringExtra(DonneesWidgets.EXTRA_ROUTE) ?: return
+        canalWidgets?.invokeMethod("ouvrir", route)
     }
 }

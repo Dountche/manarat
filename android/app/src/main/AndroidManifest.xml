@@ -55,6 +55,41 @@
             </intent-filter>
         </receiver>
 
+        <!-- Widgets d'écran d'accueil (données préparées par l'appli, rien en réseau). -->
+        <receiver
+            android:name=".widgets.WidgetHoraires"
+            android:exported="false"
+            android:label="@string/widget_horaires_nom">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_horaires_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.WidgetSuivi"
+            android:exported="false"
+            android:label="@string/widget_suivi_nom">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_suivi_info" />
+        </receiver>
+        <!-- Rafraîchissement à l'heure de prière, à minuit, au démarrage et au changement d'heure. -->
+        <receiver
+            android:name=".widgets.RecepteurWidgets"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

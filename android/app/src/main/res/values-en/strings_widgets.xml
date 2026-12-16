@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_horaires_nom">Prayer times</string>
+    <string name="widget_horaires_description">Next prayer with countdown and today\'s times</string>
+    <string name="widget_suivi_nom">Calendar and tracking</string>
+    <string name="widget_suivi_description">Hijri date, today\'s prayers and fast</string>
+    <string name="widget_ouvrir">Open Manārat to show this widget</string>
+</resources>
