@@ -160,3 +160,12 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `langueFrancais` | Français | Français | Français | repli |
 | `langueAnglais` | English | English | English | repli |
 | `langueArabe` | العربية | العربية | العربية | à vérifier |
+| `widgetProchainePriere` | Prochaine prière | Next prayer | Prochaine prière | repli |
+| `widgetDans` | dans %s | in %s | dans %s | repli |
+| `widgetSansPosition` | Ouvre Manārat pour choisir ta position | Open Manārat to set your location | Ouvre Manārat pour choisir ta position | repli |
+| `widgetAOuvrir` | Ouvre Manārat pour mettre à jour | Open Manārat to refresh | Ouvre Manārat pour mettre à jour | repli |
+| `widgetPrieres` | Prières | Prayers | Prières | repli |
+| `widgetJeune` | Jeûne | Fast | Jeûne | repli |
+| `widgetPasDeJeune` | Pas de jeûne noté | No fast logged | Pas de jeûne noté | repli |
+| `widgetPriereFaite` | {priere} : accomplie | {priere}: done | {priere} : accomplie | repli |
+| `widgetPriereNonFaite` | {priere} : non notée | {priere}: not logged | {priere} : non notée | repli |

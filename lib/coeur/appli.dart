@@ -7,6 +7,7 @@ import 'package:manarat/modules/priere/services/calcul_priere.dart';
 import 'package:manarat/modules/priere/services/service_horaires.dart';
 import 'package:manarat/modules/priere/services/service_notifications.dart';
 import 'package:manarat/modules/suivi/services/depot_suivi.dart';
+import 'package:manarat/modules/widgets/services/service_widgets.dart';
 
 late BaseDonnees bd;
 late DepotReglages reglages;
@@ -15,6 +16,7 @@ late Localisation localisation;
 final calculPriere = CalculPriere();
 final serviceNotifications = ServiceNotifications();
 late ServiceHoraires serviceHoraires;
+late ServiceWidgets serviceWidgets;
 
 Future<void> ouvrirServices({
   BaseDonnees? bdTest,
@@ -34,6 +36,7 @@ Future<void> ouvrirServices({
   await serviceNotifications.initialiser();
   serviceHoraires = ServiceHoraires();
   serviceHoraires.demarrer();
+  serviceWidgets = ServiceWidgets()..demarrer();
   // Sans boîte de dialogue : ne fait quelque chose que si l'accès est déjà accordé.
   unawaited(localisation.verifierSansDemander());
 }

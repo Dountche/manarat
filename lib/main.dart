@@ -11,6 +11,16 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ouvrirServices();
   runApp(const AppManarat());
+  // Un widget d'écran d'accueil touché ouvre l'écran correspondant.
+  void ouvrirRouteDemandee() {
+    final route = serviceWidgets.routeDemandee.value;
+    if (route == null) return;
+    serviceWidgets.routeDemandee.value = null;
+    routeur.go(route);
+  }
+
+  serviceWidgets.routeDemandee.addListener(ouvrirRouteDemandee);
+  ouvrirRouteDemandee();
 }
 
 class AppManarat extends StatelessWidget {

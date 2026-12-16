@@ -1874,6 +1874,60 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'العربية'**
   String get langueArabe;
+
+  /// No description provided for @widgetProchainePriere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine prière'**
+  String get widgetProchainePriere;
+
+  /// No description provided for @widgetDans.
+  ///
+  /// In fr, this message translates to:
+  /// **'dans %s'**
+  String get widgetDans;
+
+  /// No description provided for @widgetSansPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre Manārat pour choisir ta position'**
+  String get widgetSansPosition;
+
+  /// No description provided for @widgetAOuvrir.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre Manārat pour mettre à jour'**
+  String get widgetAOuvrir;
+
+  /// No description provided for @widgetPrieres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prières'**
+  String get widgetPrieres;
+
+  /// No description provided for @widgetJeune.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeûne'**
+  String get widgetJeune;
+
+  /// No description provided for @widgetPasDeJeune.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de jeûne noté'**
+  String get widgetPasDeJeune;
+
+  /// No description provided for @widgetPriereFaite.
+  ///
+  /// In fr, this message translates to:
+  /// **'{priere} : accomplie'**
+  String widgetPriereFaite(String priere);
+
+  /// No description provided for @widgetPriereNonFaite.
+  ///
+  /// In fr, this message translates to:
+  /// **'{priere} : non notée'**
+  String widgetPriereNonFaite(String priere);
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

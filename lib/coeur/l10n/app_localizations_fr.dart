@@ -994,4 +994,35 @@ class SFr extends S {
 
   @override
   String get langueArabe => 'العربية';
+
+  @override
+  String get widgetProchainePriere => 'Prochaine prière';
+
+  @override
+  String get widgetDans => 'dans %s';
+
+  @override
+  String get widgetSansPosition => 'Ouvre Manārat pour choisir ta position';
+
+  @override
+  String get widgetAOuvrir => 'Ouvre Manārat pour mettre à jour';
+
+  @override
+  String get widgetPrieres => 'Prières';
+
+  @override
+  String get widgetJeune => 'Jeûne';
+
+  @override
+  String get widgetPasDeJeune => 'Pas de jeûne noté';
+
+  @override
+  String widgetPriereFaite(String priere) {
+    return '$priere : accomplie';
+  }
+
+  @override
+  String widgetPriereNonFaite(String priere) {
+    return '$priere : non notée';
+  }
 }

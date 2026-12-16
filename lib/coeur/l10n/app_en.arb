@@ -487,5 +487,14 @@
   "notifAutorisees": "Notifications allowed",
   "langueFrancais": "Français",
   "langueAnglais": "English",
-  "langueArabe": "العربية"
+  "langueArabe": "العربية",
+  "widgetProchainePriere": "Next prayer",
+  "widgetDans": "in %s",
+  "widgetSansPosition": "Open Manārat to set your location",
+  "widgetAOuvrir": "Open Manārat to refresh",
+  "widgetPrieres": "Prayers",
+  "widgetJeune": "Fast",
+  "widgetPasDeJeune": "No fast logged",
+  "widgetPriereFaite": "{priere}: done",
+  "widgetPriereNonFaite": "{priere}: not logged"
 }

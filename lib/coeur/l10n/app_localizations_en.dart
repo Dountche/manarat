@@ -989,4 +989,35 @@ class SEn extends S {
 
   @override
   String get langueArabe => 'العربية';
+
+  @override
+  String get widgetProchainePriere => 'Next prayer';
+
+  @override
+  String get widgetDans => 'in %s';
+
+  @override
+  String get widgetSansPosition => 'Open Manārat to set your location';
+
+  @override
+  String get widgetAOuvrir => 'Open Manārat to refresh';
+
+  @override
+  String get widgetPrieres => 'Prayers';
+
+  @override
+  String get widgetJeune => 'Fast';
+
+  @override
+  String get widgetPasDeJeune => 'No fast logged';
+
+  @override
+  String widgetPriereFaite(String priere) {
+    return '$priere: done';
+  }
+
+  @override
+  String widgetPriereNonFaite(String priere) {
+    return '$priere: not logged';
+  }
 }
