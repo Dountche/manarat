@@ -140,7 +140,6 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `calendrierChangeDateMinuit` | Date hégirienne change à minuit | Hijri date changes at midnight | Hijri date changes at midnight | repli |
 | `suiviPriereFuture` | Pas encore l'heure | Not yet time | Not yet time | repli |
 | `profilEffacerDonnees` | Effacer mes données locales | Erase my local data | Erase my local data | repli |
-| `profilEffacerConfirmation` | Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible. | All local data (prayers, fasting, settings) will be deleted. This action cannot be undone. | All local data (prayers, fasting, settings) will be deleted. This action cannot be undone. | repli |
 | `profilEffacerBouton` | Effacer | Erase | Erase | repli |
 | `hadithNiyyahIntro` | Le Prophète ﷺ a dit : | The Prophet ﷺ said: | The Prophet ﷺ said: | repli |
 | `hadithNiyyahTexte` | « Les actes ne valent que par les intentions, et chaque homme n'aura que ce qu'il a eu réellement l'intention de faire. » | "Actions are but by intentions, and every person will have only what they intended." | "Actions are but by intentions, and every person will have only what they intended." | repli |
@@ -169,3 +168,15 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `widgetPasDeJeune` | Pas de jeûne noté | No fast logged | Pas de jeûne noté | repli |
 | `widgetPriereFaite` | {priere} : accomplie | {priere}: done | {priere} : accomplie | repli |
 | `widgetPriereNonFaite` | {priere} : non notée | {priere}: not logged | {priere} : non notée | repli |
+| `profilDonneesLocales` | Tes données restent sur ce téléphone. | Your data stays on this phone. | Tes données restent sur ce téléphone. | repli |
+| `profilSerie` | {n, plural, =1{série 1 jour} other{série {n} jours}} | {n, plural, =1{1-day streak} other{{n}-day streak}} | {n, plural, =1{série 1 jour} other{série {n} jours}} | repli |
+| `profilSerieZero` | Commence ta série aujourd'hui | Start your streak today | Commence ta série aujourd'hui | repli |
+| `profilPrenomTitre` | Ton prénom | Your first name | Ton prénom | repli |
+| `profilPrenomAide` | Facultatif. Il reste sur ce téléphone et n'est jamais envoyé. | Optional. It stays on this phone and is never sent. | Facultatif. Il reste sur ce téléphone et n'est jamais envoyé. | repli |
+| `profilModifierPrenom` | Modifier le prénom | Edit first name | Modifier le prénom | repli |
+| `enregistrer` | Enregistrer | Save | Enregistrer | repli |
+| `profilExportSujet` | Mes données Manārat | My Manārat data | Mes données Manārat | repli |
+| `profilExportErreur` | L'export n'a pas pu être préparé. | The export could not be prepared. | L'export n'a pas pu être préparé. | repli |
+| `profilEffacerConfirmation` | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | The following will be deleted from this phone: • your prayer log • your fasting log • all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders • scheduled prayer notifications  This cannot be undone. | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | repli |
+| `profilEffacerFait` | Données locales effacées | Local data deleted | Données locales effacées | repli |
+| `accueilSalutationPrenom` | Salam ʿalaykum, {prenom} | As Salamou'alaykoum, {prenom} | السّلام عليكم، {prenom} | à vérifier (salutation arabe existante + virgule arabe) |

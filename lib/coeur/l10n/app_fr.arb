@@ -461,7 +461,7 @@
   "suiviPrieresEtJeune": "Suivi du jeûne et des prières",
   "suiviPriereFuture": "Pas encore l'heure",
   "profilEffacerDonnees": "Effacer mes données locales",
-  "profilEffacerConfirmation": "Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible.",
+  "profilEffacerConfirmation": "Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.",
   "profilEffacerBouton": "Effacer",
   "hadithNiyyahIntro": "Le Prophète ﷺ a dit :",
   "hadithNiyyahTexte": "« Les actes ne valent que par les intentions, et chaque homme n'aura que ce qu'il a eu réellement l'intention de faire. »",
@@ -510,5 +510,30 @@
         "type": "String"
       }
     }
-  }
+  },
+  "accueilSalutationPrenom": "Salam ʿalaykum, {prenom}",
+  "@accueilSalutationPrenom": {
+    "placeholders": {
+      "prenom": {
+        "type": "String"
+      }
+    }
+  },
+  "profilDonneesLocales": "Tes données restent sur ce téléphone.",
+  "profilSerie": "{n, plural, =1{série 1 jour} other{série {n} jours}}",
+  "@profilSerie": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profilSerieZero": "Commence ta série aujourd'hui",
+  "profilPrenomTitre": "Ton prénom",
+  "profilPrenomAide": "Facultatif. Il reste sur ce téléphone et n'est jamais envoyé.",
+  "profilModifierPrenom": "Modifier le prénom",
+  "enregistrer": "Enregistrer",
+  "profilExportSujet": "Mes données Manārat",
+  "profilExportErreur": "L'export n'a pas pu être préparé.",
+  "profilEffacerFait": "Données locales effacées"
 }
