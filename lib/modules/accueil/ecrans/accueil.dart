@@ -142,16 +142,40 @@ class _GrilleRaccourcis extends StatelessWidget {
       (Icones.discover, s.apprendreDecouvrir, null),
     ];
 
-    return GridView.count(
-      crossAxisCount: 3,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 12,
-      crossAxisSpacing: 12,
-      children: [
-        for (final (icone, libelle, action) in raccourcis)
-          _TuileRaccourci(icone: icone, libelle: libelle, auToucher: action),
-      ],
+    // Rangées de 3 dont la hauteur suit le texte : carrées à taille normale,
+    // plus hautes en grand texte (aucun débordement).
+    return LayoutBuilder(
+      builder: (context, contraintes) {
+        const espace = 12.0;
+        final cote = (contraintes.maxWidth - 2 * espace) / 3;
+        return Column(
+          children: [
+            for (var ligne = 0; ligne < raccourcis.length; ligne += 3) ...[
+              if (ligne > 0) const SizedBox(height: espace),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = ligne; i < ligne + 3; i++) ...[
+                      if (i > ligne) const SizedBox(width: espace),
+                      Expanded(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: cote),
+                          child: _TuileRaccourci(
+                            icone: raccourcis[i].$1,
+                            libelle: raccourcis[i].$2,
+                            auToucher: raccourcis[i].$3,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }
@@ -202,14 +226,14 @@ class _TuileRaccourci extends StatelessWidget {
                     libelle,
                     style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
                     textAlign: TextAlign.center,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (!actif)
                     Text(
                       s.bientot,
                       style: theme.textTheme.labelSmall?.copyWith(color: couleurs.texteSecondaire),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                 ],
@@ -240,9 +264,11 @@ class _CarteHadith extends StatelessWidget {
               children: [
                 Icone(Icones.mushaf, size: 18, color: couleurs.gold),
                 const SizedBox(width: 8),
-                Text(
-                  s.accueilHadithDuJour,
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                Expanded(
+                  child: Text(
+                    s.accueilHadithDuJour,
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
                 ),
               ],
             ),

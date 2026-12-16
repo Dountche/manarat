@@ -44,49 +44,55 @@ class _EcranParametresState extends State<EcranParametres> {
               Card(
                 child: Column(
                   children: [
-                    ListTile(
-                      title: Text(s.reglagesLangue),
-                      trailing: const _ChoixLangue(),
+                    _Ligne(
+                      titre: s.reglagesLangue,
+                      fin: const _ChoixLangue(),
                     ),
                     const Divider(),
-                    ListTile(
-                      title: Text(s.reglagesTheme),
-                      trailing: Text(_libelleTheme(reglages.theme, s), style: styleValeur),
-                      onTap: () => _choisirTheme(context),
+                    _Ligne(
+                      titre: s.reglagesTheme,
+                      fin: Text(_libelleTheme(reglages.theme, s), style: styleValeur),
+                      auToucher: () => _choisirTheme(context),
                     ),
                     const Divider(),
-                    ListTile(
-                      title: Text(s.reglagesTailleTexte),
-                      subtitle: Text(
+                    _Ligne(
+                      titre: s.reglagesTailleTexte,
+                      fin: const _ChoixTaille(),
+                      dessous: Text(
                         s.reglagesApercuTexte,
                         style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
                       ),
-                      trailing: const _ChoixTaille(),
                     ),
                     const Divider(),
-                    ListTile(
-                      title: Text(s.reglagesNotifications),
-                      subtitle: Text(
-                        !serviceNotifications.disponible
-                            ? s.notifIndisponibles
-                            : serviceNotifications.autorisees
-                                ? s.notifAutorisees
-                                : s.notifNonAutorisees,
-                        style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
-                      ),
-                      trailing: serviceNotifications.disponible && !serviceNotifications.autorisees
-                          ? TextButton(
+                    _Ligne(
+                      titre: s.reglagesNotifications,
+                      fin: const Icone(Icones.chevronRight, size: 16),
+                      auToucher: () => context.push('/priere/reglages-adhan'),
+                      dessous: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        children: [
+                          Text(
+                            !serviceNotifications.disponible
+                                ? s.notifIndisponibles
+                                : serviceNotifications.autorisees
+                                    ? s.notifAutorisees
+                                    : s.notifNonAutorisees,
+                            style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                          ),
+                          if (serviceNotifications.disponible && !serviceNotifications.autorisees)
+                            TextButton(
                               onPressed: localisation.ouvrirReglagesAppli,
                               child: Text(s.localisationOuvrirReglages),
-                            )
-                          : const Icone(Icones.chevronRight, size: 16),
-                      onTap: () => context.push('/priere/reglages-adhan'),
+                            ),
+                        ],
+                      ),
                     ),
                     const Divider(),
-                    ListTile(
-                      title: Text(s.reglagesTelechargements),
-                      trailing: const Icone(Icones.chevronRight, size: 16),
-                      onTap: () => context.push('/profil/reglages/telechargements'),
+                    _Ligne(
+                      titre: s.reglagesTelechargements,
+                      fin: const Icone(Icones.chevronRight, size: 16),
+                      auToucher: () => context.push('/profil/reglages/telechargements'),
                     ),
                     const Divider(),
                     SwitchListTile(
@@ -102,13 +108,13 @@ class _EcranParametresState extends State<EcranParametres> {
                       onChanged: contrasteSysteme ? null : reglages.changerContrasteEleve,
                     ),
                     const Divider(),
-                    ListTile(
-                      title: Text(s.reglagesLecteurEcran),
-                      trailing: Text(
+                    _Ligne(
+                      titre: s.reglagesLecteurEcran,
+                      fin: Text(
                         lecteurActif ? s.reglagesLecteurDetecte : s.reglagesLecteurNonDetecte,
                         style: styleValeur,
                       ),
-                      onTap: () => showDialog<void>(
+                      auToucher: () => showDialog<void>(
                         context: context,
                         builder: (contexteDialogue) => AlertDialog(
                           title: Text(s.reglagesLecteurEcran),
@@ -304,6 +310,49 @@ class _Pastille extends StatelessWidget {
                 ),
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Ligne de la maquette : titre à gauche, valeur à droite ; la valeur passe
+/// sous le titre si le texte agrandi ne laisse plus la place.
+class _Ligne extends StatelessWidget {
+  const _Ligne({required this.titre, this.fin, this.dessous, this.auToucher});
+
+  final String titre;
+  final Widget? fin;
+  final Widget? dessous;
+  final VoidCallback? auToucher;
+
+  @override
+  Widget build(BuildContext context) {
+    final fin = this.fin;
+    final dessous = this.dessous;
+    return InkWell(
+      onTap: auToucher,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  Text(titre, style: Theme.of(context).textTheme.bodyLarge),
+                  ?fin,
+                ],
+              ),
+              if (dessous != null) ...[const SizedBox(height: 2), dessous],
+            ],
           ),
         ),
       ),
