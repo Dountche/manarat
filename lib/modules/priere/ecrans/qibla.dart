@@ -175,7 +175,9 @@ class _EcranQiblaState extends State<EcranQibla> {
                 child: CircularProgressIndicator(strokeWidth: 2, color: couleurs.gold),
               ),
               const SizedBox(width: 10),
-              Text(s.qiblaLectureBoussole, style: theme.textTheme.bodyMedium),
+              Flexible(
+                child: Text(s.qiblaLectureBoussole, style: theme.textTheme.bodyMedium),
+              ),
             ],
           ),
         const SizedBox(height: 16),

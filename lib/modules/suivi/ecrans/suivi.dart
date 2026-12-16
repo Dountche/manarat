@@ -491,8 +491,9 @@ class _VueSuiviState extends State<VueSuivi> {
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: () => _selectionner(jour),
-              child: SizedBox(
-                height: 48,
+              // Au moins 48 dp ; plus haut si le texte est agrandi.
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
