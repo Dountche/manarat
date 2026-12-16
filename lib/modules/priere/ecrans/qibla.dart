@@ -83,7 +83,7 @@ class _EcranQiblaState extends State<EcranQibla> {
                   padding: EdgeInsets.all(24),
                   child: Card(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
+                      padding: EdgeInsetsDirectional.fromSTEB(20, 20, 20, 8),
                       child: ContenuLocalisation(),
                     ),
                   ),
@@ -121,7 +121,7 @@ class _EcranQiblaState extends State<EcranQibla> {
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+      padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 24, 24),
       children: [
         if (enDirect && fiabilite == FiabiliteBoussole.faible)
           _Bandeau(

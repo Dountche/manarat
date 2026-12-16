@@ -27,7 +27,9 @@ class EcranSuivi extends StatelessWidget {
         title: Text(
           s.suiviPrieresEtJeune,
           maxLines: 2,
-          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       body: const VueSuivi(),
@@ -100,9 +102,7 @@ class _VueSuiviState extends State<VueSuivi> {
     final jeuneDuJour = (await depotSuivi.jeunesEntre(
       _jourSelectionne,
       _lendemain(_jourSelectionne),
-    ))
-        .values
-        .firstOrNull;
+    )).values.firstOrNull;
     final prieresAujourdhui = (await depotSuivi.prieresParJour(aujourdhui))
         .values
         .where((accomplie) => accomplie)
@@ -116,7 +116,9 @@ class _VueSuiviState extends State<VueSuivi> {
       aujourdhui: aujourdhui,
       decalageRamadan: reglages.decalageRamadan,
     );
-    final surerogatoires = await depotSuivi.compteurJeuneParType('surerogatoire');
+    final surerogatoires = await depotSuivi.compteurJeuneParType(
+      'surerogatoire',
+    );
     final aRattraper = await depotSuivi.aRattraper(
       aujourdhui: aujourdhui,
       datePremierLancement: reglages.datePremierLancement,
@@ -200,12 +202,17 @@ class _VueSuiviState extends State<VueSuivi> {
       builder: (contexteFeuille) {
         final theme = Theme.of(contexteFeuille);
         final couleurs = theme.extension<CouleursManarat>()!;
-        Widget option(String valeur, String libelle, bool selectionnee) => ListTile(
+        Widget option(String valeur, String libelle, bool selectionnee) =>
+            ListTile(
               title: Text(libelle),
               selected: selectionnee,
               selectedColor: theme.colorScheme.primary,
               trailing: selectionnee
-                  ? Icone(Icones.check, size: 20, color: theme.colorScheme.primary)
+                  ? Icone(
+                      Icones.check,
+                      size: 20,
+                      color: theme.colorScheme.primary,
+                    )
                   : null,
               onTap: () => Navigator.of(contexteFeuille).pop(valeur),
             );
@@ -215,17 +222,21 @@ class _VueSuiviState extends State<VueSuivi> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 20, 16, 2),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 2),
                 child: Text(
                   s.jeuneQuestion,
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
                 child: Text(
                   '${hijri.hDay} ${nomMoisHegirien(s, hijri.hMonth)} · ${formaterDateGregorienne(s, jour)}',
-                  style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: couleurs.texteSecondaire,
+                  ),
                 ),
               ),
               for (final (valeur, libelle) in options)
@@ -341,16 +352,20 @@ class _VueSuiviState extends State<VueSuivi> {
     final premierJour = materiel.firstDayOfWeekIndex;
     final decalage = (jours.first.weekday % 7 - premierJour + 7) % 7;
     final etiquettes = [
-      for (var i = 0; i < 7; i++) materiel.narrowWeekdays[(premierJour + i) % 7],
+      for (var i = 0; i < 7; i++)
+        materiel.narrowWeekdays[(premierJour + i) % 7],
     ];
     final formatJour = DateFormat('d MMM', s.localeName);
     final plage =
         '${formatJour.format(jours.first)} – ${formatJour.format(jours.last)} ${jours.last.year}';
-    final joursEvenements = {for (final e in evenementsDuMois(_moisAffiche)) e.jour};
+    final joursEvenements = {
+      for (final e in evenementsDuMois(_moisAffiche)) e.jour,
+    };
     final aujourdhui = _aujourdhui;
 
     final cellules = <Widget>[
-      for (var i = 0; i < decalage; i++) const Expanded(child: SizedBox(height: 48)),
+      for (var i = 0; i < decalage; i++)
+        const Expanded(child: SizedBox(height: 48)),
       for (var i = 0; i < jours.length; i++)
         _cellule(
           s: s,
@@ -384,7 +399,9 @@ class _VueSuiviState extends State<VueSuivi> {
                       Text(
                         '${nomMoisHegirien(s, _moisAffiche)} $_anneeAffichee',
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       if (s.localeName != 'ar')
                         Text(
@@ -400,7 +417,9 @@ class _VueSuiviState extends State<VueSuivi> {
                       Text(
                         plage,
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: couleurs.texteSecondaire,
+                        ),
                       ),
                     ],
                   ),
@@ -458,23 +477,24 @@ class _VueSuiviState extends State<VueSuivi> {
     final fond = compte >= 5
         ? primaire.withAlpha(180)
         : compte >= 3
-            ? primaire.withAlpha(80)
-            : compte >= 1
-                ? primaire.withAlpha(35)
-                : null;
+        ? primaire.withAlpha(80)
+        : compte >= 1
+        ? primaire.withAlpha(35)
+        : null;
     final couleurNumero = compte >= 5
         ? theme.colorScheme.onPrimary
         : evenement
-            ? couleurs.texteOr
-            : estFutur
-                ? couleurs.texteSecondaire.withAlpha(150)
-                : theme.colorScheme.onSurface;
+        ? couleurs.texteOr
+        : estFutur
+        ? couleurs.texteSecondaire.withAlpha(150)
+        : theme.colorScheme.onSurface;
 
     return Expanded(
       child: Semantics(
         button: true,
         selected: estSelectionne,
-        label: '$numero ${nomMoisHegirien(s, _moisAffiche)}, ${formaterDateGregorienne(s, jour)}',
+        label:
+            '$numero ${nomMoisHegirien(s, _moisAffiche)}, ${formaterDateGregorienne(s, jour)}',
         excludeSemantics: true,
         child: Padding(
           padding: const EdgeInsets.all(1),
@@ -485,8 +505,8 @@ class _VueSuiviState extends State<VueSuivi> {
               side: estSelectionne
                   ? BorderSide(color: primaire, width: 2)
                   : estAujourdhui
-                      ? BorderSide(color: couleurs.gold, width: 1.5)
-                      : BorderSide.none,
+                  ? BorderSide(color: couleurs.gold, width: 1.5)
+                  : BorderSide.none,
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
@@ -500,8 +520,9 @@ class _VueSuiviState extends State<VueSuivi> {
                     Text(
                       '$numero',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight:
-                            estAujourdhui || evenement ? FontWeight.w700 : FontWeight.w400,
+                        fontWeight: estAujourdhui || evenement
+                            ? FontWeight.w700
+                            : FontWeight.w400,
                         color: couleurNumero,
                       ),
                     ),
@@ -541,7 +562,9 @@ class _VueSuiviState extends State<VueSuivi> {
           children: [
             Text(
               '$libelleJour — ${s.priereHoraires}',
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 12),
             Row(
@@ -553,7 +576,9 @@ class _VueSuiviState extends State<VueSuivi> {
                     nom: nomPriere(s, cle),
                     accomplie: _prieresDuJour[cle] == true,
                     actif: _peutCocher(cle),
-                    infobulle: _peutCocher(cle) ? nomPriere(s, cle) : s.suiviPriereFuture,
+                    infobulle: _peutCocher(cle)
+                        ? nomPriere(s, cle)
+                        : s.suiviPriereFuture,
                     auToucher: () => _basculerPriere(cle),
                   ),
               ],
@@ -562,7 +587,9 @@ class _VueSuiviState extends State<VueSuivi> {
               const SizedBox(height: 10),
               Text(
                 s.suiviPositionRequise,
-                style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: couleurs.texteSecondaire,
+                ),
               ),
             ],
           ],
@@ -577,8 +604,8 @@ class _VueSuiviState extends State<VueSuivi> {
     final sousTitre = estFutur
         ? s.suiviJourAVenir
         : jeune != null
-            ? '${s.suiviJeuneEnregistre} · ${_nomTypeJeune(s, jeune)}'
-            : s.suiviToucherPourMarquer;
+        ? '${s.suiviJeuneEnregistre} · ${_nomTypeJeune(s, jeune)}'
+        : s.suiviToucherPourMarquer;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -601,7 +628,9 @@ class _VueSuiviState extends State<VueSuivi> {
                 child: Icone(
                   jeune != null ? Icones.check : Icones.prayerChourouq,
                   size: 20,
-                  color: jeune != null ? couleurs.onGold : couleurs.texteSecondaire,
+                  color: jeune != null
+                      ? couleurs.onGold
+                      : couleurs.texteSecondaire,
                 ),
               ),
               const SizedBox(width: 12),
@@ -612,7 +641,9 @@ class _VueSuiviState extends State<VueSuivi> {
                     Text(s.suiviJeune, style: theme.textTheme.titleSmall),
                     Text(
                       sousTitre,
-                      style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: couleurs.texteSecondaire,
+                      ),
                     ),
                   ],
                 ),
@@ -634,7 +665,9 @@ class _VueSuiviState extends State<VueSuivi> {
         children: [
           Text(
             s.suiviEvenementsMois,
-            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(width: 8),
           Container(
@@ -645,7 +678,9 @@ class _VueSuiviState extends State<VueSuivi> {
             ),
             child: Text(
               s.contenuBrouillon,
-              style: theme.textTheme.labelSmall?.copyWith(color: couleurs.texteOr),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: couleurs.texteOr,
+              ),
             ),
           ),
         ],
@@ -674,9 +709,17 @@ class _VueSuiviState extends State<VueSuivi> {
             subtitle: Text(
               formaterDateGregorienne(
                 s,
-                _jourCivil(hijri.hijriToGregorian(_anneeAffichee, evenement.mois, evenement.jour)),
+                _jourCivil(
+                  hijri.hijriToGregorian(
+                    _anneeAffichee,
+                    evenement.mois,
+                    evenement.jour,
+                  ),
+                ),
               ),
-              style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: couleurs.texteSecondaire,
+              ),
             ),
           ),
         ),
@@ -684,10 +727,10 @@ class _VueSuiviState extends State<VueSuivi> {
   }
 
   String _nomTypeJeune(S s, String type) => switch (type) {
-        'ramadan' => s.jeuneRamadan,
-        'rattrapage' => s.jeuneRattrapage,
-        _ => s.jeuneSurerogatoire,
-      };
+    'ramadan' => s.jeuneRamadan,
+    'rattrapage' => s.jeuneRattrapage,
+    _ => s.jeuneSurerogatoire,
+  };
 
   DateTime _jourCivil(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -708,29 +751,35 @@ class _PuceStat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        color: couleur.withAlpha(25),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: couleur.withAlpha(60)),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            valeur,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: couleur,
+    return Semantics(
+      label: '$libelle : $valeur',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: couleur.withAlpha(25),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: couleur.withAlpha(60)),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              valeur,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: couleur,
+              ),
             ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            libelle,
-            style: theme.textTheme.bodySmall?.copyWith(color: couleur.withAlpha(200)),
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              libelle,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: couleur.withAlpha(200),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -779,7 +828,11 @@ class _BoutonPriere extends StatelessWidget {
                 dimension: 48,
                 child: Center(
                   child: accomplie
-                      ? Icone(Icones.check, size: 20, color: theme.colorScheme.onPrimary)
+                      ? Icone(
+                          Icones.check,
+                          size: 20,
+                          color: theme.colorScheme.onPrimary,
+                        )
                       : Text(
                           lettre,
                           style: theme.textTheme.bodyMedium?.copyWith(

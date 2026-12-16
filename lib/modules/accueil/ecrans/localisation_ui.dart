@@ -204,7 +204,7 @@ class _FeuilleChoixLieuState extends State<_FeuilleChoixLieu> {
           return Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 8),
                 child: Text(
                   s.localisationTitre,
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
@@ -233,7 +233,7 @@ class _FeuilleChoixLieuState extends State<_FeuilleChoixLieu> {
                 },
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 8),
                 child: TextField(
                   textInputAction: TextInputAction.search,
                   decoration: InputDecoration(
