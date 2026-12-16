@@ -386,6 +386,18 @@ class _VueSuiviState extends State<VueSuivi> {
                         textAlign: TextAlign.center,
                         style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                       ),
+                      if (s.localeName != 'ar')
+                        Text(
+                          nomMoisHegirienArabe(_moisAffiche),
+                          textAlign: TextAlign.center,
+                          textDirection: TextDirection.rtl,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontFamily: 'Amiri',
+                            fontFamilyFallback: const ['NotoSansArabic'],
+                            color: couleurs.texteOr,
+                            height: 1.3,
+                          ),
+                        ),
                       Text(
                         plage,
                         textAlign: TextAlign.center,

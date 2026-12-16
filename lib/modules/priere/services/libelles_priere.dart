@@ -1,3 +1,4 @@
+import 'package:hijri/hijri_array.dart' show arMonthNames;
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
@@ -62,6 +63,10 @@ String nomMoisHegirien(S s, int mois) => switch (mois) {
       12 => s.moisHegirien12,
       _ => '',
     };
+
+/// Nom arabe du mois, repris tel quel du paquet hijri (à relire, voir
+/// docs/cles_arabe_a_relire.md).
+String nomMoisHegirienArabe(int mois) => arMonthNames[mois] ?? '';
 
 String nomSonAdhan(S s, SonAdhan son) =>
     son.nom ??
