@@ -1,0 +1,162 @@
+# Clés arabes à relire
+
+Valeurs de `lib/coeur/l10n/app_ar.arb` qui ne sont pas une traduction arabe relue :
+- **repli** : l'interface arabe affiche pour l'instant le texte anglais (module Prière) ou français (module Paramètres) ;
+- **à vérifier** : arabe repris d'une source (paquet `hijri` pour les mois) ou nom de langue.
+
+Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flutter gen-l10n`, retirer la ligne d'ici.
+
+| Clé | Français | Anglais | Valeur arabe actuelle | État |
+|---|---|---|---|---|
+| `oui` | Oui | Yes | Yes | repli |
+| `non` | Non | No | No | repli |
+| `priereCalcul` | Calcul des horaires | Prayer time calculation | Prayer time calculation | repli |
+| `priereEcoleStandardDetail` | Standard (chaféite, malikite, hanbalite) | Standard (Shafi'i, Maliki, Hanbali) | Standard (Shafi'i, Maliki, Hanbali) | repli |
+| `methodeLigueIslamique` | Ligue islamique mondiale | Muslim World League | Muslim World League | repli |
+| `methodeEgypte` | Autorité égyptienne | Egyptian General Authority | Egyptian General Authority | repli |
+| `methodeKarachi` | Université de Karachi | University of Karachi | University of Karachi | repli |
+| `methodeUmmAlQura` | Umm al-Qura (La Mecque) | Umm al-Qura (Makkah) | Umm al-Qura (Makkah) | repli |
+| `methodeDubai` | Dubaï | Dubai | Dubai | repli |
+| `methodeQatar` | Qatar | Qatar | Qatar | repli |
+| `methodeKoweit` | Koweït | Kuwait | Kuwait | repli |
+| `methodeMoonsighting` | Moonsighting Committee | Moonsighting Committee | Moonsighting Committee | repli |
+| `methodeSingapour` | Singapour | Singapore | Singapore | repli |
+| `methodeTurquie` | Turquie (Diyanet) | Turkey (Diyanet) | Turkey (Diyanet) | repli |
+| `methodeTeheran` | Institut de géophysique de Téhéran | Institute of Geophysics, Tehran | Institute of Geophysics, Tehran | repli |
+| `methodeAmeriqueNord` | ISNA (Amérique du Nord) | ISNA (North America) | ISNA (North America) | repli |
+| `moisHegirien1` | Mouharram | Muharram | محرم | à vérifier |
+| `moisHegirien2` | Safar | Safar | صفر | à vérifier |
+| `moisHegirien3` | Rabiʿ al-Awwal | Rabi' al-Awwal | ربيع الاول | à vérifier |
+| `moisHegirien4` | Rabiʿ ath-Thani | Rabi' al-Thani | ربيع الثاني | à vérifier |
+| `moisHegirien5` | Joumada al-Oula | Jumada al-Ula | جمادى الأول | à vérifier |
+| `moisHegirien6` | Joumada ath-Thania | Jumada al-Thani | جمادى الثاني | à vérifier |
+| `moisHegirien7` | Rajab | Rajab | رجب | à vérifier |
+| `moisHegirien8` | Chaʿbane | Sha'ban | شعبان | à vérifier |
+| `moisHegirien9` | Ramadan | Ramadan | رمضان | à vérifier |
+| `moisHegirien10` | Chawwal | Shawwal | شوال | à vérifier |
+| `moisHegirien11` | Dhoul Qiʿda | Dhu al-Qi'dah | ذو القعدة | à vérifier |
+| `moisHegirien12` | Dhoul Hijja | Dhu al-Hijjah | ذو الحجة | à vérifier |
+| `dirNE` | N-E | NE | NE | repli |
+| `dirSE` | S-E | SE | SE | repli |
+| `dirSO` | S-O | SW | SW | repli |
+| `dirNO` | N-O | NW | NW | repli |
+| `localisationTitre` | Ta position | Your location | Your location | repli |
+| `localisationExplication` | Manārat a besoin de ta position approximative pour calculer les horaires de prière et la direction de la Qibla. Elle reste sur ton téléphone et n'est jamais envoyée. | Manārat needs your approximate location to calculate prayer times and the Qibla direction. It stays on your phone and is never sent. | Manārat needs your approximate location to calculate prayer times and the Qibla direction. It stays on your phone and is never sent. | repli |
+| `localisationAutoriser` | Autoriser la localisation | Allow location | Allow location | repli |
+| `localisationRecherche` | Recherche de ta position… | Finding your location… | Finding your location… | repli |
+| `localisationRefusee` | Tu as refusé l'accès à ta position. Autorise-le ou choisis une ville. | You denied location access. Allow it or choose a city. | You denied location access. Allow it or choose a city. | repli |
+| `localisationBloquee` | L'accès à ta position est bloqué. Autorise-le dans les réglages du téléphone ou choisis une ville. | Location access is blocked. Allow it in your phone settings or choose a city. | Location access is blocked. Allow it in your phone settings or choose a city. | repli |
+| `localisationOuvrirReglages` | Ouvrir les réglages | Open settings | Open settings | repli |
+| `localisationGpsCoupe` | La localisation du téléphone est désactivée. Active-la ou choisis une ville. | Location is turned off on your phone. Turn it on or choose a city. | Location is turned off on your phone. Turn it on or choose a city. | repli |
+| `localisationActiver` | Activer la localisation | Turn on location | Turn on location | repli |
+| `localisationEchec` | Position introuvable pour le moment. Réessaie ou choisis une ville. | Location not found for now. Try again or choose a city. | Location not found for now. Try again or choose a city. | repli |
+| `localisationChoisirVille` | Choisir une ville | Choose a city | Choose a city | repli |
+| `localisationDernierePosition` | Dernière position connue utilisée. | Using last known location. | Using last known location. | repli |
+| `localisationUtiliserMaPosition` | Utiliser ma position | Use my location | Use my location | repli |
+| `localisationRechercherVille` | Rechercher une ville | Search for a city | Search for a city | repli |
+| `localisationAucuneVille` | Aucune ville trouvée. | No city found. | No city found. | repli |
+| `localisationRequiseHoraires` | Définis ta position pour afficher les horaires | Set your location to see prayer times | Set your location to see prayer times | repli |
+| `localisationRequiseQibla` | Définis ta position pour connaître la direction de la Qibla. | Set your location to find the Qibla direction. | Set your location to find the Qibla direction. | repli |
+| `localisationNonDefinie` | Position non définie | Location not set | Location not set | repli |
+| `localisationModeAuto` | Position automatique | Automatic location | Automatic location | repli |
+| `localisationModeManuel` | Ville choisie | Chosen city | Chosen city | repli |
+| `localisationModeApproximatif` | Position approximative | Approximate location | Approximate location | repli |
+| `localisationPreciser` | Position approximative : touche pour autoriser la position précise (commune exacte). | Approximate location: tap to allow precise location (exact district). | Approximate location: tap to allow precise location (exact district). | repli |
+| `localisationChanger` | Changer | Change | Change | repli |
+| `lieuPresDe` | Près de {lieu} | Near {lieu} | Near {lieu} | repli |
+| `qiblaDepuisNord` | depuis le nord géographique | from true north | from true north | repli |
+| `qiblaOuvrirBoussole` | Ouvrir la boussole | Open the compass | Open the compass | repli |
+| `qiblaFaceA` | Tu es face à la Qibla | You are facing the Qibla | You are facing the Qibla | repli |
+| `qiblaTournerDroite` | Tourne de {degres}° vers la droite | Turn {degres}° to the right | Turn {degres}° to the right | repli |
+| `qiblaTournerGauche` | Tourne de {degres}° vers la gauche | Turn {degres}° to the left | Turn {degres}° to the left | repli |
+| `qiblaCalibrer` | Calibre ta boussole : décris lentement un 8 avec le téléphone, loin des objets métalliques et des appareils électriques. | Calibrate your compass: slowly draw a figure 8 with your phone, away from metal objects and electrical devices. | Calibrate your compass: slowly draw a figure 8 with your phone, away from metal objects and electrical devices. | repli |
+| `qiblaCommentCalibrer` | Comment calibrer la boussole ? | How to calibrate the compass? | How to calibrate the compass? | repli |
+| `qiblaDirectionStatique` | La Qibla est à {degres}° du nord géographique, dans le sens des aiguilles d'une montre. | The Qibla is {degres}° from true north, clockwise. | The Qibla is {degres}° from true north, clockwise. | repli |
+| `qiblaLectureBoussole` | Lecture de la boussole… | Reading the compass… | Reading the compass… | repli |
+| `qiblaFiabilite` | Fiabilité : {niveau} | Reliability: {niveau} | Reliability: {niveau} | repli |
+| `qiblaFiabiliteHaute` | élevée | high | high | repli |
+| `qiblaFiabiliteMoyenne` | moyenne | medium | medium | repli |
+| `qiblaFiabiliteFaible` | faible | low | low | repli |
+| `qiblaFiabiliteInconnue` | inconnue | unknown | unknown | repli |
+| `suiviJourAVenir` | Jour à venir | Upcoming day | Upcoming day | repli |
+| `suiviPositionRequise` | Définis ta position pour cocher les prières d'aujourd'hui. | Set your location to check off today's prayers. | Set your location to check off today's prayers. | repli |
+| `suiviEvenementsMois` | Événements du mois | This month's events | This month's events | repli |
+| `contenuBrouillon` | brouillon | draft | draft | repli |
+| `priereEvenementNouvelAn` | Nouvel an hégirien | Islamic New Year | Islamic New Year | repli |
+| `priereAjustements` | Ajustement ± minutes | Manual adjustment ± minutes | Manual adjustment ± minutes | repli |
+| `priereAjustementValeur` | {valeur} min | {valeur} min | {valeur} min | repli |
+| `ajustementMoins` | Diminuer | Decrease | Decrease | repli |
+| `ajustementPlus` | Augmenter | Increase | Increase | repli |
+| `notifSonAdhan` | Son de l'adhan | Adhan sound | Adhan sound | repli |
+| `sonAdhanSysteme` | Son par défaut du téléphone | Phone's default sound | Phone's default sound | repli |
+| `sonAdhanSilencieux` | Silencieux (vibration) | Silent (vibration) | Silent (vibration) | repli |
+| `notifAutresAdhans` | D'autres voix d'adhan seront ajoutées plus tard. | More adhan voices will be added later. | More adhan voices will be added later. | repli |
+| `notifTest` | Envoyer une notification de test | Send a test notification | Send a test notification | repli |
+| `notifTestTitre` | Notification de test | Test notification | Test notification | repli |
+| `notifTestCorps` | Les notifications d'adhan fonctionnent sur ce téléphone. | Adhan notifications work on this phone. | Adhan notifications work on this phone. | repli |
+| `notifCorpsAdhan` | C'est l'heure de la prière. | It is time for prayer. | It is time for prayer. | repli |
+| `notifTitreRappel` | {priere} dans {minutes} min | {priere} in {minutes} min | {priere} in {minutes} min | repli |
+| `notifCorpsRappel` | À {heure} | At {heure} | At {heure} | repli |
+| `notifCanalAdhan` | Adhan — {son} | Adhan — {son} | Adhan — {son} | repli |
+| `notifCanalAdhanDescription` | Notification à l'heure de chaque prière | Notification at the time of each prayer | Notification at the time of each prayer | repli |
+| `notifCanalRappel` | Rappels avant la prière | Reminders before prayer | Reminders before prayer | repli |
+| `notifCanalRappelDescription` | Rappel quelques minutes avant chaque prière | Reminder a few minutes before each prayer | Reminder a few minutes before each prayer | repli |
+| `notifIndisponibles` | Notifications indisponibles sur cet appareil | Notifications not available on this device | Notifications not available on this device | repli |
+| `notifNonAutorisees` | Notifications non autorisées | Notifications not allowed | Notifications not allowed | repli |
+| `notifPermissionTitre` | Notifications d'adhan | Adhan notifications | Adhan notifications | repli |
+| `notifPermissionExplication` | Autorise les notifications pour être prévenu à l'heure de chaque prière, même téléphone verrouillé. | Allow notifications to be alerted at the time of each prayer, even when your phone is locked. | Allow notifications to be alerted at the time of each prayer, even when your phone is locked. | repli |
+| `notifAutoriser` | Autoriser les notifications | Allow notifications | Allow notifications | repli |
+| `notifRefusees` | Notifications refusées. Tu peux les autoriser dans les réglages du téléphone. | Notifications denied. You can allow them in your phone settings. | Notifications denied. You can allow them in your phone settings. | repli |
+| `notifModeExact` | Alarmes exactes : à la minute près | Exact alarms: on the minute | Exact alarms: on the minute | repli |
+| `notifModeInexact` | Alarmes exactes non autorisées : la notification peut arriver avec quelques minutes de retard | Exact alarms not allowed: notifications may arrive a few minutes late | Exact alarms not allowed: notifications may arrive a few minutes late | repli |
+| `notifAlarmesExactesExplication` | Pour une notification à la minute près, autorise « Alarmes et rappels » pour Manārat. | For notifications on the minute, allow "Alarms & reminders" for Manārat. | For notifications on the minute, allow "Alarms & reminders" for Manārat. | repli |
+| `notifAutoriserAlarmes` | Autoriser les alarmes exactes | Allow exact alarms | Allow exact alarms | repli |
+| `notifFiabiliteTitre` | Fiabilité des notifications | Notification reliability | Notification reliability | repli |
+| `notifFiabiliteSuggestion` | Sur certains téléphones, l'économie d'énergie bloque les notifications programmées. | On some phones, battery saving blocks scheduled notifications. | On some phones, battery saving blocks scheduled notifications. | repli |
+| `notifFiabiliteVoir` | Conseils | Tips | Tips | repli |
+| `notifFiabiliteIntro` | Sur certains téléphones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), l'économie d'énergie supprime les notifications programmées. Pour recevoir l'adhan à l'heure : | On some phones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), battery saving removes scheduled notifications. To receive the adhan on time: | On some phones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), battery saving removes scheduled notifications. To receive the adhan on time: | repli |
+| `notifFiabiliteEtape1` | Autorise le démarrage automatique de Manārat. | Allow Manārat to start automatically (autostart). | Allow Manārat to start automatically (autostart). | repli |
+| `notifFiabiliteEtape2` | Batterie : choisis « Aucune restriction » pour Manārat. | Battery: choose "No restrictions" for Manārat. | Battery: choose "No restrictions" for Manārat. | repli |
+| `notifFiabiliteEtape3` | Verrouille Manārat dans les applis récentes (icône de cadenas). | Lock Manārat in recent apps (padlock icon). | Lock Manārat in recent apps (padlock icon). | repli |
+| `notifFiabiliteOuvrir` | Ouvrir les réglages de l'appli | Open app settings | Open app settings | repli |
+| `notifFiabiliteNote` | Le nom exact de ces réglages varie selon le téléphone. Le démarrage automatique se trouve souvent dans l'appli Sécurité. | The exact name of these settings varies by phone. Autostart is often found in the Security app. | The exact name of these settings varies by phone. Autostart is often found in the Security app. | repli |
+| `notifDiagnostic` | Diagnostic des notifications | Notification diagnostics | Notification diagnostics | repli |
+| `notifDiagDisponible` | Notifications disponibles | Notifications available | Notifications available | repli |
+| `notifDiagAutorisees` | Notifications autorisées | Notifications allowed | Notifications allowed | repli |
+| `notifDiagExactes` | Alarmes exactes | Exact alarms | Exact alarms | repli |
+| `notifDiagEnAttente` | {n, plural, =0{Aucune notification en attente sur l'appareil} =1{1 notification en attente sur l'appareil} other{{n} notifications en attente sur l'appareil}} | {n, plural, =0{No pending notification on the device} =1{1 pending notification on the device} other{{n} pending notifications on the device}} | {n, plural, =0{No pending notification on the device} =1{1 pending notification on the device} other{{n} pending notifications on the device}} | repli |
+| `notifDiagDerniere` | Dernière programmation : {date} | Last scheduled: {date} | Last scheduled: {date} | repli |
+| `notifPlanifieesNombre` | {n, plural, =0{Aucune notification programmée} =1{1 notification programmée} other{{n} notifications programmées}} | {n, plural, =0{No scheduled notification} =1{1 scheduled notification} other{{n} scheduled notifications}} | {n, plural, =0{No scheduled notification} =1{1 scheduled notification} other{{n} scheduled notifications}} | repli |
+| `notifAucunePlanifiee` | Aucune notification programmée. | No scheduled notification. | No scheduled notification. | repli |
+| `jeuneQuestion` | As-tu jeûné ce jour ? | Did you fast this day? | Did you fast this day? | repli |
+| `jeuneSurerogatoire` | Surérogatoire | Supererogatory | Supererogatory | repli |
+| `jeuneRattrapage` | Rattrapage | Make-up | Make-up | repli |
+| `jeuneNon` | Non jeûné | Not fasted | Not fasted | repli |
+| `jeuneOui` | Jeûné | Fasted | Fasted | repli |
+| `jeuneSupprimer` | Supprimer | Remove | Remove | repli |
+| `jeuneDecalageRamadan` | Décalage début Ramadan | Ramadan start offset | Ramadan start offset | repli |
+| `jeuneDecalageJour` | {n} jour | {n} day | {n} day | repli |
+| `calendrierChangeDateMaghrib` | Date hégirienne change au Maghrib | Hijri date changes at Maghrib | Hijri date changes at Maghrib | repli |
+| `calendrierChangeDateMinuit` | Date hégirienne change à minuit | Hijri date changes at midnight | Hijri date changes at midnight | repli |
+| `suiviPriereFuture` | Pas encore l'heure | Not yet time | Not yet time | repli |
+| `profilEffacerDonnees` | Effacer mes données locales | Erase my local data | Erase my local data | repli |
+| `profilEffacerConfirmation` | Toutes les données locales (prières, jeûnes, réglages) seront supprimées. Cette action est irréversible. | All local data (prayers, fasting, settings) will be deleted. This action cannot be undone. | All local data (prayers, fasting, settings) will be deleted. This action cannot be undone. | repli |
+| `profilEffacerBouton` | Effacer | Erase | Erase | repli |
+| `hadithNiyyahIntro` | Le Prophète ﷺ a dit : | The Prophet ﷺ said: | The Prophet ﷺ said: | repli |
+| `hadithNiyyahTexte` | « Les actes ne valent que par les intentions, et chaque homme n'aura que ce qu'il a eu réellement l'intention de faire. » | "Actions are but by intentions, and every person will have only what they intended." | "Actions are but by intentions, and every person will have only what they intended." | repli |
+| `hadithNiyyahSource` | Rapporté par Al-Bukhârî & Muslim — Livre des Révélations, hadith n°1 | Reported by Al-Bukhārī & Muslim — Book of Revelation, hadith no. 1 | Reported by Al-Bukhārī & Muslim — Book of Revelation, hadith no. 1 | repli |
+| `reglagesTailleNormal` | Normal | Normal | Normal | repli |
+| `reglagesTailleGrand` | Grand | Large | Grand | repli |
+| `reglagesTailleTresGrand` | Très grand | Extra large | Très grand | repli |
+| `reglagesApercuTexte` | Aperçu : le texte de l'appli s'affiche à cette taille. | Preview: the app's text is shown at this size. | Aperçu : le texte de l'appli s'affiche à cette taille. | repli |
+| `reglagesTelechargements` | Téléchargements | Downloads | Téléchargements | repli |
+| `telechargementsVide` | Aucun téléchargement pour le moment. Le Coran et l'audio apparaîtront ici. | No downloads yet. The Quran and audio will appear here. | Aucun téléchargement pour le moment. Le Coran et l'audio apparaîtront ici. | repli |
+| `telechargementsEspace` | Espace utilisé : {taille} Mo | Space used: {taille} MB | Espace utilisé : {taille} Mo | repli |
+| `reglagesLecteurDetecte` | Détecté | Detected | Détecté | repli |
+| `reglagesLecteurNonDetecte` | Non détecté | Not detected | Non détecté | repli |
+| `reglagesLecteurExplication` | Manārat est compatible avec TalkBack (Android) et VoiceOver (iPhone) : boutons, horaires et compteurs sont annoncés. Le lecteur d'écran s'active dans les réglages d'accessibilité du téléphone. | Manārat works with TalkBack (Android) and VoiceOver (iPhone): buttons, prayer times and counters are announced. The screen reader is turned on in your phone's accessibility settings. | Manārat est compatible avec TalkBack (Android) et VoiceOver (iPhone) : boutons, horaires et compteurs sont annoncés. Le lecteur d'écran s'active dans les réglages d'accessibilité du téléphone. | repli |
+| `reglagesContrasteSysteme` | Activé par le téléphone | Turned on by your phone | Activé par le téléphone | repli |
+| `notifAutorisees` | Notifications autorisées | Notifications allowed | Notifications autorisées | repli |
+| `langueFrancais` | Français | Français | Français | repli |
+| `langueAnglais` | English | English | English | repli |
+| `langueArabe` | العربية | العربية | العربية | à vérifier |
