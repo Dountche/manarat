@@ -390,7 +390,6 @@ class _VueSuiviState extends State<VueSuivi> {
                         Text(
                           nomMoisHegirienArabe(_moisAffiche),
                           textAlign: TextAlign.center,
-                          textDirection: TextDirection.rtl,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontFamily: 'Amiri',
                             fontFamilyFallback: const ['NotoSansArabic'],
