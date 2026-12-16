@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs des widgets d'écran d'accueil : valeurs de la palette Manārat
+     (lib/coeur/theme/couleurs.dart), thème clair. Sombre : values-night. -->
+<resources>
+    <!-- Carte en dégradé, identique dans les deux modes (comme dans l'appli). -->
+    <color name="widget_marque_debut">#FF0F3D3E</color>
+    <color name="widget_marque_fin">#FF1F7A6B</color>
+    <color name="widget_sur_marque">#FFF4EBDD</color>
+    <color name="widget_surbrillance">#2EFFFFFF</color>
+
+    <color name="widget_fond">#FFFFFDF8</color>
+    <color name="widget_encre">#FF0B1F20</color>
+    <color name="widget_texte_secondaire">#FF4F5E5A</color>
+    <color name="widget_primaire">#FF1F7A6B</color>
+    <color name="widget_sur_primaire">#FFFFFFFF</color>
+    <color name="widget_texte_or">#FF76560F</color>
+    <color name="widget_contour">#FF7E7360</color>
+</resources>

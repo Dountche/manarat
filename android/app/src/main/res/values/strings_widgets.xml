@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_horaires_nom">Horaires de prière</string>
+    <string name="widget_horaires_description">Prochaine prière avec compte à rebours et horaires du jour</string>
+    <string name="widget_suivi_nom">Calendrier et suivi</string>
+    <string name="widget_suivi_description">Date hégirienne, prières et jeûne du jour</string>
+    <string name="widget_ouvrir">Ouvre Manārat pour afficher ce widget</string>
+</resources>
