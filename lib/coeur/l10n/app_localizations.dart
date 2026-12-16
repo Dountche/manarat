@@ -1784,6 +1784,96 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Rapporté par Al-Bukhârî & Muslim — Livre des Révélations, hadith n°1'**
   String get hadithNiyyahSource;
+
+  /// No description provided for @reglagesTailleNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Normal'**
+  String get reglagesTailleNormal;
+
+  /// No description provided for @reglagesTailleGrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grand'**
+  String get reglagesTailleGrand;
+
+  /// No description provided for @reglagesTailleTresGrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très grand'**
+  String get reglagesTailleTresGrand;
+
+  /// No description provided for @reglagesApercuTexte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu : le texte de l\'appli s\'affiche à cette taille.'**
+  String get reglagesApercuTexte;
+
+  /// No description provided for @reglagesTelechargements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargements'**
+  String get reglagesTelechargements;
+
+  /// No description provided for @telechargementsVide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun téléchargement pour le moment. Le Coran et l\'audio apparaîtront ici.'**
+  String get telechargementsVide;
+
+  /// No description provided for @telechargementsEspace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace utilisé : {taille} Mo'**
+  String telechargementsEspace(int taille);
+
+  /// No description provided for @reglagesLecteurDetecte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détecté'**
+  String get reglagesLecteurDetecte;
+
+  /// No description provided for @reglagesLecteurNonDetecte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non détecté'**
+  String get reglagesLecteurNonDetecte;
+
+  /// No description provided for @reglagesLecteurExplication.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manārat est compatible avec TalkBack (Android) et VoiceOver (iPhone) : boutons, horaires et compteurs sont annoncés. Le lecteur d\'écran s\'active dans les réglages d\'accessibilité du téléphone.'**
+  String get reglagesLecteurExplication;
+
+  /// No description provided for @reglagesContrasteSysteme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activé par le téléphone'**
+  String get reglagesContrasteSysteme;
+
+  /// No description provided for @notifAutorisees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications autorisées'**
+  String get notifAutorisees;
+
+  /// No description provided for @langueFrancais.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get langueFrancais;
+
+  /// No description provided for @langueAnglais.
+  ///
+  /// In fr, this message translates to:
+  /// **'English'**
+  String get langueAnglais;
+
+  /// No description provided for @langueArabe.
+  ///
+  /// In fr, this message translates to:
+  /// **'العربية'**
+  String get langueArabe;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

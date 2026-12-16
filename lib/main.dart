@@ -46,9 +46,13 @@ class AppManarat extends StatelessWidget {
             themeSombreEffectif = null;
         }
 
+        // Taille choisie × taille du téléphone, plafonnée à 2,0 au total.
+        final echelleSysteme = MediaQuery.textScalerOf(context).scale(1);
+        final echelle = (echelleSysteme * reglages.echelleTexte).clamp(1.0, 2.0);
+
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(reglages.echelleTexte),
+            textScaler: TextScaler.linear(echelle),
           ),
           child: MaterialApp.router(
             title: 'Manārat',

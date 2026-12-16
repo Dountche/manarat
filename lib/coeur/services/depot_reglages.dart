@@ -52,7 +52,27 @@ class DepotReglages extends ChangeNotifier {
   Map<String, int> get ajustements => Map.unmodifiable(_ajustements);
   int ajustement(String cle) => _ajustements[cle] ?? 0;
 
-  DepotReglages(this._bd);
+  DepotReglages(this._bd, {String Function()? langueSysteme})
+      : _langueSysteme = langueSysteme ?? _langueDuTelephone;
+
+  final String Function() _langueSysteme;
+
+  static const languesPrisesEnCharge = ['fr', 'en', 'ar'];
+
+  /// Taille du texte : trois pas, jamais sous 1,0 (plancher de 12 sp).
+  static const echellesTexte = [1.0, 1.15, 1.3];
+
+  static String _langueDuTelephone() =>
+      PlatformDispatcher.instance.locale.languageCode;
+
+  /// Ramène une valeur (ancien curseur 0,8–1,4 compris) au pas le plus proche.
+  static double echelleProche(double valeur) {
+    var meilleure = echellesTexte.first;
+    for (final pas in echellesTexte) {
+      if ((pas - valeur).abs() < (meilleure - valeur).abs()) meilleure = pas;
+    }
+    return meilleure;
+  }
 
   Future<void> charger() async {
     final lignes = await _bd.select(_bd.reglages).get();
@@ -62,8 +82,11 @@ class DepotReglages extends ChangeNotifier {
       (c) => c.name == map['theme'],
       orElse: () => ChoixTheme.systeme,
     );
-    _langue = map['langue'] ?? 'fr';
-    _echelleTexte = double.tryParse(map['echelle_texte'] ?? '') ?? 1.0;
+    final systeme = _langueSysteme();
+    _langue = map['langue'] ??
+        (languesPrisesEnCharge.contains(systeme) ? systeme : 'fr');
+    _echelleTexte =
+        echelleProche(double.tryParse(map['echelle_texte'] ?? '') ?? 1.0);
     _contrasteEleve = map['contraste_eleve'] == 'true';
 
     _methodeCalcul = MethodeCalcul.values.firstWhere(
@@ -109,8 +132,8 @@ class DepotReglages extends ChangeNotifier {
   }
 
   Future<void> changerEchelleTexte(double valeur) async {
-    _echelleTexte = valeur;
-    await _ecrire('echelle_texte', valeur.toString());
+    _echelleTexte = echelleProche(valeur);
+    await _ecrire('echelle_texte', _echelleTexte.toString());
     notifyListeners();
   }
 

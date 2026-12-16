@@ -24,7 +24,11 @@ void main() {
             ReglagesCompanion.insert(cle: entree.key, valeur: entree.value),
           );
     }
-    await ouvrirServices(bdTest: base, sourcePosition: source);
+    await ouvrirServices(
+      bdTest: base,
+      sourcePosition: source,
+      langueSysteme: () => 'fr',
+    );
     await tester.pumpWidget(const AppManarat());
     await tester.pump();
   }

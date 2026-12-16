@@ -939,4 +939,54 @@ class SEn extends S {
   @override
   String get hadithNiyyahSource =>
       'Reported by Al-Bukhārī & Muslim — Book of Revelation, hadith no. 1';
+
+  @override
+  String get reglagesTailleNormal => 'Normal';
+
+  @override
+  String get reglagesTailleGrand => 'Large';
+
+  @override
+  String get reglagesTailleTresGrand => 'Extra large';
+
+  @override
+  String get reglagesApercuTexte =>
+      'Preview: the app\'s text is shown at this size.';
+
+  @override
+  String get reglagesTelechargements => 'Downloads';
+
+  @override
+  String get telechargementsVide =>
+      'No downloads yet. The Quran and audio will appear here.';
+
+  @override
+  String telechargementsEspace(int taille) {
+    return 'Space used: $taille MB';
+  }
+
+  @override
+  String get reglagesLecteurDetecte => 'Detected';
+
+  @override
+  String get reglagesLecteurNonDetecte => 'Not detected';
+
+  @override
+  String get reglagesLecteurExplication =>
+      'Manārat works with TalkBack (Android) and VoiceOver (iPhone): buttons, prayer times and counters are announced. The screen reader is turned on in your phone\'s accessibility settings.';
+
+  @override
+  String get reglagesContrasteSysteme => 'Turned on by your phone';
+
+  @override
+  String get notifAutorisees => 'Notifications allowed';
+
+  @override
+  String get langueFrancais => 'Français';
+
+  @override
+  String get langueAnglais => 'English';
+
+  @override
+  String get langueArabe => 'العربية';
 }

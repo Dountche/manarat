@@ -19,9 +19,10 @@ late ServiceHoraires serviceHoraires;
 Future<void> ouvrirServices({
   BaseDonnees? bdTest,
   SourcePosition? sourcePosition,
+  String Function()? langueSysteme,
 }) async {
   bd = bdTest ?? BaseDonnees();
-  reglages = DepotReglages(bd);
+  reglages = DepotReglages(bd, langueSysteme: langueSysteme);
   await reglages.charger();
   depotSuivi = DepotSuivi(bd);
   localisation = Localisation(
