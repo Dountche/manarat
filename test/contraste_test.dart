@@ -60,6 +60,9 @@ void main() {
     'clair': PaletteManarat.clair,
     'sombre': PaletteManarat.sombre,
     'lecture': PaletteManarat.lecture,
+    'clair contraste élevé': PaletteManarat.clairContraste,
+    'sombre contraste élevé': PaletteManarat.sombreContraste,
+    'lecture contraste élevé': PaletteManarat.lectureContraste,
   };
 
   test('calcul WCAG : noir sur blanc = 21:1', () {
@@ -67,11 +70,12 @@ void main() {
   });
 
   for (final MapEntry(key: nom, value: p) in palettes.entries) {
+    final minimumTexte = p.contrasteEleve ? 7.0 : 4.5;
     group('Thème $nom', () {
       for (final (paire, texte, fond) in pairesTexte(p)) {
         final cle = '$nom · texte · $paire';
-        test('texte $paire ≥ 4,5:1', () {
-          expect(rapportContraste(texte, fond), greaterThanOrEqualTo(4.5));
+        test('texte $paire ≥ $minimumTexte:1', () {
+          expect(rapportContraste(texte, fond), greaterThanOrEqualTo(minimumTexte));
         }, skip: ecartsConnus.containsKey(cle) ? 'Écart connu ${ecartsConnus[cle]}, à arbitrer' : false);
       }
       for (final (paire, element, fond) in pairesInterface(p)) {
@@ -88,4 +92,13 @@ void main() {
     final clair = c.gradientHero.colors.last;
     expect(rapportContraste(c.surGradientHero, clair), greaterThanOrEqualTo(4.5));
   }, skip: 'Écart connu 4,38:1, à arbitrer');
+
+  for (final p in [PaletteManarat.clairContraste, PaletteManarat.sombreContraste, PaletteManarat.lectureContraste]) {
+    test('contraste élevé : texte de la carte en dégradé ≥ 7:1', () {
+      final c = CouleursManarat.depuisPalette(p);
+      for (final teinte in c.gradientHero.colors) {
+        expect(rapportContraste(c.surGradientHero, teinte), greaterThanOrEqualTo(7));
+      }
+    });
+  }
 }

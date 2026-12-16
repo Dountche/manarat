@@ -20,6 +20,7 @@ class PaletteManarat {
     required this.error,
     required this.onError,
     required this.outline,
+    this.contrasteEleve = false,
   });
 
   final Color fond;
@@ -40,6 +41,7 @@ class PaletteManarat {
   final Color error;
   final Color onError;
   final Color outline;
+  final bool contrasteEleve;
 
   static const clair = PaletteManarat(
     fond: Color(0xFFF4EBDD),
@@ -103,6 +105,73 @@ class PaletteManarat {
     onError: Color(0xFFFFFFFF),
     outline: Color(0xFF7A6A52),
   );
+
+  // Contraste élevé (validé) : texte ≥ 7:1, éléments d'interface ≥ 3:1.
+  static const clairContraste = PaletteManarat(
+    fond: Color(0xFFF4EBDD),
+    surface: Color(0xFFFFFFFF),
+    surfaceHaut: Color(0xFFEDE2CF),
+    encre: Color(0xFF000000),
+    texteSecondaire: Color(0xFF2B3634),
+    primary: Color(0xFF0F4D43),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFD3E8E0),
+    onPrimaryContainer: Color(0xFF0A2F2A),
+    texteMarque: Color(0xFF0F4D43),
+    gold: Color(0xFF684A0D),
+    onGold: Color(0xFFFFFFFF),
+    texteOr: Color(0xFF4F3808),
+    terracotta: Color(0xFF7A2E17),
+    onTerracotta: Color(0xFFFFFFFF),
+    error: Color(0xFF8C1D17),
+    onError: Color(0xFFFFFFFF),
+    outline: Color(0xFF4A4234),
+    contrasteEleve: true,
+  );
+
+  static const sombreContraste = PaletteManarat(
+    fond: Color(0xFF000F10),
+    surface: Color(0xFF0B1F20),
+    surfaceHaut: Color(0xFF12302F),
+    encre: Color(0xFFFFFFFF),
+    texteSecondaire: Color(0xFFD0DDD9),
+    primary: Color(0xFF7FE0CB),
+    onPrimary: Color(0xFF000F10),
+    primaryContainer: Color(0xFF12443D),
+    onPrimaryContainer: Color(0xFFE6F4EF),
+    texteMarque: Color(0xFF7FE0CB),
+    gold: Color(0xFFF0C878),
+    onGold: Color(0xFF000F10),
+    texteOr: Color(0xFFF0C878),
+    terracotta: Color(0xFFF5B39A),
+    onTerracotta: Color(0xFF000F10),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF000F10),
+    outline: Color(0xFFA9C2BC),
+    contrasteEleve: true,
+  );
+
+  static const lectureContraste = PaletteManarat(
+    fond: Color(0xFFF3E7CE),
+    surface: Color(0xFFFFF9EC),
+    surfaceHaut: Color(0xFFEBDDBF),
+    encre: Color(0xFF120D07),
+    texteSecondaire: Color(0xFF3A2F21),
+    primary: Color(0xFF174238),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFD6E3D1),
+    onPrimaryContainer: Color(0xFF0F2F28),
+    texteMarque: Color(0xFF174238),
+    gold: Color(0xFF6E4E0E),
+    onGold: Color(0xFFFFFFFF),
+    texteOr: Color(0xFF4A3407),
+    terracotta: Color(0xFF6E2B16),
+    onTerracotta: Color(0xFFFFFFFF),
+    error: Color(0xFF821C14),
+    onError: Color(0xFFFFFFFF),
+    outline: Color(0xFF4C4130),
+    contrasteEleve: true,
+  );
 }
 
 class CouleursManarat extends ThemeExtension<CouleursManarat> {
@@ -138,6 +207,13 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
     colors: [Color(0xFF0F3D3E), Color(0xFF1F7A6B)],
   );
 
+  /// Plus sombre : le texte clair y garde au moins 7:1.
+  static const _gradientContraste = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0A2B2C), Color(0xFF0F4D43)],
+  );
+
   factory CouleursManarat.depuisPalette(PaletteManarat p) => CouleursManarat(
         surface: p.surface,
         gold: p.gold,
@@ -148,8 +224,8 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
         texteSecondaire: p.texteSecondaire,
         texteMarque: p.texteMarque,
         surfaceHaut: p.surfaceHaut,
-        gradientHero: _gradientMarque,
-        surGradientHero: const Color(0xFFF4EBDD),
+        gradientHero: p.contrasteEleve ? _gradientContraste : _gradientMarque,
+        surGradientHero: p.contrasteEleve ? const Color(0xFFFFFFFF) : const Color(0xFFF4EBDD),
       );
 
   static final clair = CouleursManarat.depuisPalette(PaletteManarat.clair);
