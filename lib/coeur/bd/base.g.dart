@@ -809,12 +809,312 @@ class ReglagesCompanion extends UpdateCompanion<Reglage> {
   }
 }
 
+class $JournalTasbihTable extends JournalTasbih
+    with TableInfo<$JournalTasbihTable, JournalTasbihData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $JournalTasbihTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _phraseIdMeta = const VerificationMeta(
+    'phraseId',
+  );
+  @override
+  late final GeneratedColumn<String> phraseId = GeneratedColumn<String>(
+    'phrase_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nombreMeta = const VerificationMeta('nombre');
+  @override
+  late final GeneratedColumn<int> nombre = GeneratedColumn<int>(
+    'nombre',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, phraseId, nombre];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'journal_tasbih';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<JournalTasbihData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('phrase_id')) {
+      context.handle(
+        _phraseIdMeta,
+        phraseId.isAcceptableOrUnknown(data['phrase_id']!, _phraseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_phraseIdMeta);
+    }
+    if (data.containsKey('nombre')) {
+      context.handle(
+        _nombreMeta,
+        nombre.isAcceptableOrUnknown(data['nombre']!, _nombreMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {date, phraseId},
+  ];
+  @override
+  JournalTasbihData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return JournalTasbihData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}date'],
+      )!,
+      phraseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phrase_id'],
+      )!,
+      nombre: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nombre'],
+      )!,
+    );
+  }
+
+  @override
+  $JournalTasbihTable createAlias(String alias) {
+    return $JournalTasbihTable(attachedDatabase, alias);
+  }
+}
+
+class JournalTasbihData extends DataClass
+    implements Insertable<JournalTasbihData> {
+  final int id;
+  final DateTime date;
+  final String phraseId;
+  final int nombre;
+  const JournalTasbihData({
+    required this.id,
+    required this.date,
+    required this.phraseId,
+    required this.nombre,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['date'] = Variable<DateTime>(date);
+    map['phrase_id'] = Variable<String>(phraseId);
+    map['nombre'] = Variable<int>(nombre);
+    return map;
+  }
+
+  JournalTasbihCompanion toCompanion(bool nullToAbsent) {
+    return JournalTasbihCompanion(
+      id: Value(id),
+      date: Value(date),
+      phraseId: Value(phraseId),
+      nombre: Value(nombre),
+    );
+  }
+
+  factory JournalTasbihData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return JournalTasbihData(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<DateTime>(json['date']),
+      phraseId: serializer.fromJson<String>(json['phraseId']),
+      nombre: serializer.fromJson<int>(json['nombre']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<DateTime>(date),
+      'phraseId': serializer.toJson<String>(phraseId),
+      'nombre': serializer.toJson<int>(nombre),
+    };
+  }
+
+  JournalTasbihData copyWith({
+    int? id,
+    DateTime? date,
+    String? phraseId,
+    int? nombre,
+  }) => JournalTasbihData(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    phraseId: phraseId ?? this.phraseId,
+    nombre: nombre ?? this.nombre,
+  );
+  JournalTasbihData copyWithCompanion(JournalTasbihCompanion data) {
+    return JournalTasbihData(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      phraseId: data.phraseId.present ? data.phraseId.value : this.phraseId,
+      nombre: data.nombre.present ? data.nombre.value : this.nombre,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JournalTasbihData(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('phraseId: $phraseId, ')
+          ..write('nombre: $nombre')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, phraseId, nombre);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is JournalTasbihData &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.phraseId == this.phraseId &&
+          other.nombre == this.nombre);
+}
+
+class JournalTasbihCompanion extends UpdateCompanion<JournalTasbihData> {
+  final Value<int> id;
+  final Value<DateTime> date;
+  final Value<String> phraseId;
+  final Value<int> nombre;
+  const JournalTasbihCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.phraseId = const Value.absent(),
+    this.nombre = const Value.absent(),
+  });
+  JournalTasbihCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime date,
+    required String phraseId,
+    this.nombre = const Value.absent(),
+  }) : date = Value(date),
+       phraseId = Value(phraseId);
+  static Insertable<JournalTasbihData> custom({
+    Expression<int>? id,
+    Expression<DateTime>? date,
+    Expression<String>? phraseId,
+    Expression<int>? nombre,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (phraseId != null) 'phrase_id': phraseId,
+      if (nombre != null) 'nombre': nombre,
+    });
+  }
+
+  JournalTasbihCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? date,
+    Value<String>? phraseId,
+    Value<int>? nombre,
+  }) {
+    return JournalTasbihCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      phraseId: phraseId ?? this.phraseId,
+      nombre: nombre ?? this.nombre,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<DateTime>(date.value);
+    }
+    if (phraseId.present) {
+      map['phrase_id'] = Variable<String>(phraseId.value);
+    }
+    if (nombre.present) {
+      map['nombre'] = Variable<int>(nombre.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JournalTasbihCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('phraseId: $phraseId, ')
+          ..write('nombre: $nombre')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$BaseDonnees extends GeneratedDatabase {
   _$BaseDonnees(QueryExecutor e) : super(e);
   $BaseDonneesManager get managers => $BaseDonneesManager(this);
   late final $JournalPrieresTable journalPrieres = $JournalPrieresTable(this);
   late final $JournalJeunesTable journalJeunes = $JournalJeunesTable(this);
   late final $ReglagesTable reglages = $ReglagesTable(this);
+  late final $JournalTasbihTable journalTasbih = $JournalTasbihTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -823,6 +1123,7 @@ abstract class _$BaseDonnees extends GeneratedDatabase {
     journalPrieres,
     journalJeunes,
     reglages,
+    journalTasbih,
   ];
 }
 
@@ -1325,6 +1626,194 @@ typedef $$ReglagesTableProcessedTableManager =
       Reglage,
       PrefetchHooks Function()
     >;
+typedef $$JournalTasbihTableCreateCompanionBuilder =
+    JournalTasbihCompanion Function({
+      Value<int> id,
+      required DateTime date,
+      required String phraseId,
+      Value<int> nombre,
+    });
+typedef $$JournalTasbihTableUpdateCompanionBuilder =
+    JournalTasbihCompanion Function({
+      Value<int> id,
+      Value<DateTime> date,
+      Value<String> phraseId,
+      Value<int> nombre,
+    });
+
+class $$JournalTasbihTableFilterComposer
+    extends Composer<_$BaseDonnees, $JournalTasbihTable> {
+  $$JournalTasbihTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phraseId => $composableBuilder(
+    column: $table.phraseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$JournalTasbihTableOrderingComposer
+    extends Composer<_$BaseDonnees, $JournalTasbihTable> {
+  $$JournalTasbihTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phraseId => $composableBuilder(
+    column: $table.phraseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$JournalTasbihTableAnnotationComposer
+    extends Composer<_$BaseDonnees, $JournalTasbihTable> {
+  $$JournalTasbihTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get phraseId =>
+      $composableBuilder(column: $table.phraseId, builder: (column) => column);
+
+  GeneratedColumn<int> get nombre =>
+      $composableBuilder(column: $table.nombre, builder: (column) => column);
+}
+
+class $$JournalTasbihTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDonnees,
+          $JournalTasbihTable,
+          JournalTasbihData,
+          $$JournalTasbihTableFilterComposer,
+          $$JournalTasbihTableOrderingComposer,
+          $$JournalTasbihTableAnnotationComposer,
+          $$JournalTasbihTableCreateCompanionBuilder,
+          $$JournalTasbihTableUpdateCompanionBuilder,
+          (
+            JournalTasbihData,
+            BaseReferences<
+              _$BaseDonnees,
+              $JournalTasbihTable,
+              JournalTasbihData
+            >,
+          ),
+          JournalTasbihData,
+          PrefetchHooks Function()
+        > {
+  $$JournalTasbihTableTableManager(_$BaseDonnees db, $JournalTasbihTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$JournalTasbihTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$JournalTasbihTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$JournalTasbihTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> date = const Value.absent(),
+                Value<String> phraseId = const Value.absent(),
+                Value<int> nombre = const Value.absent(),
+              }) => JournalTasbihCompanion(
+                id: id,
+                date: date,
+                phraseId: phraseId,
+                nombre: nombre,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime date,
+                required String phraseId,
+                Value<int> nombre = const Value.absent(),
+              }) => JournalTasbihCompanion.insert(
+                id: id,
+                date: date,
+                phraseId: phraseId,
+                nombre: nombre,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$JournalTasbihTable, JournalTasbihData>(table),
+                  BaseReferences<
+                    _$BaseDonnees,
+                    $JournalTasbihTable,
+                    JournalTasbihData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$JournalTasbihTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDonnees,
+      $JournalTasbihTable,
+      JournalTasbihData,
+      $$JournalTasbihTableFilterComposer,
+      $$JournalTasbihTableOrderingComposer,
+      $$JournalTasbihTableAnnotationComposer,
+      $$JournalTasbihTableCreateCompanionBuilder,
+      $$JournalTasbihTableUpdateCompanionBuilder,
+      (
+        JournalTasbihData,
+        BaseReferences<_$BaseDonnees, $JournalTasbihTable, JournalTasbihData>,
+      ),
+      JournalTasbihData,
+      PrefetchHooks Function()
+    >;
 
 class $BaseDonneesManager {
   final _$BaseDonnees _db;
@@ -1335,4 +1824,6 @@ class $BaseDonneesManager {
       $$JournalJeunesTableTableManager(_db, _db.journalJeunes);
   $$ReglagesTableTableManager get reglages =>
       $$ReglagesTableTableManager(_db, _db.reglages);
+  $$JournalTasbihTableTableManager get journalTasbih =>
+      $$JournalTasbihTableTableManager(_db, _db.journalTasbih);
 }

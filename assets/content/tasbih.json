@@ -1,0 +1,56 @@
+{
+  "source": "Liste fournie par le responsable du projet (prompt module 2, section 5). Ne rien ajouter, compléter ni modifier.",
+  "relecture": "Relecture religieuse requise avant publication.",
+  "phrases": [
+    {
+      "id": "subhanallah",
+      "arabe": "سُبْحَانَ اللَّهِ",
+      "francais": "Gloire à Allah",
+      "translitteration": "Subḥān Allāh",
+      "validation": {
+        "status": "brouillon",
+        "validator": null
+      }
+    },
+    {
+      "id": "alhamdulillah",
+      "arabe": "الْحَمْدُ لِلَّهِ",
+      "francais": "Louange à Allah",
+      "translitteration": "Al-ḥamdu lillāh",
+      "validation": {
+        "status": "brouillon",
+        "validator": null
+      }
+    },
+    {
+      "id": "allahu_akbar",
+      "arabe": "اللَّهُ أَكْبَرُ",
+      "francais": "Allah est le plus grand",
+      "translitteration": "Allāhu akbar",
+      "validation": {
+        "status": "brouillon",
+        "validator": null
+      }
+    },
+    {
+      "id": "la_ilaha_illallah",
+      "arabe": "لَا إِلَٰهَ إِلَّا اللَّهُ",
+      "francais": "Il n'y a de divinité qu'Allah",
+      "translitteration": "Lā ilāha illā Allāh",
+      "validation": {
+        "status": "brouillon",
+        "validator": null
+      }
+    },
+    {
+      "id": "istighfar",
+      "arabe": "أَسْتَغْفِرُ اللَّهَ",
+      "francais": "Je demande pardon à Allah",
+      "translitteration": "Astaghfiru Allāh",
+      "validation": {
+        "status": "brouillon",
+        "validator": null
+      }
+    }
+  ]
+}
