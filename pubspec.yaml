@@ -43,6 +43,7 @@ flutter:
     - assets/icons/
     - assets/logo/
     - assets/fonts/licences/
+    - assets/content/tasbih.json
     - docs/confidentialite.fr.md
     - docs/confidentialite.en.md
 
