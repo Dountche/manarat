@@ -31,7 +31,9 @@ class EcranTelechargements extends StatelessWidget {
               Text(
                 s.telechargementsEspace(0),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall?.copyWith(color: couleurs.texteSecondaire),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: couleurs.texteSecondaire,
+                ),
               ),
             ],
           ),

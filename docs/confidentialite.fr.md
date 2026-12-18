@@ -12,7 +12,7 @@ Ce texte décrit ce que fait Manārat aujourd'hui, dans sa version actuelle.
 
 ## Données enregistrées sur ton téléphone
 
-- Ton journal des prières et des jeûnes, si tu les notes.
+- Ton journal des prières et des jeûnes, si tu les notes, et tes compteurs de tasbih.
 - Tes réglages : langue, thème, taille du texte, prénom facultatif, méthode de calcul, adhan et rappels.
 - La position utilisée pour les horaires (ville choisie ou position du téléphone).
 
