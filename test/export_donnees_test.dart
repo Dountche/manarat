@@ -34,6 +34,9 @@ void main() {
           accomplie: const Value(true),
           valideeA: Value(DateTime(2026, 12, 15, 5, 10)),
         ));
+    await base.into(base.journalTasbih).insert(
+          JournalTasbihCompanion.insert(date: DateTime(2026, 12, 15), phraseId: 'istighfar', nombre: const Value(33)),
+        );
     await base
         .into(base.journalJeunes)
         .insert(JournalJeunesCompanion.insert(date: DateTime(2026, 12, 14), type: 'surerogatoire'));
@@ -56,6 +59,9 @@ void main() {
     ]);
     expect(relu['journal_jeunes'], [
       {'date': '2026-12-14', 'type': 'surerogatoire'},
+    ]);
+    expect(relu['journal_tasbih'], [
+      {'date': '2026-12-15', 'phrase': 'istighfar', 'nombre': 33},
     ]);
     final reglages = relu['reglages']! as Map<String, Object?>;
     expect(reglages['prenom'], 'Awa');
@@ -81,6 +87,8 @@ void main() {
 
     expect(await base.select(base.journalPrieres).get(), isEmpty);
     expect(await base.select(base.journalJeunes).get(), isEmpty);
+    expect(await base.select(base.journalTasbih).get(), isEmpty);
+    expect(serviceTasbih.total, 0);
     expect(reglages.prenom, '');
     expect(localisation.position, isNull);
     final n = DateTime.now();

@@ -259,6 +259,7 @@ class DepotSuivi {
   Future<void> effacerToutesDonnees() async {
     await _bd.delete(_bd.journalPrieres).go();
     await _bd.delete(_bd.journalJeunes).go();
+    await _bd.delete(_bd.journalTasbih).go();
     await _bd.delete(_bd.reglages).go();
     modifications.value++;
   }

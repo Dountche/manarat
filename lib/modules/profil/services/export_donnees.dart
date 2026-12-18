@@ -28,6 +28,12 @@ Future<Map<String, Object?>> construireExport({
   final jeunes = await (bd.select(
     bd.journalJeunes,
   )..orderBy([(t) => OrderingTerm(expression: t.date)])).get();
+  final tasbih =
+      await (bd.select(bd.journalTasbih)..orderBy([
+            (t) => OrderingTerm(expression: t.date),
+            (t) => OrderingTerm(expression: t.phraseId),
+          ]))
+          .get();
   final reglages = await (bd.select(
     bd.reglages,
   )..orderBy([(t) => OrderingTerm(expression: t.cle)])).get();
@@ -47,6 +53,10 @@ Future<Map<String, Object?>> construireExport({
     ],
     'journal_jeunes': [
       for (final j in jeunes) {'date': _jour(j.date), 'type': j.type},
+    ],
+    'journal_tasbih': [
+      for (final t in tasbih)
+        {'date': _jour(t.date), 'phrase': t.phraseId, 'nombre': t.nombre},
     ],
     'reglages': {
       for (final r in reglages)

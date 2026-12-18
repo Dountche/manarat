@@ -32,7 +32,10 @@ class EcranProfil extends StatelessWidget {
         title: Text(s.profilTitre),
       ),
       body: ListView(
-        padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: 16,
+          vertical: 12,
+        ),
         children: [
           const _CarteProfil(),
           const SizedBox(height: 12),
@@ -72,7 +75,11 @@ class EcranProfil extends StatelessWidget {
                 LigneCarte(
                   titre: s.profilEffacerDonnees,
                   couleurTitre: couleurs.terracotta,
-                  fin: Icone(Icones.chevronRight, size: 16, color: couleurs.terracotta),
+                  fin: Icone(
+                    Icones.chevronRight,
+                    size: 16,
+                    color: couleurs.terracotta,
+                  ),
                   auToucher: () => _confirmerEffacement(context),
                 ),
               ],
@@ -123,7 +130,10 @@ class _CarteProfil extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                   onTap: () => _modifierPrenom(context),
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                    constraints: const BoxConstraints(
+                      minHeight: 48,
+                      minWidth: 48,
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: Center(
@@ -149,7 +159,9 @@ class _CarteProfil extends StatelessWidget {
                   return Text(
                     serie == 0 ? s.profilSerieZero : s.profilSerie(serie),
                     textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: surCarte),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: surCarte,
+                    ),
                   );
                 },
               ),
@@ -179,11 +191,17 @@ Future<void> _modifierPrenom(BuildContext context) async {
         autofocus: true,
         maxLength: DepotReglages.longueurMaxPrenom,
         textCapitalization: TextCapitalization.words,
-        decoration: InputDecoration(helperText: s.profilPrenomAide, helperMaxLines: 3),
+        decoration: InputDecoration(
+          helperText: s.profilPrenomAide,
+          helperMaxLines: 3,
+        ),
         onSubmitted: (valeur) => Navigator.of(ctx).pop(valeur),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(s.annuler)),
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: Text(s.annuler),
+        ),
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(controleur.text),
           child: Text(s.enregistrer),
@@ -207,17 +225,19 @@ Future<void> _exporter(BuildContext context) async {
       maintenant: maintenant,
     );
     final nom = nomFichierExport(maintenant);
-    await SharePlus.instance.share(ShareParams(
-      subject: s.profilExportSujet,
-      files: [
-        XFile.fromData(
-          utf8.encode(exportEnJson(export)),
-          mimeType: 'application/json',
-          name: nom,
-        ),
-      ],
-      fileNameOverrides: [nom],
-    ));
+    await SharePlus.instance.share(
+      ShareParams(
+        subject: s.profilExportSujet,
+        files: [
+          XFile.fromData(
+            utf8.encode(exportEnJson(export)),
+            mimeType: 'application/json',
+            name: nom,
+          ),
+        ],
+        fileNameOverrides: [nom],
+      ),
+    );
   } catch (e) {
     debugPrint('Export : $e');
     messager.showSnackBar(SnackBar(content: Text(s.profilExportErreur)));
@@ -257,5 +277,6 @@ Future<void> effacerDonneesLocales() async {
   await serviceNotifications.annulerToutes();
   await depotSuivi.effacerToutesDonnees();
   await reglages.charger();
+  await serviceTasbih.charger();
   localisation.reinitialiser();
 }

@@ -12,7 +12,7 @@ This text describes what Manārat does today, in its current version.
 
 ## Data stored on your phone
 
-- Your prayer and fasting log, if you record them.
+- Your prayer and fasting log, if you record them, and your tasbih counts.
 - Your settings: language, theme, text size, optional first name, calculation method, adhan and reminders.
 - The location used for prayer times (chosen city or phone location).
 
