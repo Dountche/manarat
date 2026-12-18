@@ -1994,6 +1994,156 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Données locales effacées'**
   String get profilEffacerFait;
+
+  /// No description provided for @aProposTitre.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get aProposTitre;
+
+  /// No description provided for @aProposSlogan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuite, sans publicité, sans pistage, open source'**
+  String get aProposSlogan;
+
+  /// No description provided for @aProposVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version {version} (build {build})'**
+  String aProposVersion(String version, String build);
+
+  /// No description provided for @aProposCredits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crédits & licences'**
+  String get aProposCredits;
+
+  /// No description provided for @aProposConfidentialite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get aProposConfidentialite;
+
+  /// No description provided for @aProposSignaler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler une erreur'**
+  String get aProposSignaler;
+
+  /// No description provided for @aProposCodeSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code source'**
+  String get aProposCodeSource;
+
+  /// No description provided for @creditsPolices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Polices'**
+  String get creditsPolices;
+
+  /// No description provided for @creditsIcones.
+  ///
+  /// In fr, this message translates to:
+  /// **'Icônes'**
+  String get creditsIcones;
+
+  /// No description provided for @creditsIconesPerso.
+  ///
+  /// In fr, this message translates to:
+  /// **'Icônes personnalisées (Kaaba, mihrab, minaret, mushaf, tasbih…) dessinées pour Manārat dans le style de Lucide.'**
+  String get creditsIconesPerso;
+
+  /// No description provided for @creditsCalcul.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calcul des horaires'**
+  String get creditsCalcul;
+
+  /// No description provided for @creditsCalendrier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calendrier hégirien'**
+  String get creditsCalendrier;
+
+  /// No description provided for @creditsLicencesPaquets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Licences des paquets'**
+  String get creditsLicencesPaquets;
+
+  /// No description provided for @creditsLicencesPaquetsDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Licences complètes des bibliothèques et des polices'**
+  String get creditsLicencesPaquetsDetail;
+
+  /// No description provided for @signalerCategorie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get signalerCategorie;
+
+  /// No description provided for @signalerBug.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bug'**
+  String get signalerBug;
+
+  /// No description provided for @signalerContenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur de contenu'**
+  String get signalerContenu;
+
+  /// No description provided for @signalerSuggestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suggestion'**
+  String get signalerSuggestion;
+
+  /// No description provided for @signalerMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton message'**
+  String get signalerMessage;
+
+  /// No description provided for @signalerInclureInfos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inclure la version et le système'**
+  String get signalerInclureInfos;
+
+  /// No description provided for @signalerEcrire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire l\'e-mail'**
+  String get signalerEcrire;
+
+  /// No description provided for @signalerAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton application e-mail s\'ouvre avec le message prêt ; rien n\'est envoyé sans toi.'**
+  String get signalerAide;
+
+  /// No description provided for @signalerAucuneAppli.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune application e-mail trouvée.'**
+  String get signalerAucuneAppli;
+
+  /// No description provided for @texteNonCharge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le texte n\'a pas pu être chargé.'**
+  String get texteNonCharge;
+
+  /// No description provided for @lienNonOuvert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le lien n\'a pas pu être ouvert.'**
+  String get lienNonOuvert;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

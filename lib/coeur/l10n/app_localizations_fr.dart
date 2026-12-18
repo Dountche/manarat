@@ -1069,4 +1069,85 @@ class SFr extends S {
 
   @override
   String get profilEffacerFait => 'Données locales effacées';
+
+  @override
+  String get aProposTitre => 'À propos';
+
+  @override
+  String get aProposSlogan =>
+      'Gratuite, sans publicité, sans pistage, open source';
+
+  @override
+  String aProposVersion(String version, String build) {
+    return 'Version $version (build $build)';
+  }
+
+  @override
+  String get aProposCredits => 'Crédits & licences';
+
+  @override
+  String get aProposConfidentialite => 'Politique de confidentialité';
+
+  @override
+  String get aProposSignaler => 'Signaler une erreur';
+
+  @override
+  String get aProposCodeSource => 'Code source';
+
+  @override
+  String get creditsPolices => 'Polices';
+
+  @override
+  String get creditsIcones => 'Icônes';
+
+  @override
+  String get creditsIconesPerso =>
+      'Icônes personnalisées (Kaaba, mihrab, minaret, mushaf, tasbih…) dessinées pour Manārat dans le style de Lucide.';
+
+  @override
+  String get creditsCalcul => 'Calcul des horaires';
+
+  @override
+  String get creditsCalendrier => 'Calendrier hégirien';
+
+  @override
+  String get creditsLicencesPaquets => 'Licences des paquets';
+
+  @override
+  String get creditsLicencesPaquetsDetail =>
+      'Licences complètes des bibliothèques et des polices';
+
+  @override
+  String get signalerCategorie => 'Catégorie';
+
+  @override
+  String get signalerBug => 'Bug';
+
+  @override
+  String get signalerContenu => 'Erreur de contenu';
+
+  @override
+  String get signalerSuggestion => 'Suggestion';
+
+  @override
+  String get signalerMessage => 'Ton message';
+
+  @override
+  String get signalerInclureInfos => 'Inclure la version et le système';
+
+  @override
+  String get signalerEcrire => 'Écrire l\'e-mail';
+
+  @override
+  String get signalerAide =>
+      'Ton application e-mail s\'ouvre avec le message prêt ; rien n\'est envoyé sans toi.';
+
+  @override
+  String get signalerAucuneAppli => 'Aucune application e-mail trouvée.';
+
+  @override
+  String get texteNonCharge => 'Le texte n\'a pas pu être chargé.';
+
+  @override
+  String get lienNonOuvert => 'Le lien n\'a pas pu être ouvert.';
 }
