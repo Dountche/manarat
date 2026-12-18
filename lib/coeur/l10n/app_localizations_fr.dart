@@ -929,7 +929,7 @@ class SFr extends S {
 
   @override
   String get profilEffacerConfirmation =>
-      'Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.';
+      'Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tes compteurs de tasbih\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.';
 
   @override
   String get profilEffacerBouton => 'Effacer';
@@ -1150,4 +1150,73 @@ class SFr extends S {
 
   @override
   String get lienNonOuvert => 'Le lien n\'a pas pu être ouvert.';
+
+  @override
+  String tasbihObjectif(int n) {
+    return 'Objectif : $n';
+  }
+
+  @override
+  String get tasbihSansObjectif => 'Sans objectif';
+
+  @override
+  String get tasbihLibre => 'Libre';
+
+  @override
+  String tasbihTours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tours',
+      one: '1 tour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihCompter(int n) {
+    return 'Compter, $n';
+  }
+
+  @override
+  String tasbihObjectifAtteint(int n) {
+    return 'Objectif atteint : $n';
+  }
+
+  @override
+  String get tasbihRemettreAZero => 'Remettre à zéro';
+
+  @override
+  String get tasbihRemettreConfirmation =>
+      'Remettre le compteur à zéro ? Les nombres d\'aujourd\'hui et le total sont conservés.';
+
+  @override
+  String get tasbihAnnuler => 'Annuler le dernier';
+
+  @override
+  String get tasbihAujourdhui => 'Aujourd\'hui';
+
+  @override
+  String get tasbihTotal => 'Total';
+
+  @override
+  String get tasbihChoisirPhrase => 'Choisir la phrase';
+
+  @override
+  String get tasbihPhraseLibre => 'Sans phrase (libre)';
+
+  @override
+  String get tasbihReglages => 'Réglages du tasbih';
+
+  @override
+  String get tasbihVibration => 'Vibration';
+
+  @override
+  String get tasbihEcranAllume => 'Garder l\'écran allumé';
+
+  @override
+  String get duaTasbihDetail => 'Compteur et objectif';
+
+  @override
+  String get duaInvocations => 'Invocations';
 }

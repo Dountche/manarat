@@ -141,9 +141,9 @@ class _GrilleRaccourcis extends StatelessWidget {
     final s = S.of(context);
     final raccourcis = [
       (Icones.mushaf, s.navCoran, null),
-      (Icones.tasbih, s.duaTasbih, null),
+      (Icones.tasbih, s.duaTasbih, () => context.go('/dua/tasbih')),
       (Icones.qibla, s.priereQibla, () => context.push('/qibla')),
-      (Icones.dua, s.navDua, null),
+      (Icones.dua, s.navDua, () => context.go('/dua')),
       (Icones.courses, s.apprendreCours, null),
       (Icones.discover, s.apprendreDecouvrir, null),
     ];

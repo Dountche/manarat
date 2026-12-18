@@ -461,7 +461,7 @@
   "suiviPrieresEtJeune": "Suivi du jeûne et des prières",
   "suiviPriereFuture": "Pas encore l'heure",
   "profilEffacerDonnees": "Effacer mes données locales",
-  "profilEffacerConfirmation": "Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.",
+  "profilEffacerConfirmation": "Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tes compteurs de tasbih\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.",
   "profilEffacerBouton": "Effacer",
   "hadithNiyyahIntro": "Le Prophète ﷺ a dit :",
   "hadithNiyyahTexte": "« Les actes ne valent que par les intentions, et chaque homme n'aura que ce qu'il a eu réellement l'intention de faire. »",
@@ -570,5 +570,51 @@
   "signalerAide": "Ton application e-mail s'ouvre avec le message prêt ; rien n'est envoyé sans toi.",
   "signalerAucuneAppli": "Aucune application e-mail trouvée.",
   "texteNonCharge": "Le texte n'a pas pu être chargé.",
-  "lienNonOuvert": "Le lien n'a pas pu être ouvert."
+  "lienNonOuvert": "Le lien n'a pas pu être ouvert.",
+  "tasbihObjectif": "Objectif : {n}",
+  "@tasbihObjectif": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihSansObjectif": "Sans objectif",
+  "tasbihLibre": "Libre",
+  "tasbihTours": "{n, plural, =1{1 tour} other{{n} tours}}",
+  "@tasbihTours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihCompter": "Compter, {n}",
+  "@tasbihCompter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihObjectifAtteint": "Objectif atteint : {n}",
+  "@tasbihObjectifAtteint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihRemettreAZero": "Remettre à zéro",
+  "tasbihRemettreConfirmation": "Remettre le compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés.",
+  "tasbihAnnuler": "Annuler le dernier",
+  "tasbihAujourdhui": "Aujourd'hui",
+  "tasbihTotal": "Total",
+  "tasbihChoisirPhrase": "Choisir la phrase",
+  "tasbihPhraseLibre": "Sans phrase (libre)",
+  "tasbihReglages": "Réglages du tasbih",
+  "tasbihVibration": "Vibration",
+  "tasbihEcranAllume": "Garder l'écran allumé",
+  "duaTasbihDetail": "Compteur et objectif",
+  "duaInvocations": "Invocations"
 }

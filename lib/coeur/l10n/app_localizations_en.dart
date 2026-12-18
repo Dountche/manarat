@@ -924,7 +924,7 @@ class SEn extends S {
 
   @override
   String get profilEffacerConfirmation =>
-      'The following will be deleted from this phone:\n• your prayer log\n• your fasting log\n• all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders\n• scheduled prayer notifications\n\nThis cannot be undone.';
+      'The following will be deleted from this phone:\n• your prayer log\n• your fasting log\n• your tasbih counts\n• all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders\n• scheduled prayer notifications\n\nThis cannot be undone.';
 
   @override
   String get profilEffacerBouton => 'Erase';
@@ -1144,4 +1144,73 @@ class SEn extends S {
 
   @override
   String get lienNonOuvert => 'The link could not be opened.';
+
+  @override
+  String tasbihObjectif(int n) {
+    return 'Goal: $n';
+  }
+
+  @override
+  String get tasbihSansObjectif => 'No goal';
+
+  @override
+  String get tasbihLibre => 'Free';
+
+  @override
+  String tasbihTours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihCompter(int n) {
+    return 'Count, $n';
+  }
+
+  @override
+  String tasbihObjectifAtteint(int n) {
+    return 'Goal reached: $n';
+  }
+
+  @override
+  String get tasbihRemettreAZero => 'Reset';
+
+  @override
+  String get tasbihRemettreConfirmation =>
+      'Reset the counter? Today\'s count and the total are kept.';
+
+  @override
+  String get tasbihAnnuler => 'Undo last';
+
+  @override
+  String get tasbihAujourdhui => 'Today';
+
+  @override
+  String get tasbihTotal => 'Total';
+
+  @override
+  String get tasbihChoisirPhrase => 'Choose the phrase';
+
+  @override
+  String get tasbihPhraseLibre => 'No phrase (free)';
+
+  @override
+  String get tasbihReglages => 'Tasbih settings';
+
+  @override
+  String get tasbihVibration => 'Vibration';
+
+  @override
+  String get tasbihEcranAllume => 'Keep screen on';
+
+  @override
+  String get duaTasbihDetail => 'Counter and goal';
+
+  @override
+  String get duaInvocations => 'Invocations';
 }
