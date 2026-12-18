@@ -1064,4 +1064,84 @@ class SEn extends S {
 
   @override
   String get profilEffacerFait => 'Local data deleted';
+
+  @override
+  String get aProposTitre => 'About';
+
+  @override
+  String get aProposSlogan => 'Free, no ads, no tracking, open source';
+
+  @override
+  String aProposVersion(String version, String build) {
+    return 'Version $version (build $build)';
+  }
+
+  @override
+  String get aProposCredits => 'Credits & licences';
+
+  @override
+  String get aProposConfidentialite => 'Privacy policy';
+
+  @override
+  String get aProposSignaler => 'Report a problem';
+
+  @override
+  String get aProposCodeSource => 'Source code';
+
+  @override
+  String get creditsPolices => 'Fonts';
+
+  @override
+  String get creditsIcones => 'Icons';
+
+  @override
+  String get creditsIconesPerso =>
+      'Custom icons (Kaaba, mihrab, minaret, mushaf, tasbih…) drawn for Manārat in the Lucide style.';
+
+  @override
+  String get creditsCalcul => 'Prayer time calculation';
+
+  @override
+  String get creditsCalendrier => 'Hijri calendar';
+
+  @override
+  String get creditsLicencesPaquets => 'Package licences';
+
+  @override
+  String get creditsLicencesPaquetsDetail =>
+      'Full licences of libraries and fonts';
+
+  @override
+  String get signalerCategorie => 'Category';
+
+  @override
+  String get signalerBug => 'Bug';
+
+  @override
+  String get signalerContenu => 'Content error';
+
+  @override
+  String get signalerSuggestion => 'Suggestion';
+
+  @override
+  String get signalerMessage => 'Your message';
+
+  @override
+  String get signalerInclureInfos => 'Include app version and system';
+
+  @override
+  String get signalerEcrire => 'Write the e-mail';
+
+  @override
+  String get signalerAide =>
+      'Your e-mail app opens with the message ready; nothing is sent without you.';
+
+  @override
+  String get signalerAucuneAppli => 'No e-mail app found.';
+
+  @override
+  String get texteNonCharge => 'The text could not be loaded.';
+
+  @override
+  String get lienNonOuvert => 'The link could not be opened.';
 }

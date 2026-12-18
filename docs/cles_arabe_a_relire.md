@@ -180,3 +180,28 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `profilEffacerConfirmation` | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | The following will be deleted from this phone: • your prayer log • your fasting log • all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders • scheduled prayer notifications  This cannot be undone. | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | repli |
 | `profilEffacerFait` | Données locales effacées | Local data deleted | Données locales effacées | repli |
 | `accueilSalutationPrenom` | Salam ʿalaykum, {prenom} | As Salamou'alaykoum, {prenom} | السّلام عليكم، {prenom} | à vérifier (salutation arabe existante + virgule arabe) |
+| `aProposTitre` | À propos | About | À propos | repli |
+| `aProposSlogan` | Gratuite, sans publicité, sans pistage, open source | Free, no ads, no tracking, open source | Gratuite, sans publicité, sans pistage, open source | repli |
+| `aProposVersion` | Version {version} (build {build}) | Version {version} (build {build}) | Version {version} (build {build}) | repli |
+| `aProposCredits` | Crédits & licences | Credits & licences | Crédits & licences | repli |
+| `aProposConfidentialite` | Politique de confidentialité | Privacy policy | Politique de confidentialité | repli |
+| `aProposSignaler` | Signaler une erreur | Report a problem | Signaler une erreur | repli |
+| `aProposCodeSource` | Code source | Source code | Code source | repli |
+| `creditsPolices` | Polices | Fonts | Polices | repli |
+| `creditsIcones` | Icônes | Icons | Icônes | repli |
+| `creditsIconesPerso` | Icônes personnalisées (Kaaba, mihrab, minaret, mushaf, tasbih…) dessinées pour Manārat dans le style de Lucide. | Custom icons (Kaaba, mihrab, minaret, mushaf, tasbih…) drawn for Manārat in the Lucide style. | Icônes personnalisées (Kaaba, mihrab, minaret, mushaf, tasbih…) dessinées pour Manārat dans le style de Lucide. | repli |
+| `creditsCalcul` | Calcul des horaires | Prayer time calculation | Calcul des horaires | repli |
+| `creditsCalendrier` | Calendrier hégirien | Hijri calendar | Calendrier hégirien | repli |
+| `creditsLicencesPaquets` | Licences des paquets | Package licences | Licences des paquets | repli |
+| `creditsLicencesPaquetsDetail` | Licences complètes des bibliothèques et des polices | Full licences of libraries and fonts | Licences complètes des bibliothèques et des polices | repli |
+| `signalerCategorie` | Catégorie | Category | Catégorie | repli |
+| `signalerBug` | Bug | Bug | Bug | repli |
+| `signalerContenu` | Erreur de contenu | Content error | Erreur de contenu | repli |
+| `signalerSuggestion` | Suggestion | Suggestion | Suggestion | repli |
+| `signalerMessage` | Ton message | Your message | Ton message | repli |
+| `signalerInclureInfos` | Inclure la version et le système | Include app version and system | Inclure la version et le système | repli |
+| `signalerEcrire` | Écrire l'e-mail | Write the e-mail | Écrire l'e-mail | repli |
+| `signalerAide` | Ton application e-mail s'ouvre avec le message prêt ; rien n'est envoyé sans toi. | Your e-mail app opens with the message ready; nothing is sent without you. | Ton application e-mail s'ouvre avec le message prêt ; rien n'est envoyé sans toi. | repli |
+| `signalerAucuneAppli` | Aucune application e-mail trouvée. | No e-mail app found. | Aucune application e-mail trouvée. | repli |
+| `texteNonCharge` | Le texte n'a pas pu être chargé. | The text could not be loaded. | Le texte n'a pas pu être chargé. | repli |
+| `lienNonOuvert` | Le lien n'a pas pu être ouvert. | The link could not be opened. | Le lien n'a pas pu être ouvert. | repli |

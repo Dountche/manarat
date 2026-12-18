@@ -10,6 +10,10 @@ import 'package:manarat/modules/apprendre/ecrans/apprendre.dart';
 import 'package:manarat/modules/profil/ecrans/profil.dart';
 import 'package:manarat/modules/profil/ecrans/parametres.dart';
 import 'package:manarat/modules/profil/ecrans/telechargements.dart';
+import 'package:manarat/modules/a_propos/ecrans/a_propos.dart';
+import 'package:manarat/modules/a_propos/ecrans/confidentialite.dart';
+import 'package:manarat/modules/a_propos/ecrans/credits.dart';
+import 'package:manarat/modules/a_propos/ecrans/signaler.dart';
 import 'package:manarat/modules/suivi/ecrans/suivi.dart';
 import 'package:manarat/modules/suivi/ecrans/plan_lecture.dart';
 import 'package:manarat/modules/priere/ecrans/diagnostic_notifications.dart';
@@ -121,6 +125,28 @@ final GoRouter routeur = GoRouter(
               path: 'telechargements',
               parentNavigatorKey: _cleNavigateurRacine,
               builder: (context, state) => const EcranTelechargements(),
+            ),
+            GoRoute(
+              path: 'a-propos',
+              parentNavigatorKey: _cleNavigateurRacine,
+              builder: (context, state) => const EcranAPropos(),
+              routes: [
+                GoRoute(
+                  path: 'credits',
+                  parentNavigatorKey: _cleNavigateurRacine,
+                  builder: (context, state) => const EcranCredits(),
+                ),
+                GoRoute(
+                  path: 'confidentialite',
+                  parentNavigatorKey: _cleNavigateurRacine,
+                  builder: (context, state) => const EcranConfidentialite(),
+                ),
+                GoRoute(
+                  path: 'signaler',
+                  parentNavigatorKey: _cleNavigateurRacine,
+                  builder: (context, state) => const EcranSignaler(),
+                ),
+              ],
             ),
           ],
         ),

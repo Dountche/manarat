@@ -6,9 +6,11 @@ import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/app/routeur.dart';
 import 'package:manarat/coeur/theme/theme.dart';
 import 'package:manarat/coeur/appli.dart';
+import 'package:manarat/modules/a_propos/ecrans/credits.dart' show enregistrerLicencesPolices;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  enregistrerLicencesPolices();
   await ouvrirServices();
   runApp(const AppManarat());
   // Un widget d'écran d'accueil touché ouvre l'écran correspondant.

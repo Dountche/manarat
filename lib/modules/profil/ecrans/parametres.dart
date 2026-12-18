@@ -179,10 +179,7 @@ class _EcranParametresState extends State<EcranParametres> {
                     ),
                   ),
                   trailing: const Icone(Icones.chevronRight, size: 16),
-                  onTap: () => showLicensePage(
-                    context: context,
-                    applicationName: s.nomApp,
-                  ),
+                  onTap: () => context.push('/profil/reglages/a-propos'),
                 ),
               ),
             ],
