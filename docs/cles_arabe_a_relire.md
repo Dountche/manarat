@@ -177,7 +177,7 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `enregistrer` | Enregistrer | Save | Enregistrer | repli |
 | `profilExportSujet` | Mes données Manārat | My Manārat data | Mes données Manārat | repli |
 | `profilExportErreur` | L'export n'a pas pu être préparé. | The export could not be prepared. | L'export n'a pas pu être préparé. | repli |
-| `profilEffacerConfirmation` | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | The following will be deleted from this phone: • your prayer log • your fasting log • all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders • scheduled prayer notifications  This cannot be undone. | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | repli |
+| `profilEffacerConfirmation` | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tes compteurs de tasbih • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | The following will be deleted from this phone: • your prayer log • your fasting log • your tasbih counts • all your settings: first name, theme, language, text size, chosen location, prayer time calculation, adhan and reminders • scheduled prayer notifications  This cannot be undone. | Seront effacés de ce téléphone : • ton journal des prières • ton journal des jeûnes • tes compteurs de tasbih • tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels • les notifications de prière programmées  Cette action est irréversible. | repli |
 | `profilEffacerFait` | Données locales effacées | Local data deleted | Données locales effacées | repli |
 | `accueilSalutationPrenom` | Salam ʿalaykum, {prenom} | As Salamou'alaykoum, {prenom} | السّلام عليكم، {prenom} | à vérifier (salutation arabe existante + virgule arabe) |
 | `aProposTitre` | À propos | About | À propos | repli |
@@ -205,3 +205,21 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `signalerAucuneAppli` | Aucune application e-mail trouvée. | No e-mail app found. | Aucune application e-mail trouvée. | repli |
 | `texteNonCharge` | Le texte n'a pas pu être chargé. | The text could not be loaded. | Le texte n'a pas pu être chargé. | repli |
 | `lienNonOuvert` | Le lien n'a pas pu être ouvert. | The link could not be opened. | Le lien n'a pas pu être ouvert. | repli |
+| `tasbihObjectif` | Objectif : {n} | Goal: {n} | Objectif : {n} | repli |
+| `tasbihSansObjectif` | Sans objectif | No goal | Sans objectif | repli |
+| `tasbihLibre` | Libre | Free | Libre | repli |
+| `tasbihTours` | {n, plural, =1{1 tour} other{{n} tours}} | {n, plural, =1{1 round} other{{n} rounds}} | {n, plural, =1{1 tour} other{{n} tours}} | repli |
+| `tasbihCompter` | Compter, {n} | Count, {n} | Compter, {n} | repli |
+| `tasbihObjectifAtteint` | Objectif atteint : {n} | Goal reached: {n} | Objectif atteint : {n} | repli |
+| `tasbihRemettreAZero` | Remettre à zéro | Reset | Remettre à zéro | repli |
+| `tasbihRemettreConfirmation` | Remettre le compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés. | Reset the counter? Today's count and the total are kept. | Remettre le compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés. | repli |
+| `tasbihAnnuler` | Annuler le dernier | Undo last | Annuler le dernier | repli |
+| `tasbihAujourdhui` | Aujourd'hui | Today | Aujourd'hui | repli |
+| `tasbihTotal` | Total | Total | Total | repli |
+| `tasbihChoisirPhrase` | Choisir la phrase | Choose the phrase | Choisir la phrase | repli |
+| `tasbihPhraseLibre` | Sans phrase (libre) | No phrase (free) | Sans phrase (libre) | repli |
+| `tasbihReglages` | Réglages du tasbih | Tasbih settings | Réglages du tasbih | repli |
+| `tasbihVibration` | Vibration | Vibration | Vibration | repli |
+| `tasbihEcranAllume` | Garder l'écran allumé | Keep screen on | Garder l'écran allumé | repli |
+| `duaTasbihDetail` | Compteur et objectif | Counter and goal | Compteur et objectif | repli |
+| `duaInvocations` | Invocations | Invocations | Invocations | repli |

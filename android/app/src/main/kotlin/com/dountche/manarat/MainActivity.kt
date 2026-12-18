@@ -2,6 +2,7 @@ package com.dountche.manarat
 
 import android.content.Intent
 import android.hardware.GeomagneticField
+import android.view.WindowManager
 import com.dountche.manarat.widgets.DonneesWidgets
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -12,6 +13,20 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Tasbih : garder l'écran allumé pendant le comptage, sans permission.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "manarat/ecran")
+            .setMethodCallHandler { appel, resultat ->
+                if (appel.method != "garderAllume") {
+                    resultat.notImplemented()
+                    return@setMethodCallHandler
+                }
+                if (appel.arguments == true) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+                resultat.success(null)
+            }
         // Widgets d'écran d'accueil : l'appli envoie les données, un widget touché
         // renvoie l'écran à ouvrir.
         canalWidgets = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "manarat/widgets").apply {

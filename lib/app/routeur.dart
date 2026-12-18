@@ -6,6 +6,7 @@ import 'package:manarat/modules/accueil/ecrans/accueil.dart';
 import 'package:manarat/modules/coran/ecrans/coran.dart';
 import 'package:manarat/modules/priere/ecrans/priere.dart';
 import 'package:manarat/modules/dua/ecrans/dua.dart';
+import 'package:manarat/modules/dua/ecrans/tasbih.dart';
 import 'package:manarat/modules/apprendre/ecrans/apprendre.dart';
 import 'package:manarat/modules/profil/ecrans/profil.dart';
 import 'package:manarat/modules/profil/ecrans/parametres.dart';
@@ -83,6 +84,12 @@ final GoRouter routeur = GoRouter(
             GoRoute(
               path: '/dua',
               builder: (context, state) => const EcranDua(),
+              routes: [
+                GoRoute(
+                  path: 'tasbih',
+                  builder: (context, state) => const EcranTasbih(),
+                ),
+              ],
             ),
           ],
         ),

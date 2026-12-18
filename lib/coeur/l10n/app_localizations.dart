@@ -1758,7 +1758,7 @@ abstract class S {
   /// No description provided for @profilEffacerConfirmation.
   ///
   /// In fr, this message translates to:
-  /// **'Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.'**
+  /// **'Seront effacés de ce téléphone :\n• ton journal des prières\n• ton journal des jeûnes\n• tes compteurs de tasbih\n• tous tes réglages : prénom, thème, langue, taille du texte, position choisie, calcul des horaires, adhan et rappels\n• les notifications de prière programmées\n\nCette action est irréversible.'**
   String get profilEffacerConfirmation;
 
   /// No description provided for @profilEffacerBouton.
@@ -2144,6 +2144,114 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Le lien n\'a pas pu être ouvert.'**
   String get lienNonOuvert;
+
+  /// No description provided for @tasbihObjectif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif : {n}'**
+  String tasbihObjectif(int n);
+
+  /// No description provided for @tasbihSansObjectif.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans objectif'**
+  String get tasbihSansObjectif;
+
+  /// No description provided for @tasbihLibre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libre'**
+  String get tasbihLibre;
+
+  /// No description provided for @tasbihTours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{1 tour} other{{n} tours}}'**
+  String tasbihTours(int n);
+
+  /// No description provided for @tasbihCompter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compter, {n}'**
+  String tasbihCompter(int n);
+
+  /// No description provided for @tasbihObjectifAtteint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif atteint : {n}'**
+  String tasbihObjectifAtteint(int n);
+
+  /// No description provided for @tasbihRemettreAZero.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remettre à zéro'**
+  String get tasbihRemettreAZero;
+
+  /// No description provided for @tasbihRemettreConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remettre le compteur à zéro ? Les nombres d\'aujourd\'hui et le total sont conservés.'**
+  String get tasbihRemettreConfirmation;
+
+  /// No description provided for @tasbihAnnuler.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le dernier'**
+  String get tasbihAnnuler;
+
+  /// No description provided for @tasbihAujourdhui.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get tasbihAujourdhui;
+
+  /// No description provided for @tasbihTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get tasbihTotal;
+
+  /// No description provided for @tasbihChoisirPhrase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la phrase'**
+  String get tasbihChoisirPhrase;
+
+  /// No description provided for @tasbihPhraseLibre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans phrase (libre)'**
+  String get tasbihPhraseLibre;
+
+  /// No description provided for @tasbihReglages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages du tasbih'**
+  String get tasbihReglages;
+
+  /// No description provided for @tasbihVibration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vibration'**
+  String get tasbihVibration;
+
+  /// No description provided for @tasbihEcranAllume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder l\'écran allumé'**
+  String get tasbihEcranAllume;
+
+  /// No description provided for @duaTasbihDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compteur et objectif'**
+  String get duaTasbihDetail;
+
+  /// No description provided for @duaInvocations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invocations'**
+  String get duaInvocations;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {
