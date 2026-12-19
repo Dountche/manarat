@@ -60,7 +60,7 @@ class _EcranConfidentialiteState extends State<EcranConfidentialite> {
           return Directionality(
             textDirection: direction,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 24),
               children: [TexteStructure(texte.data!)],
             ),
           );
