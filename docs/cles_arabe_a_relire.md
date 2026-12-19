@@ -223,3 +223,16 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `tasbihEcranAllume` | Garder l'écran allumé | Keep screen on | Garder l'écran allumé | repli |
 | `duaTasbihDetail` | Compteur et objectif | Counter and goal | Compteur et objectif | repli |
 | `duaInvocations` | Invocations | Invocations | Invocations | repli |
+| `priereAbrevFajr` | F | F | F | à vérifier (lettre latine) |
+| `priereAbrevDhuhr` | D | D | D | à vérifier (lettre latine) |
+| `priereAbrevAsr` | A | A | A | à vérifier (lettre latine) |
+| `priereAbrevMaghrib` | M | M | M | à vérifier (lettre latine) |
+| `priereAbrevIsha` | I | I | I | à vérifier (lettre latine) |
+| `dirN` | N | N | N | à vérifier (lettre latine) |
+| `dirE` | E | E | E | à vérifier (lettre latine) |
+| `dirS` | S | S | S | à vérifier (lettre latine) |
+| `abrevNord` | N | N | N | à vérifier (lettre latine) |
+| `abrevSud` | S | S | S | à vérifier (lettre latine) |
+| `abrevEst` | E | E | E | à vérifier (lettre latine) |
+
+Les formats sans mot (`{degrees}° {direction}`, `{fait} / {total}`, coordonnées, `{priere} · {heure}`) n'ont rien à traduire.
