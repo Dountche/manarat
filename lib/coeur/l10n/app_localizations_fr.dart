@@ -1251,4 +1251,10 @@ class SFr extends S {
   @override
   String get tasbihDefilerAide =>
       'Fais glisser vers le haut ou le bas pour changer de dhikr';
+
+  @override
+  String get priereSoubh => 'Soubh';
+
+  @override
+  String get priereAbrevSoubh => 'S';
 }

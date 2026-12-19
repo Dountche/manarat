@@ -558,5 +558,7 @@
   "tasbihToucherRecommencer": "Series complete — tap the circle to start again",
   "tasbihSeriesTerminees": "{n, plural, =1{1 series complete} other{{n} series complete}}",
   "tasbihCompterSuivant": "Goal reached, {n}. Tap for the next dhikr",
-  "tasbihDefilerAide": "Swipe up or down to change dhikr"
+  "tasbihDefilerAide": "Swipe up or down to change dhikr",
+  "priereSoubh": "Subh",
+  "priereAbrevSoubh": "S"
 }

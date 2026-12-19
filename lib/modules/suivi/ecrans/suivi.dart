@@ -572,12 +572,12 @@ class _VueSuiviState extends State<VueSuivi> {
               children: [
                 for (final cle in clesPrieres)
                   _BoutonPriere(
-                    lettre: abreviationPriere(s, cle),
-                    nom: nomPriere(s, cle),
+                    lettre: abreviationPriereSuivi(s, cle),
+                    nom: nomPriereSuivi(s, cle),
                     accomplie: _prieresDuJour[cle] == true,
                     actif: _peutCocher(cle),
                     infobulle: _peutCocher(cle)
-                        ? nomPriere(s, cle)
+                        ? nomPriereSuivi(s, cle)
                         : s.suiviPriereFuture,
                     auToucher: () => _basculerPriere(cle),
                   ),

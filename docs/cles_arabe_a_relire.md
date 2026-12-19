@@ -241,5 +241,7 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `tasbihSeriesTerminees` | {n, plural, =1{1 série terminée} other{{n} séries terminées}} | {n, plural, =1{1 series complete} other{{n} series complete}} | {n, plural, =1{1 série terminée} other{{n} séries terminées}} | repli |
 | `tasbihCompterSuivant` | Objectif atteint, {n}. Toucher pour le dhikr suivant | Goal reached, {n}. Tap for the next dhikr | Objectif atteint, {n}. Toucher pour le dhikr suivant | repli |
 | `tasbihDefilerAide` | Fais glisser vers le haut ou le bas pour changer de dhikr | Swipe up or down to change dhikr | Fais glisser vers le haut ou le bas pour changer de dhikr | repli |
+| `priereSoubh` | Soubh | Subh | Soubh | repli (nom de la prière, distinct du temps Fajr) |
+| `priereAbrevSoubh` | S | S | S | à vérifier (lettre latine) |
 
 Les formats sans mot (`{degrees}° {direction}`, `{fait} / {total}`, coordonnées, `{priere} · {heure}`) n'ont rien à traduire.

@@ -641,5 +641,7 @@
       }
     }
   },
-  "tasbihDefilerAide": "Fais glisser vers le haut ou le bas pour changer de dhikr"
+  "tasbihDefilerAide": "Fais glisser vers le haut ou le bas pour changer de dhikr",
+  "priereSoubh": "Soubh",
+  "priereAbrevSoubh": "S"
 }

@@ -53,7 +53,9 @@ void main() {
       expect(prieres.map((p) => p['cle']), ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
       expect(prieres.map((p) => p['faite']), [true, false, true, false, false]);
       expect(prieres.first['heure'], matches(RegExp(r'^\d\d:\d\d$')));
-      expect(prieres.first['description'], 'Fajr : accomplie');
+      expect(prieres.first['description'], 'Soubh : accomplie');
+      expect(prieres.first['abrev'], 'F');
+      expect(prieres.first['abrevSuivi'], 'S');
       expect(premier['date'], '2026-12-16');
       expect(premier['jeune'], 'Ramadan');
       expect(premier['hijriArabe'], isNotEmpty);
