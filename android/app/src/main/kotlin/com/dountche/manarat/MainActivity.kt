@@ -2,6 +2,8 @@ package com.dountche.manarat
 
 import android.content.Intent
 import android.hardware.GeomagneticField
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.view.WindowManager
 import com.dountche.manarat.widgets.DonneesWidgets
 import io.flutter.embedding.android.FlutterActivity
@@ -16,6 +18,18 @@ class MainActivity : FlutterActivity() {
         // Tasbih : garder l'écran allumé pendant le comptage, sans permission.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "manarat/ecran")
             .setMethodCallHandler { appel, resultat ->
+                if (appel.method == "bip") {
+                    // Bip court synthétisé : aucun fichier audio embarqué.
+                    try {
+                        val tonalite = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80)
+                        tonalite.startTone(ToneGenerator.TONE_PROP_BEEP, 150)
+                        android.os.Handler(mainLooper).postDelayed({ tonalite.release() }, 400)
+                    } catch (_: RuntimeException) {
+                        // Pas de son disponible : la vibration suffit.
+                    }
+                    resultat.success(null)
+                    return@setMethodCallHandler
+                }
                 if (appel.method != "garderAllume") {
                     resultat.notImplemented()
                     return@setMethodCallHandler

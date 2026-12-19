@@ -1163,17 +1163,6 @@ class SFr extends S {
   String get tasbihLibre => 'Libre';
 
   @override
-  String tasbihTours(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n tours',
-      one: '1 tour',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String tasbihCompter(int n) {
     return 'Compter, $n';
   }
@@ -1188,7 +1177,7 @@ class SFr extends S {
 
   @override
   String get tasbihRemettreConfirmation =>
-      'Remettre le compteur à zéro ? Les nombres d\'aujourd\'hui et le total sont conservés.';
+      'Revenir au début de la série, compteur à zéro ? Les nombres d\'aujourd\'hui et le total sont conservés.';
 
   @override
   String get tasbihAnnuler => 'Annuler le dernier';
@@ -1198,9 +1187,6 @@ class SFr extends S {
 
   @override
   String get tasbihTotal => 'Total';
-
-  @override
-  String get tasbihChoisirPhrase => 'Choisir la phrase';
 
   @override
   String get tasbihPhraseLibre => 'Sans phrase (libre)';
@@ -1219,4 +1205,50 @@ class SFr extends S {
 
   @override
   String get duaInvocations => 'Invocations';
+
+  @override
+  String get tasbihSon => 'Bip à l\'objectif';
+
+  @override
+  String get tasbihChoisirSerie => 'Choisir les dhikr';
+
+  @override
+  String get tasbihChoisirSerieAide =>
+      'Coche un ou plusieurs dhikr : ils s\'enchaînent dans cet ordre.';
+
+  @override
+  String get tasbihValider => 'Valider';
+
+  @override
+  String tasbihEtape(int n, int total) {
+    return '$n / $total';
+  }
+
+  @override
+  String get tasbihToucherSuivant =>
+      'Touche le cercle pour passer au dhikr suivant';
+
+  @override
+  String get tasbihToucherRecommencer =>
+      'Série terminée — touche le cercle pour recommencer';
+
+  @override
+  String tasbihSeriesTerminees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n séries terminées',
+      one: '1 série terminée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihCompterSuivant(int n) {
+    return 'Objectif atteint, $n. Toucher pour le dhikr suivant';
+  }
+
+  @override
+  String get tasbihDefilerAide =>
+      'Fais glisser vers le haut ou le bas pour changer de dhikr';
 }

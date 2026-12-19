@@ -1157,17 +1157,6 @@ class SEn extends S {
   String get tasbihLibre => 'Free';
 
   @override
-  String tasbihTours(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n rounds',
-      one: '1 round',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String tasbihCompter(int n) {
     return 'Count, $n';
   }
@@ -1182,7 +1171,7 @@ class SEn extends S {
 
   @override
   String get tasbihRemettreConfirmation =>
-      'Reset the counter? Today\'s count and the total are kept.';
+      'Go back to the start of the series with the counter at zero? Today\'s count and the total are kept.';
 
   @override
   String get tasbihAnnuler => 'Undo last';
@@ -1192,9 +1181,6 @@ class SEn extends S {
 
   @override
   String get tasbihTotal => 'Total';
-
-  @override
-  String get tasbihChoisirPhrase => 'Choose the phrase';
 
   @override
   String get tasbihPhraseLibre => 'No phrase (free)';
@@ -1213,4 +1199,48 @@ class SEn extends S {
 
   @override
   String get duaInvocations => 'Invocations';
+
+  @override
+  String get tasbihSon => 'Beep at goal';
+
+  @override
+  String get tasbihChoisirSerie => 'Choose the dhikr';
+
+  @override
+  String get tasbihChoisirSerieAide =>
+      'Tick one or more dhikr: they follow in this order.';
+
+  @override
+  String get tasbihValider => 'Confirm';
+
+  @override
+  String tasbihEtape(int n, int total) {
+    return '$n / $total';
+  }
+
+  @override
+  String get tasbihToucherSuivant => 'Tap the circle for the next dhikr';
+
+  @override
+  String get tasbihToucherRecommencer =>
+      'Series complete — tap the circle to start again';
+
+  @override
+  String tasbihSeriesTerminees(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n series complete',
+      one: '1 series complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasbihCompterSuivant(int n) {
+    return 'Goal reached, $n. Tap for the next dhikr';
+  }
+
+  @override
+  String get tasbihDefilerAide => 'Swipe up or down to change dhikr';
 }

@@ -2163,12 +2163,6 @@ abstract class S {
   /// **'Libre'**
   String get tasbihLibre;
 
-  /// No description provided for @tasbihTours.
-  ///
-  /// In fr, this message translates to:
-  /// **'{n, plural, =1{1 tour} other{{n} tours}}'**
-  String tasbihTours(int n);
-
   /// No description provided for @tasbihCompter.
   ///
   /// In fr, this message translates to:
@@ -2190,7 +2184,7 @@ abstract class S {
   /// No description provided for @tasbihRemettreConfirmation.
   ///
   /// In fr, this message translates to:
-  /// **'Remettre le compteur à zéro ? Les nombres d\'aujourd\'hui et le total sont conservés.'**
+  /// **'Revenir au début de la série, compteur à zéro ? Les nombres d\'aujourd\'hui et le total sont conservés.'**
   String get tasbihRemettreConfirmation;
 
   /// No description provided for @tasbihAnnuler.
@@ -2210,12 +2204,6 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Total'**
   String get tasbihTotal;
-
-  /// No description provided for @tasbihChoisirPhrase.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisir la phrase'**
-  String get tasbihChoisirPhrase;
 
   /// No description provided for @tasbihPhraseLibre.
   ///
@@ -2252,6 +2240,66 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Invocations'**
   String get duaInvocations;
+
+  /// No description provided for @tasbihSon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bip à l\'objectif'**
+  String get tasbihSon;
+
+  /// No description provided for @tasbihChoisirSerie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir les dhikr'**
+  String get tasbihChoisirSerie;
+
+  /// No description provided for @tasbihChoisirSerieAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coche un ou plusieurs dhikr : ils s\'enchaînent dans cet ordre.'**
+  String get tasbihChoisirSerieAide;
+
+  /// No description provided for @tasbihValider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get tasbihValider;
+
+  /// No description provided for @tasbihEtape.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} / {total}'**
+  String tasbihEtape(int n, int total);
+
+  /// No description provided for @tasbihToucherSuivant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche le cercle pour passer au dhikr suivant'**
+  String get tasbihToucherSuivant;
+
+  /// No description provided for @tasbihToucherRecommencer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Série terminée — touche le cercle pour recommencer'**
+  String get tasbihToucherRecommencer;
+
+  /// No description provided for @tasbihSeriesTerminees.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{1 série terminée} other{{n} séries terminées}}'**
+  String tasbihSeriesTerminees(int n);
+
+  /// No description provided for @tasbihCompterSuivant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif atteint, {n}. Toucher pour le dhikr suivant'**
+  String tasbihCompterSuivant(int n);
+
+  /// No description provided for @tasbihDefilerAide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fais glisser vers le haut ou le bas pour changer de dhikr'**
+  String get tasbihDefilerAide;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

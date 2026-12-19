@@ -45,6 +45,7 @@ void main() {
     expect(find.text('سُبْحَانَ اللَّهِ'), findsOneWidget);
     expect(find.text('Gloire à Allah'), findsOneWidget);
     expect(find.text('Objectif : 33'), findsOneWidget);
+    expect(find.text('1 / 3'), findsOneWidget);
 
     final bouton = find.bySemanticsLabel('Compter, 0');
     expect(bouton, findsOneWidget);
@@ -66,6 +67,22 @@ void main() {
     expect(find.bySemanticsLabel('Compter, 0'), findsOneWidget);
     // Le journal du jour est gardé.
     expect(find.text('2'), findsWidgets);
+
+    // 33 comptages : cercle doré, bip demandé, puis passage au dhikr suivant.
+    for (var i = 0; i < 33; i++) {
+      serviceTasbih.toucher();
+    }
+    await tester.pump();
+    final cercle = find.bySemanticsLabel(RegExp('^Objectif atteint, 33'));
+    expect(cercle, findsOneWidget);
+    expect(find.text('Touche le cercle pour passer au dhikr suivant'), findsOneWidget);
+    await tester.tap(cercle);
+    await attendre(tester);
+    expect(serviceTasbih.phraseId, 'alhamdulillah');
+    expect(find.bySemanticsLabel('Compter, 0'), findsOneWidget);
+    expect(find.text('2 / 3'), findsOneWidget);
+    await attendre(tester);
+    expect(find.text('Louange à Allah'), findsOneWidget);
 
     poignee.dispose();
     await tester.pumpWidget(const SizedBox.shrink());
