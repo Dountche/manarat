@@ -208,15 +208,13 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `tasbihObjectif` | Objectif : {n} | Goal: {n} | Objectif : {n} | repli |
 | `tasbihSansObjectif` | Sans objectif | No goal | Sans objectif | repli |
 | `tasbihLibre` | Libre | Free | Libre | repli |
-| `tasbihTours` | {n, plural, =1{1 tour} other{{n} tours}} | {n, plural, =1{1 round} other{{n} rounds}} | {n, plural, =1{1 tour} other{{n} tours}} | repli |
 | `tasbihCompter` | Compter, {n} | Count, {n} | Compter, {n} | repli |
 | `tasbihObjectifAtteint` | Objectif atteint : {n} | Goal reached: {n} | Objectif atteint : {n} | repli |
 | `tasbihRemettreAZero` | Remettre à zéro | Reset | Remettre à zéro | repli |
-| `tasbihRemettreConfirmation` | Remettre le compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés. | Reset the counter? Today's count and the total are kept. | Remettre le compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés. | repli |
+| `tasbihRemettreConfirmation` | Revenir au début de la série, compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés. | Go back to the start of the series with the counter at zero? Today's count and the total are kept. | Revenir au début de la série, compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés. | repli |
 | `tasbihAnnuler` | Annuler le dernier | Undo last | Annuler le dernier | repli |
 | `tasbihAujourdhui` | Aujourd'hui | Today | Aujourd'hui | repli |
 | `tasbihTotal` | Total | Total | Total | repli |
-| `tasbihChoisirPhrase` | Choisir la phrase | Choose the phrase | Choisir la phrase | repli |
 | `tasbihPhraseLibre` | Sans phrase (libre) | No phrase (free) | Sans phrase (libre) | repli |
 | `tasbihReglages` | Réglages du tasbih | Tasbih settings | Réglages du tasbih | repli |
 | `tasbihVibration` | Vibration | Vibration | Vibration | repli |
@@ -234,5 +232,14 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `abrevNord` | N | N | N | à vérifier (lettre latine) |
 | `abrevSud` | S | S | S | à vérifier (lettre latine) |
 | `abrevEst` | E | E | E | à vérifier (lettre latine) |
+| `tasbihSon` | Bip à l'objectif | Beep at goal | Bip à l'objectif | repli |
+| `tasbihChoisirSerie` | Choisir les dhikr | Choose the dhikr | Choisir les dhikr | repli |
+| `tasbihChoisirSerieAide` | Coche un ou plusieurs dhikr : ils s'enchaînent dans cet ordre. | Tick one or more dhikr: they follow in this order. | Coche un ou plusieurs dhikr : ils s'enchaînent dans cet ordre. | repli |
+| `tasbihValider` | Valider | Confirm | Valider | repli |
+| `tasbihToucherSuivant` | Touche le cercle pour passer au dhikr suivant | Tap the circle for the next dhikr | Touche le cercle pour passer au dhikr suivant | repli |
+| `tasbihToucherRecommencer` | Série terminée — touche le cercle pour recommencer | Series complete — tap the circle to start again | Série terminée — touche le cercle pour recommencer | repli |
+| `tasbihSeriesTerminees` | {n, plural, =1{1 série terminée} other{{n} séries terminées}} | {n, plural, =1{1 series complete} other{{n} series complete}} | {n, plural, =1{1 série terminée} other{{n} séries terminées}} | repli |
+| `tasbihCompterSuivant` | Objectif atteint, {n}. Toucher pour le dhikr suivant | Goal reached, {n}. Tap for the next dhikr | Objectif atteint, {n}. Toucher pour le dhikr suivant | repli |
+| `tasbihDefilerAide` | Fais glisser vers le haut ou le bas pour changer de dhikr | Swipe up or down to change dhikr | Fais glisser vers le haut ou le bas pour changer de dhikr | repli |
 
 Les formats sans mot (`{degrees}° {direction}`, `{fait} / {total}`, coordonnées, `{priere} · {heure}`) n'ont rien à traduire.

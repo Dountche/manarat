@@ -581,14 +581,6 @@
   },
   "tasbihSansObjectif": "Sans objectif",
   "tasbihLibre": "Libre",
-  "tasbihTours": "{n, plural, =1{1 tour} other{{n} tours}}",
-  "@tasbihTours": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "tasbihCompter": "Compter, {n}",
   "@tasbihCompter": {
     "placeholders": {
@@ -606,15 +598,48 @@
     }
   },
   "tasbihRemettreAZero": "Remettre à zéro",
-  "tasbihRemettreConfirmation": "Remettre le compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés.",
+  "tasbihRemettreConfirmation": "Revenir au début de la série, compteur à zéro ? Les nombres d'aujourd'hui et le total sont conservés.",
   "tasbihAnnuler": "Annuler le dernier",
   "tasbihAujourdhui": "Aujourd'hui",
   "tasbihTotal": "Total",
-  "tasbihChoisirPhrase": "Choisir la phrase",
   "tasbihPhraseLibre": "Sans phrase (libre)",
   "tasbihReglages": "Réglages du tasbih",
   "tasbihVibration": "Vibration",
   "tasbihEcranAllume": "Garder l'écran allumé",
   "duaTasbihDetail": "Compteur et objectif",
-  "duaInvocations": "Invocations"
+  "duaInvocations": "Invocations",
+  "tasbihSon": "Bip à l'objectif",
+  "tasbihChoisirSerie": "Choisir les dhikr",
+  "tasbihChoisirSerieAide": "Coche un ou plusieurs dhikr : ils s'enchaînent dans cet ordre.",
+  "tasbihValider": "Valider",
+  "tasbihEtape": "{n} / {total}",
+  "@tasbihEtape": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihToucherSuivant": "Touche le cercle pour passer au dhikr suivant",
+  "tasbihToucherRecommencer": "Série terminée — touche le cercle pour recommencer",
+  "tasbihSeriesTerminees": "{n, plural, =1{1 série terminée} other{{n} séries terminées}}",
+  "@tasbihSeriesTerminees": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihCompterSuivant": "Objectif atteint, {n}. Toucher pour le dhikr suivant",
+  "@tasbihCompterSuivant": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihDefilerAide": "Fais glisser vers le haut ou le bas pour changer de dhikr"
 }

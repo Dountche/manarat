@@ -39,8 +39,62 @@ List<PhraseTasbih> lirePhrasesTasbih(String json) {
 const phraseLibre = 'libre';
 const objectifsTasbih = [33, 99, 100];
 
-/// Compteur de tasbih : état en cours mémorisé dans les réglages, nombres
-/// du jour dans `journal_tasbih`. Les écritures sont groupées.
+/// Série proposée par défaut : les trois premières phrases, 33 fois chacune.
+const serieParDefaut = [
+  EtapeTasbih('subhanallah', 33),
+  EtapeTasbih('alhamdulillah', 33),
+  EtapeTasbih('allahu_akbar', 33),
+];
+
+/// Une étape de la série : une phrase et son objectif (null = libre).
+@immutable
+class EtapeTasbih {
+  const EtapeTasbih(this.phraseId, this.objectif);
+
+  final String phraseId;
+  final int? objectif;
+
+  EtapeTasbih avecObjectif(int? o) => EtapeTasbih(phraseId, o);
+
+  String encoder() => '$phraseId:${objectif ?? phraseLibre}';
+
+  static EtapeTasbih? decoder(String texte) {
+    final i = texte.lastIndexOf(':');
+    if (i <= 0) return null;
+    final o = texte.substring(i + 1);
+    return EtapeTasbih(
+      texte.substring(0, i),
+      o == phraseLibre ? null : int.tryParse(o),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is EtapeTasbih &&
+      other.phraseId == phraseId &&
+      other.objectif == objectif;
+
+  @override
+  int get hashCode => Object.hash(phraseId, objectif);
+}
+
+/// Ce qu'a produit un toucher sur le grand cercle.
+enum ToucherTasbih {
+  /// Un comptage de plus.
+  compte,
+
+  /// Le comptage vient d'atteindre l'objectif de l'étape.
+  objectifAtteint,
+
+  /// Le cercle était doré : passage à l'étape suivante, compteur à zéro.
+  etapeSuivante,
+
+  /// Fin de la dernière étape : la série recommence au début.
+  serieTerminee,
+}
+
+/// Compteur de tasbih en série : état en cours mémorisé dans les réglages,
+/// nombres du jour dans `journal_tasbih`. Les écritures sont groupées.
 class ServiceTasbih extends ChangeNotifier {
   ServiceTasbih(
     this._bd, {
@@ -53,9 +107,11 @@ class ServiceTasbih extends ChangeNotifier {
   final Duration delaiEcriture;
 
   int _compteur = 0;
-  int? _objectif = 33;
-  String _phraseId = 'subhanallah';
+  List<EtapeTasbih> _serie = serieParDefaut;
+  int _etape = 0;
+  int _seriesTerminees = 0;
   bool _vibration = true;
+  bool _son = true;
   bool _ecranAllume = false;
 
   /// Nombres déjà en base pour la phrase courante.
@@ -65,31 +121,35 @@ class ServiceTasbih extends ChangeNotifier {
   /// Écarts pas encore écrits, par (jour, phrase).
   final Map<(DateTime, String), int> _enAttente = {};
 
-  /// Jour de chaque comptage récent, pour annuler au bon jour.
+  /// Jour de chaque comptage récent de l'étape, pour annuler au bon jour.
   final List<DateTime> _joursRecents = [];
   Timer? _minuterie;
   Future<void> _file = Future.value();
 
   int get compteur => _compteur;
-  int? get objectif => _objectif;
-  String get phraseId => _phraseId;
+  List<EtapeTasbih> get serie => List.unmodifiable(_serie);
+  int get etape => _etape;
+  EtapeTasbih get etapeCourante => _serie[_etape];
+  int? get objectif => etapeCourante.objectif;
+  String get phraseId => etapeCourante.phraseId;
   bool get vibration => _vibration;
+  bool get son => _son;
   bool get ecranAllume => _ecranAllume;
 
-  /// Tours complets de l'objectif (0 en mode sans objectif).
-  int get tours => _objectif == null ? 0 : _compteur ~/ _objectif!;
+  /// Nombre de séries menées jusqu'au bout depuis la dernière remise à zéro.
+  int get seriesTerminees => _seriesTerminees;
 
-  /// Vrai juste après avoir atteint l'objectif (33, 66, 99…).
-  bool get objectifAtteint =>
-      _objectif != null && _compteur > 0 && _compteur % _objectif! == 0;
+  /// Vrai quand l'étape a atteint son objectif : le cercle est doré et le
+  /// prochain toucher passe à l'étape suivante.
+  bool get objectifAtteint => objectif != null && _compteur >= objectif!;
 
   int get aujourdhui =>
-      _aujourdhuiEnBase + (_enAttente[(_jour(_horloge()), _phraseId)] ?? 0);
+      _aujourdhuiEnBase + (_enAttente[(_jour(_horloge()), phraseId)] ?? 0);
 
   int get total {
     var attente = 0;
     for (final MapEntry(key: (_, phrase), value: n) in _enAttente.entries) {
-      if (phrase == _phraseId) attente += n;
+      if (phrase == phraseId) attente += n;
     }
     return _totalEnBase + attente;
   }
@@ -100,25 +160,62 @@ class ServiceTasbih extends ChangeNotifier {
     )..where((t) => t.cle.like('tasbih_%'))).get();
     final m = {for (final l in lignes) l.cle: l.valeur};
     _compteur = int.tryParse(m['tasbih_compteur'] ?? '') ?? 0;
-    final objectif = m['tasbih_objectif'];
-    _objectif = objectif == null ? 33 : int.tryParse(objectif);
-    _phraseId = m['tasbih_phrase'] ?? 'subhanallah';
+    final serie = [
+      for (final e in (m['tasbih_serie'] ?? '').split(','))
+        ?EtapeTasbih.decoder(e),
+    ];
+    if (serie.isNotEmpty) {
+      _serie = serie;
+      _etape = (int.tryParse(m['tasbih_etape'] ?? '') ?? 0).clamp(
+        0,
+        serie.length - 1,
+      );
+    } else {
+      // Ancien format (une phrase, un objectif) : on garde phrase, objectif
+      // et compteur en les plaçant dans la série par défaut.
+      final ancienne = m['tasbih_phrase'];
+      final o = m['tasbih_objectif'];
+      final objectifAncien = o == null ? 33 : int.tryParse(o);
+      _serie = [for (final e in serieParDefaut) e.avecObjectif(objectifAncien)];
+      _etape = 0;
+      if (ancienne != null) {
+        final i = _serie.indexWhere((e) => e.phraseId == ancienne);
+        if (i >= 0) {
+          _etape = i;
+        } else {
+          _serie = [EtapeTasbih(ancienne, objectifAncien)];
+        }
+      }
+    }
+    _seriesTerminees = int.tryParse(m['tasbih_series_terminees'] ?? '') ?? 0;
     _vibration = m['tasbih_vibration'] != 'false';
+    _son = m['tasbih_son'] != 'false';
     _ecranAllume = m['tasbih_ecran_allume'] == 'true';
     await _relireNombres();
     notifyListeners();
   }
 
-  /// Un comptage. Renvoie vrai si l'objectif vient d'être atteint.
-  bool compter() {
+  /// Un toucher sur le cercle : compte, ou passe à l'étape suivante si
+  /// l'objectif de l'étape est déjà atteint.
+  ToucherTasbih toucher() {
+    if (objectifAtteint) {
+      final derniere = _etape == _serie.length - 1;
+      if (derniere) _seriesTerminees++;
+      unawaited(_allerA(derniere ? 0 : _etape + 1));
+      return derniere
+          ? ToucherTasbih.serieTerminee
+          : ToucherTasbih.etapeSuivante;
+    }
     _compteur++;
     final jour = _jour(_horloge());
-    _ajouter(jour, _phraseId, 1);
+    _ajouter(jour, phraseId, 1);
     _joursRecents.add(jour);
     if (_joursRecents.length > 200) _joursRecents.removeAt(0);
     _planifier();
     notifyListeners();
-    return objectifAtteint;
+    return objectifAtteint
+        ? ToucherTasbih.objectifAtteint
+        : ToucherTasbih.compte;
   }
 
   /// Annule le dernier comptage (compteur et journal du jour concerné).
@@ -128,26 +225,36 @@ class ServiceTasbih extends ChangeNotifier {
     final jour = _joursRecents.isNotEmpty
         ? _joursRecents.removeLast()
         : _jour(_horloge());
-    final dejaCompte = _aujourdhuiEnBase + (_enAttente[(jour, _phraseId)] ?? 0);
+    final dejaCompte = _aujourdhuiEnBase + (_enAttente[(jour, phraseId)] ?? 0);
     if (jour != _jour(_horloge()) || dejaCompte > 0) {
-      _ajouter(jour, _phraseId, -1);
+      _ajouter(jour, phraseId, -1);
     }
     _planifier();
     notifyListeners();
   }
 
-  /// Remet le compteur à zéro ; le journal (aujourd'hui, total) est gardé.
+  /// Revient au début de la série, compteur à zéro ; le journal est gardé.
   void remettreAZero() {
     _compteur = 0;
+    _seriesTerminees = 0;
     _joursRecents.clear();
+    if (_etape != 0) {
+      unawaited(_allerA(0));
+      return;
+    }
     _planifier();
     notifyListeners();
   }
 
-  Future<void> choisirPhrase(String id) async {
-    if (id == _phraseId) return;
+  /// Saut manuel vers une étape (défilement des phrases) : compteur à zéro.
+  Future<void> allerA(int index) async {
+    if (index == _etape || index < 0 || index >= _serie.length) return;
+    await _allerA(index);
+  }
+
+  Future<void> _allerA(int index) async {
     await enregistrer();
-    _phraseId = id;
+    _etape = index;
     _compteur = 0;
     _joursRecents.clear();
     await _relireNombres();
@@ -155,14 +262,41 @@ class ServiceTasbih extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Nouvelle série (phrases dans l'ordre donné) ; chaque étape reprend
+  /// l'objectif de l'étape en cours.
+  Future<void> definirSerie(List<String> phrases) async {
+    if (phrases.isEmpty) return;
+    final nouvelle = [for (final p in phrases) EtapeTasbih(p, objectif)];
+    if (listEquals(nouvelle, _serie)) return;
+    await enregistrer();
+    _serie = nouvelle;
+    _seriesTerminees = 0;
+    _etape = 0;
+    _compteur = 0;
+    _joursRecents.clear();
+    await _relireNombres();
+    _planifier();
+    notifyListeners();
+  }
+
+  /// Objectif de l'étape en cours et de toutes les suivantes.
   void choisirObjectif(int? objectif) {
-    _objectif = objectif;
+    _serie = [
+      for (var i = 0; i < _serie.length; i++)
+        i < _etape ? _serie[i] : _serie[i].avecObjectif(objectif),
+    ];
     _planifier();
     notifyListeners();
   }
 
   void changerVibration(bool valeur) {
     _vibration = valeur;
+    _planifier();
+    notifyListeners();
+  }
+
+  void changerSon(bool valeur) {
+    _son = valeur;
     _planifier();
     notifyListeners();
   }
@@ -217,16 +351,18 @@ class ServiceTasbih extends ChangeNotifier {
                 target: [_bd.journalTasbih.date, _bd.journalTasbih.phraseId],
               ),
             );
-        if (phrase == _phraseId) {
+        if (phrase == phraseId) {
           _totalEnBase += n;
           if (jour == aujourdhui) _aujourdhuiEnBase += n;
         }
       }
       for (final (cle, valeur) in [
         ('tasbih_compteur', '$_compteur'),
-        ('tasbih_objectif', _objectif?.toString() ?? 'libre'),
-        ('tasbih_phrase', _phraseId),
+        ('tasbih_serie', _serie.map((e) => e.encoder()).join(',')),
+        ('tasbih_etape', '$_etape'),
+        ('tasbih_series_terminees', '$_seriesTerminees'),
         ('tasbih_vibration', '$_vibration'),
+        ('tasbih_son', '$_son'),
         ('tasbih_ecran_allume', '$_ecranAllume'),
       ]) {
         await _bd
@@ -247,13 +383,13 @@ class ServiceTasbih extends ChangeNotifier {
     final total =
         await (_bd.selectOnly(t)
               ..addColumns([somme])
-              ..where(t.phraseId.equals(_phraseId)))
+              ..where(t.phraseId.equals(phraseId)))
             .map((r) => r.read(somme) ?? 0)
             .getSingle();
     final jour =
         await (_bd.select(t)..where(
               (l) =>
-                  l.phraseId.equals(_phraseId) &
+                  l.phraseId.equals(phraseId) &
                   l.date.equals(_jour(_horloge())),
             ))
             .getSingleOrNull();

@@ -22,42 +22,95 @@ void main() {
   });
   tearDown(() => bd.close());
 
-  test('incrément, objectif atteint et tours', () async {
+  test('série par défaut : 3 phrases × 33, bip puis passage au suivant', () async {
     final s = await ouvrir();
-    expect(s.objectif, 33);
-    var atteint = false;
+    expect(s.serie, serieParDefaut);
+    expect(s.phraseId, 'subhanallah');
+    var r = ToucherTasbih.compte;
     for (var i = 0; i < 33; i++) {
-      atteint = s.compter();
+      r = s.toucher();
     }
-    expect(atteint, isTrue);
-    expect(s.compteur, 33);
-    expect(s.tours, 1);
-    expect(s.compter(), isFalse);
-    expect(s.compteur, 34);
-    for (var i = 0; i < 32; i++) {
-      s.compter();
-    }
+    expect(r, ToucherTasbih.objectifAtteint);
     expect(s.objectifAtteint, isTrue);
-    expect(s.tours, 2);
-    expect(s.aujourdhui, 66);
+    expect(s.compteur, 33);
+    // Le toucher suivant ne compte pas : il passe à la phrase suivante.
+    expect(s.toucher(), ToucherTasbih.etapeSuivante);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(s.etape, 1);
+    expect(s.phraseId, 'alhamdulillah');
+    expect(s.compteur, 0);
+    expect(s.objectifAtteint, isFalse);
+    for (var i = 0; i < 33; i++) {
+      s.toucher();
+    }
+    s.toucher();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    for (var i = 0; i < 33; i++) {
+      s.toucher();
+    }
+    expect(s.toucher(), ToucherTasbih.serieTerminee);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(s.etape, 0);
+    expect(s.seriesTerminees, 1);
+    await s.enregistrer();
+    final lignes = await bd.select(bd.journalTasbih).get();
+    expect({for (final l in lignes) l.phraseId: l.nombre}, {
+      'subhanallah': 33,
+      'alhamdulillah': 33,
+      'allahu_akbar': 33,
+    });
   });
 
-  test('sans objectif : pas de tours', () async {
+  test("objectif changé en cours de route : étape courante et suivantes", () async {
+    final s = await ouvrir();
+    for (var i = 0; i < 33; i++) {
+      s.toucher();
+    }
+    s.toucher();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    s.choisirObjectif(99);
+    expect(s.serie.map((e) => e.objectif), [33, 99, 99]);
+  });
+
+  test('libre : jamais doré ; défilement manuel', () async {
     final s = await ouvrir();
     s.choisirObjectif(null);
     for (var i = 0; i < 40; i++) {
-      s.compter();
+      expect(s.toucher(), ToucherTasbih.compte);
     }
-    expect(s.tours, 0);
     expect(s.objectifAtteint, isFalse);
+    await s.allerA(2);
+    expect(s.phraseId, 'allahu_akbar');
+    expect(s.compteur, 0);
+    await s.allerA(0);
+    expect(s.aujourdhui, 40);
+  });
+
+  test('nouvelle série choisie dans la feuille', () async {
+    final s = await ouvrir();
+    s.choisirObjectif(99);
+    await s.definirSerie(['istighfar', 'subhanallah']);
+    expect(s.serie, const [EtapeTasbih('istighfar', 99), EtapeTasbih('subhanallah', 99)]);
+    expect(s.etape, 0);
+  });
+
+  test("ancien format (une phrase) : compteur et objectif gardés", () async {
+    for (final (c, v) in [('tasbih_compteur', '12'), ('tasbih_objectif', '99'), ('tasbih_phrase', 'alhamdulillah')]) {
+      await bd.into(bd.reglages).insert(ReglagesCompanion.insert(cle: c, valeur: v));
+    }
+    final s = await ouvrir();
+    expect(s.compteur, 12);
+    expect(s.phraseId, 'alhamdulillah');
+    expect(s.etape, 1);
+    expect(s.serie.map((e) => e.objectif), [99, 99, 99]);
   });
 
   test('annulation et remise à zéro', () async {
     final s = await ouvrir();
     s
-      ..compter()
-      ..compter()
-      ..compter()
+      ..toucher()
+      ..toucher()
+      ..toucher()
       ..annuler();
     expect(s.compteur, 2);
     expect(s.aujourdhui, 2);
@@ -73,24 +126,32 @@ void main() {
     final s = await ouvrir();
     s.choisirObjectif(99);
     for (var i = 0; i < 17; i++) {
-      s.compter();
+      s.toucher();
+    }
+    await s.allerA(1);
+    for (var i = 0; i < 17; i++) {
+      s.toucher();
     }
     s.changerVibration(false);
+    s.changerSon(false);
     await s.enregistrer();
     s.dispose();
 
     final relu = await ouvrir();
     expect(relu.compteur, 17);
+    expect(relu.etape, 1);
     expect(relu.objectif, 99);
     expect(relu.vibration, isFalse);
+    expect(relu.son, isFalse);
     expect(relu.aujourdhui, 17);
     expect(relu.total, 17);
   });
 
   test('écritures groupées : une ligne par jour et par phrase', () async {
     final s = await ouvrir();
+    s.choisirObjectif(null);
     for (var i = 0; i < 50; i++) {
-      s.compter();
+      s.toucher();
     }
     await Future<void>.delayed(const Duration(milliseconds: 50));
     final lignes = await bd.select(bd.journalTasbih).get();
@@ -100,18 +161,19 @@ void main() {
 
   test('changement de jour et agrégation journalière', () async {
     final s = await ouvrir();
+    s.choisirObjectif(null);
     for (var i = 0; i < 10; i++) {
-      s.compter();
+      s.toucher();
     }
     maintenant = DateTime(2026, 12, 19, 0, 5);
     for (var i = 0; i < 4; i++) {
-      s.compter();
+      s.toucher();
     }
     expect(s.aujourdhui, 4);
     expect(s.total, 14);
-    await s.choisirPhrase('alhamdulillah');
+    await s.allerA(1);
     for (var i = 0; i < 6; i++) {
-      s.compter();
+      s.toucher();
     }
     final parJour = await s.totauxParJour(DateTime(2026, 12, 18), DateTime(2026, 12, 20));
     expect(parJour, {DateTime(2026, 12, 18): 10, DateTime(2026, 12, 19): 10});
@@ -120,8 +182,8 @@ void main() {
   test('annuler après minuit retire le comptage du bon jour', () async {
     final s = await ouvrir();
     s
-      ..compter()
-      ..compter();
+      ..toucher()
+      ..toucher();
     maintenant = DateTime(2026, 12, 19, 0, 1);
     s.annuler();
     await s.enregistrer();
