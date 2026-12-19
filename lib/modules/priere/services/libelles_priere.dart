@@ -28,6 +28,16 @@ String abreviationPriere(S s, String cle) => switch (cle) {
       _ => cle,
     };
 
+/// Suivi : on note la prière accomplie, pas le temps. Le temps de l'aube
+/// s'appelle Fajr, la prière obligatoire qu'on y fait Soubh ; « Fajr » peut
+/// aussi désigner les deux rakʿa qui la précèdent. Les autres noms désignent
+/// à la fois le temps et la prière : inchangés.
+String nomPriereSuivi(S s, String cle) =>
+    cle == 'fajr' ? s.priereSoubh : nomPriere(s, cle);
+
+String abreviationPriereSuivi(S s, String cle) =>
+    cle == 'fajr' ? s.priereAbrevSoubh : abreviationPriere(s, cle);
+
 String nomMethode(S s, MethodeCalcul methode) => switch (methode) {
       MethodeCalcul.ligueIslamiqueMondiale => s.methodeLigueIslamique,
       MethodeCalcul.egypte => s.methodeEgypte,

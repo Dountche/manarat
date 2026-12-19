@@ -2300,6 +2300,18 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Fais glisser vers le haut ou le bas pour changer de dhikr'**
   String get tasbihDefilerAide;
+
+  /// No description provided for @priereSoubh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soubh'**
+  String get priereSoubh;
+
+  /// No description provided for @priereAbrevSoubh.
+  ///
+  /// In fr, this message translates to:
+  /// **'S'**
+  String get priereAbrevSoubh;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

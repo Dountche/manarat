@@ -55,7 +55,7 @@ class WidgetSuivi : AppWidgetProvider() {
                 for (i in colonnes.indices) {
                     val p = prieres!!.getJSONObject(i)
                     val faite = p.optBoolean("faite")
-                    vue.setTextViewText(noms[i], p.optString("abrev"))
+                    vue.setTextViewText(noms[i], p.optString("abrevSuivi", p.optString("abrev")))
                     vue.setTextViewText(pastilles[i], if (faite) "✓" else "")
                     vue.setInt(pastilles[i], "setBackgroundResource",
                         if (faite) R.drawable.widget_pastille_faite else R.drawable.widget_pastille_vide)

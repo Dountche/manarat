@@ -88,12 +88,14 @@ Map<String, Object?> construireDonneesWidgets({
                   'cle': p.cle,
                   'nom': nomPriere(s, p.cle),
                   'abrev': abreviationPriere(s, p.cle),
+                  // Widget de suivi : nom de la prière accomplie (Soubh).
+                  'abrevSuivi': abreviationPriereSuivi(s, p.cle),
                   'heure': formaterHeure(p.heure),
                   'instant': p.heure.millisecondsSinceEpoch,
                   'faite': j.prieresFaites[p.cle] ?? false,
                   'description': (j.prieresFaites[p.cle] ?? false)
-                      ? s.widgetPriereFaite(nomPriere(s, p.cle))
-                      : s.widgetPriereNonFaite(nomPriere(s, p.cle)),
+                      ? s.widgetPriereFaite(nomPriereSuivi(s, p.cle))
+                      : s.widgetPriereNonFaite(nomPriereSuivi(s, p.cle)),
                 },
             ],
             'jeune': j.jeune == null ? null : typeJeune(j.jeune!),

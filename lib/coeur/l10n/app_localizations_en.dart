@@ -1243,4 +1243,10 @@ class SEn extends S {
 
   @override
   String get tasbihDefilerAide => 'Swipe up or down to change dhikr';
+
+  @override
+  String get priereSoubh => 'Subh';
+
+  @override
+  String get priereAbrevSoubh => 'S';
 }

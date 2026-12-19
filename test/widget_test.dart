@@ -129,10 +129,12 @@ void main() {
         .first;
     await tester.scrollUntilVisible(find.textContaining('— Horaires de prière'), 200,
         scrollable: listeSuivi);
-    // F, A, I : boutons de prière ; D et M existent aussi comme jours de la semaine.
-    for (final lettre in ['F', 'A', 'I']) {
+    // A, I : boutons de prière ; S, D et M existent aussi comme jours de la semaine.
+    for (final lettre in ['A', 'I']) {
       expect(find.text(lettre), findsOneWidget);
     }
+    // Le suivi note la prière Soubh, pas le temps Fajr.
+    expect(find.text('F'), findsNothing);
     await tester.scrollUntilVisible(find.text('Appuyer pour marquer le jeûne'), 200,
         scrollable: listeSuivi);
     expect(find.text('Appuyer pour marquer le jeûne'), findsOneWidget);

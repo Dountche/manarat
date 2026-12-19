@@ -558,5 +558,7 @@
   "tasbihToucherRecommencer": "Série terminée — touche le cercle pour recommencer",
   "tasbihSeriesTerminees": "{n, plural, =1{1 série terminée} other{{n} séries terminées}}",
   "tasbihCompterSuivant": "Objectif atteint, {n}. Toucher pour le dhikr suivant",
-  "tasbihDefilerAide": "Fais glisser vers le haut ou le bas pour changer de dhikr"
+  "tasbihDefilerAide": "Fais glisser vers le haut ou le bas pour changer de dhikr",
+  "priereSoubh": "Soubh",
+  "priereAbrevSoubh": "S"
 }
