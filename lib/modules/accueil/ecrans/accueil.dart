@@ -140,12 +140,12 @@ class _GrilleRaccourcis extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final raccourcis = [
-      (Icones.mushaf, s.navCoran, null),
+      (Icones.mushaf, s.navCoran, () => context.go('/coran')),
       (Icones.tasbih, s.duaTasbih, () => context.go('/dua/tasbih')),
       (Icones.qibla, s.priereQibla, () => context.push('/qibla')),
       (Icones.dua, s.navDua, () => context.go('/dua')),
-      (Icones.courses, s.apprendreCours, null),
-      (Icones.discover, s.apprendreDecouvrir, null),
+      (Icones.courses, s.apprendreCours, () => context.go('/apprendre')),
+      (Icones.discover, s.apprendreDecouvrir, () => context.go('/apprendre')),
     ];
 
     // Rangées de 3 dont la hauteur suit le texte : carrées à taille normale,
