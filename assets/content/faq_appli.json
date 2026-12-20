@@ -1,0 +1,87 @@
+{
+  "note": "Questions sur l'utilisation de l'appli seulement : aucun contenu religieux ici (la FAQ « L'islam en 10 minutes » de l'Espace découverte viendra avec un contenu relu).",
+  "fr": [
+    {
+      "q": "Mes données sont-elles envoyées quelque part ?",
+      "r": "Non. Ton suivi, tes compteurs de tasbih, ta ville et tes réglages restent sur ce téléphone. Il n'y a ni compte, ni publicité, ni statistiques d'utilisation."
+    },
+    {
+      "q": "Comment les horaires de prière sont-ils calculés ?",
+      "r": "Sur le téléphone, à partir de ta position et de la méthode de calcul choisie. Tu peux changer la méthode et ajuster chaque prière de quelques minutes dans Prière → Réglages adhan."
+    },
+    {
+      "q": "L'adhan ne sonne pas ou arrive en retard. Que faire ?",
+      "r": "Sur certains téléphones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), l'économie d'énergie bloque les notifications programmées. Ouvre Prière → Réglages adhan → Fiabilité des notifications et suis les conseils : démarrage automatique, batterie sans restriction, appli verrouillée dans les applis récentes."
+    },
+    {
+      "q": "Pourquoi la date hégirienne diffère-t-elle parfois d'un jour ?",
+      "r": "Elle est calculée, alors que le début du mois dépend de l'observation locale de la lune. Dans Paramètres, tu peux décaler le début du Ramadan et choisir si la date change à minuit ou au Maghrib."
+    },
+    {
+      "q": "Comment noter mes prières et mes jeûnes ?",
+      "r": "Dans Prière → Suivi : touche les ronds des prières du jour, et une date du calendrier pour le jeûne. Une prière ne peut être cochée qu'une fois son heure arrivée. Le widget « Calendrier et suivi » permet de le faire sans ouvrir l'appli."
+    },
+    {
+      "q": "Comment fonctionne le tasbih ?",
+      "r": "Choisis un ou plusieurs dhikr : ils s'enchaînent dans l'ordre. À l'objectif, le cercle devient doré avec une vibration et un bip ; touche-le pour passer au suivant. Fais glisser la phrase pour sauter un dhikr ou revenir en arrière. Ton avancée est gardée même si tu fermes l'appli."
+    },
+    {
+      "q": "Comment garder mes données si je change de téléphone ?",
+      "r": "Mon profil → Exporter mes données crée un fichier que tu peux enregistrer ou envoyer. La reprise de ce fichier dans l'appli n'est pas encore disponible."
+    },
+    {
+      "q": "Comment ajouter les widgets ?",
+      "r": "Appui long sur l'écran d'accueil → Widgets → Manārat, puis choisis « Horaires de prière » ou « Calendrier et suivi ». Un appui long sur un widget posé permet de changer sa taille."
+    },
+    {
+      "q": "L'appli est-elle gratuite ?",
+      "r": "Oui : gratuite, sans publicité, et son code est ouvert (open source)."
+    },
+    {
+      "q": "Où sont le Coran, les invocations et les cours ?",
+      "r": "Ils arrivent dans les prochaines versions. Les éléments marqués « Bientôt » montrent ce qui reste à venir."
+    }
+  ],
+  "en": [
+    {
+      "q": "Is my data sent anywhere?",
+      "r": "No. Your tracking, tasbih counts, city and settings stay on this phone. There is no account, no advertising and no usage statistics."
+    },
+    {
+      "q": "How are prayer times calculated?",
+      "r": "On the phone, from your location and the chosen calculation method. You can change the method and adjust each prayer by a few minutes in Prayer → Adhan settings."
+    },
+    {
+      "q": "The adhan does not ring or comes late. What can I do?",
+      "r": "On some phones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), battery saving blocks scheduled notifications. Open Prayer → Adhan settings → Notification reliability and follow the tips: autostart, unrestricted battery, app locked in recent apps."
+    },
+    {
+      "q": "Why is the Hijri date sometimes one day off?",
+      "r": "It is calculated, while the start of the month depends on local moon sighting. In Settings, you can shift the start of Ramadan and choose whether the date changes at midnight or at Maghrib."
+    },
+    {
+      "q": "How do I record my prayers and fasts?",
+      "r": "In Prayer → Tracking: tap the circles of today's prayers, and a calendar date for fasting. A prayer can only be ticked once its time has come. The “Calendar and tracking” widget lets you do it without opening the app."
+    },
+    {
+      "q": "How does the tasbih work?",
+      "r": "Choose one or more dhikr: they follow one another in order. At the goal, the circle turns gold with a vibration and a beep; tap it to move to the next one. Swipe the phrase to skip a dhikr or go back. Your progress is kept even if you close the app."
+    },
+    {
+      "q": "How do I keep my data when I change phones?",
+      "r": "My profile → Export my data creates a file you can save or send. Importing this file back into the app is not available yet."
+    },
+    {
+      "q": "How do I add the widgets?",
+      "r": "Long-press the home screen → Widgets → Manārat, then choose “Prayer times” or “Calendar and tracking”. Long-press a placed widget to resize it."
+    },
+    {
+      "q": "Is the app free?",
+      "r": "Yes: free, without advertising, and its code is open source."
+    },
+    {
+      "q": "Where are the Quran, invocations and courses?",
+      "r": "They are coming in the next versions. Items marked “Soon” show what is still to come."
+    }
+  ]
+}

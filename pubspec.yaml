@@ -44,6 +44,7 @@ flutter:
     - assets/logo/
     - assets/fonts/licences/
     - assets/content/tasbih.json
+    - assets/content/faq_appli.json
     - docs/confidentialite.fr.md
     - docs/confidentialite.en.md
 

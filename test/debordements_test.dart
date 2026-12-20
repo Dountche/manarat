@@ -22,6 +22,7 @@ void main() {
     '/profil/reglages/telechargements',
     '/dua',
     '/dua/tasbih',
+    '/profil/faq',
     '/profil/reglages/a-propos',
     '/profil/reglages/a-propos/credits',
     '/profil/reglages/a-propos/confidentialite',

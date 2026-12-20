@@ -564,5 +564,6 @@
   "profilNiveauArabe": "Niveau d'arabe",
   "profilBadges": "Badges",
   "profilFavoris": "Favoris",
-  "suiviBarreJour": "{jour} : {fait} prières sur 5"
+  "suiviBarreJour": "{jour} : {fait} prières sur 5",
+  "profilFaq": "Questions fréquentes"
 }

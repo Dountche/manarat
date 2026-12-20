@@ -2336,6 +2336,12 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'{jour} : {fait} prières sur 5'**
   String suiviBarreJour(String jour, int fait);
+
+  /// No description provided for @profilFaq.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions fréquentes'**
+  String get profilFaq;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {
