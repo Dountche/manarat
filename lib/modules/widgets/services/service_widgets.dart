@@ -101,6 +101,7 @@ Map<String, Object?> construireDonneesWidgets({
       'prieres': s.widgetPrieres,
       'jeune': s.widgetJeune,
       'pasDeJeune': s.widgetPasDeJeune,
+      'fermer': s.fermer,
     },
     'jeune': {
       'question': s.jeuneQuestion,

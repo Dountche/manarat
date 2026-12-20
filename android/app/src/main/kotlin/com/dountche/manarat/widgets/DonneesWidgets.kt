@@ -25,6 +25,10 @@ object DonneesWidgets {
     private const val CLE_ACTIONS = "actions"
     const val ACTION_MAJ = "com.dountche.manarat.MAJ_WIDGETS"
     const val ACTION_PRIERE = "com.dountche.manarat.WIDGET_PRIERE"
+    const val ACTION_SELECTION = "com.dountche.manarat.WIDGET_SELECTION"
+    const val ACTION_JEUNE = "com.dountche.manarat.WIDGET_JEUNE"
+    const val ACTION_FERMER = "com.dountche.manarat.WIDGET_FERMER"
+    private const val CLE_SELECTION = "selection"
     const val EXTRA_ROUTE = "route"
     const val EXTRA_DATE = "date"
     const val EXTRA_CLE = "cle"
@@ -78,6 +82,24 @@ object DonneesWidgets {
             editeur.apply()
         }
         mettreAJourTous(contexte)
+    }
+
+    /** Date dont le panneau du jeûne est ouvert dans le widget, ou null. */
+    fun selection(contexte: Context): String? =
+        preferences(contexte).getString(CLE_SELECTION, null)
+
+    fun choisirSelection(contexte: Context, date: String?) {
+        preferences(contexte).edit().putString(CLE_SELECTION, date).apply()
+        mettreAJourTous(contexte)
+    }
+
+    /** Jeûne choisi dans le panneau : noté, puis le panneau se referme. */
+    fun noterJeune(contexte: Context, date: String, valeur: String?) {
+        preferences(contexte).edit().remove(CLE_SELECTION).apply()
+        ajouterAction(
+            contexte,
+            JSONObject().put("type", "jeune").put("date", date).put("valeur", valeur ?: JSONObject.NULL),
+        )
     }
 
     /** Renvoie les actions en attente et vide la file (lu par l'appli). */
@@ -192,20 +214,20 @@ object DonneesWidgets {
         )
     }
 
+    /** Hauteur réelle du widget en portrait (dp), 0 si le lanceur ne la donne pas. */
+    fun hauteurDp(gestionnaire: AppWidgetManager, id: Int): Int =
+        gestionnaire.getAppWidgetOptions(id)?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) ?: 0
+
     private fun ids(contexte: Context, classe: Class<*>): IntArray =
         AppWidgetManager.getInstance(contexte).getAppWidgetIds(ComponentName(contexte, classe))
 
     fun mettreAJourTous(contexte: Context) {
         val gestionnaire = AppWidgetManager.getInstance(contexte)
-        val horaires = ids(contexte, WidgetHoraires::class.java)
-        if (horaires.isNotEmpty()) {
-            val vue = WidgetHoraires.construire(contexte)
-            horaires.forEach { gestionnaire.updateAppWidget(it, vue) }
+        ids(contexte, WidgetHoraires::class.java).forEach {
+            gestionnaire.updateAppWidget(it, WidgetHoraires.construire(contexte, hauteurDp(gestionnaire, it)))
         }
-        val suivi = ids(contexte, WidgetSuivi::class.java)
-        if (suivi.isNotEmpty()) {
-            val vue = WidgetSuivi.construire(contexte)
-            suivi.forEach { gestionnaire.updateAppWidget(it, vue) }
+        ids(contexte, WidgetSuivi::class.java).forEach {
+            gestionnaire.updateAppWidget(it, WidgetSuivi.construire(contexte, hauteurDp(gestionnaire, it)))
         }
         planifier(contexte)
     }
