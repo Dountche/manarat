@@ -68,7 +68,7 @@ class WidgetSuivi : AppWidgetProvider() {
             vue.setViewVisibility(R.id.w_ligne_jeune,
                 if (hauteurDp in 1 until HAUTEUR_LIGNE_JEUNE_DP) View.GONE else View.VISIBLE)
             val ouvrir = DonneesWidgets.ouvrir(contexte, "/profil/suivi", 2)
-            vue.setOnClickPendingIntent(R.id.w_entete, ouvrir)
+            vue.setOnClickPendingIntent(R.id.w_entete_textes, ouvrir)
             vue.setOnClickPendingIntent(R.id.w_message, ouvrir)
             val donnees = DonneesWidgets.lire(contexte)
                 ?: return message(vue, contexte.getString(R.string.widget_ouvrir))
@@ -90,10 +90,38 @@ class WidgetSuivi : AppWidgetProvider() {
             vue.setTextViewText(R.id.w_gregorien, jour.optString("gregorien"))
 
             prieres(contexte, vue, jour, date, maintenant)
+
+            // Mois affiché : celui d'aujourd'hui décalé par les flèches, borné
+            // aux mois envoyés par l'appli.
+            val calendriers = donnees.optJSONArray("calendriers")
+            val nombreMois = calendriers?.length() ?: 0
+            val indiceAujourdhui = DonneesWidgets.indiceCalendrier(donnees, date)
+            val indiceAffiche = if (indiceAujourdhui < 0) {
+                -1
+            } else {
+                (indiceAujourdhui + DonneesWidgets.decalageMois(contexte, date)).coerceIn(0, nombreMois - 1)
+            }
+            val calendrier = if (indiceAffiche < 0) null else calendriers!!.getJSONObject(indiceAffiche)
+            fleches(contexte, vue, donnees.optBoolean("rtl"), indiceAffiche, nombreMois, indiceAffiche - indiceAujourdhui)
+
             val selection = DonneesWidgets.selection(contexte)
-            val calendrier = DonneesWidgets.calendrierDuJour(donnees, date)
+            val caseChoisie = selection?.let { DonneesWidgets.caseDuJour(donnees, it) }
+            // En-tête : la date touchée, sinon le mois parcouru, sinon aujourd'hui.
+            when {
+                caseChoisie != null -> {
+                    val mois = DonneesWidgets.calendrierDuJour(donnees, selection)
+                    vue.setTextViewText(R.id.w_hijri, caseChoisie.optString("hijri"))
+                    vue.setTextViewText(R.id.w_gregorien, caseChoisie.optString("gregorien"))
+                    moisArabe(vue, mois)
+                }
+                calendrier != null && indiceAffiche != indiceAujourdhui -> {
+                    vue.setTextViewText(R.id.w_hijri, calendrier.optString("titre"))
+                    vue.setTextViewText(R.id.w_gregorien, calendrier.optString("periode"))
+                    moisArabe(vue, calendrier)
+                }
+            }
             calendrier(contexte, vue, calendrier, selection)
-            panneau(contexte, vue, donnees, selection?.let { DonneesWidgets.caseDuJour(donnees, it) })
+            panneau(contexte, vue, donnees, caseChoisie)
 
             vue.setTextViewText(R.id.w_jeune_titre, DonneesWidgets.libelle(donnees, "jeune"))
             vue.setTextViewText(
@@ -135,6 +163,40 @@ class WidgetSuivi : AppWidgetProvider() {
                     null
                 }
                 vue.setOnClickPendingIntent(colonnes[i], intention)
+            }
+        }
+
+        private fun moisArabe(vue: RemoteViews, mois: JSONObject?) {
+            val arabe = if (mois == null || mois.isNull("arabe")) null else mois.optString("arabe")
+            vue.setViewVisibility(R.id.w_mois_arabe, if (arabe == null) View.GONE else View.VISIBLE)
+            vue.setTextViewText(R.id.w_mois_arabe, arabe ?: "")
+        }
+
+        /** ‹ › : mois précédent / suivant ; une flèche s'efface au bout des mois envoyés. */
+        private fun fleches(
+            contexte: Context,
+            vue: RemoteViews,
+            rtl: Boolean,
+            indice: Int,
+            nombre: Int,
+            decalage: Int,
+        ) {
+            vue.setTextViewText(R.id.w_mois_prec, if (rtl) "›" else "‹")
+            vue.setTextViewText(R.id.w_mois_suiv, if (rtl) "‹" else "›")
+            for ((id, delta, possible) in listOf(
+                Triple(R.id.w_mois_prec, -1, indice > 0),
+                Triple(R.id.w_mois_suiv, 1, indice in 0 until nombre - 1),
+            )) {
+                // Flèche éteinte au bout : couleur du contour (setAlpha n'existe pas en RemoteViews).
+                vue.setTextColor(id, contexte.getColor(if (possible) R.color.widget_encre else R.color.widget_contour))
+                vue.setOnClickPendingIntent(id, if (possible) {
+                    diffuser(contexte, if (delta < 0) 320 else 321, DonneesWidgets.ACTION_MOIS,
+                        "manarat://widget/mois/$delta/$decalage") {
+                        putExtra(DonneesWidgets.EXTRA_DELTA, delta)
+                    }
+                } else {
+                    null
+                })
             }
         }
 
@@ -243,15 +305,13 @@ class WidgetSuivi : AppWidgetProvider() {
                 }
                 vue.setInt(cases[i], "setBackgroundResource", fond)
                 vue.setContentDescription(cases[i], c.optString("description"))
-                // Jeûne : jamais pour un jour à venir (comme dans l'appli).
                 val date = c.optString("date")
-                val intention = if (futur) {
-                    null
-                } else {
+                // Toute date se touche (correspondance hégirien / grégorien
+                // dans l'en-tête) ; le panneau du jeûne, lui, jamais pour l'avenir.
+                val intention =
                     diffuser(contexte, 100 + i, DonneesWidgets.ACTION_SELECTION, "manarat://widget/jour/$date") {
                         putExtra(DonneesWidgets.EXTRA_DATE, date)
                     }
-                }
                 vue.setOnClickPendingIntent(cases[i], intention)
             }
         }

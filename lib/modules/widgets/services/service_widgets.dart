@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/modules/priere/services/calcul_priere.dart';
@@ -168,8 +169,13 @@ Map<String, Object?> _calendrierJson(
   String Function(String) typeJeune,
 ) {
   final premier = c.jours.first;
+  final formatJour = DateFormat('d MMM', s.localeName);
   return {
     'titre': '${nomMoisHegirien(s, c.mois)} ${c.annee}',
+    'arabe': s.localeName == 'ar' ? null : nomMoisHegirienArabe(c.mois),
+    // Comme l'en-tête du calendrier de l'appli : « 10 déc. – 8 janv. 2027 ».
+    'periode':
+        '${formatJour.format(premier)} – ${formatJour.format(c.jours.last)} ${c.jours.last.year}',
     'entetes': c.entetes,
     // Cases vides avant le 1er du mois.
     'debut': (premier.weekday % 7 - c.premierJourSemaine + 7) % 7,
@@ -182,6 +188,9 @@ Map<String, Object?> _calendrierJson(
           return {
             'numero': i + 1,
             'date': _dateIso(jour),
+            // En-tête du widget quand cette date est touchée.
+            'hijri': '${i + 1} ${nomMoisHegirien(s, c.mois)} ${c.annee}',
+            'gregorien': formaterDateGregorienne(s, jour),
             'prieres': fait,
             'jeune': jeune,
             'futur': jour.isAfter(c.aujourdhui),
@@ -323,12 +332,17 @@ class ServiceWidgets {
     ];
     final hijri = HijriCalendar.fromDate(aujourdhui);
     final calendriers = <CalendrierWidget>[];
+    // Trois mois avant, le mois en cours, trois après : le widget navigue
+    // seul entre eux (flèches), et passe au mois suivant sans l'appli.
     for (final (annee, mois) in [
-      (hijri.hYear, hijri.hMonth),
-      hijri.hMonth == 12
-          ? (hijri.hYear + 1, 1)
-          : (hijri.hYear, hijri.hMonth + 1),
+      for (var d = -3; d <= 3; d++)
+        () {
+          final rang = hijri.hYear * 12 + hijri.hMonth - 1 + d;
+          return (rang ~/ 12, rang % 12 + 1);
+        }(),
     ]) {
+      // Tables Umm al-Qura du paquet hijri : 1356 → 1500.
+      if (annee < 1357 || annee > 1499) continue;
       final outil = HijriCalendar();
       final joursMois = [
         for (var n = 1; n <= outil.getDaysInMonth(annee, mois); n++)
