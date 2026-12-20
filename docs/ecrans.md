@@ -24,7 +24,7 @@
 | 15d | Licences et crédits | `/profil/reglages/a-propos/credits` | `lib/modules/a_propos/ecrans/credits.dart` | ✅ Polices, icônes, paquets + licences Flutter |
 | 15e | Confidentialité | `/profil/reglages/a-propos/confidentialite` | `lib/modules/a_propos/ecrans/confidentialite.dart` | 🟡 Texte en BROUILLON (fr/en) |
 | 15f | Signaler un problème | `/profil/reglages/a-propos/signaler` | `lib/modules/a_propos/ecrans/signaler.dart` | ✅ E-mail prérempli (adresse à fournir) |
-| W | Widgets Android | — | `android/app/src/main/kotlin/.../Widget*.kt` | ✅ Horaires de prière ; Calendrier et suivi : prières cochées et jeûne noté depuis le widget (sans ouvrir l'appli), calendrier hégirien coloré |
+| W | Widgets Android | — | `android/app/src/main/kotlin/.../Widget*.kt` | ✅ Horaires de prière ; Calendrier et suivi : prières cochées et jeûne noté depuis le widget (panneau en bas du widget, sans ouvrir l'appli), calendrier hégirien coloré ; Horaires compact sur une rangée |
 | 16 | Aperçu thème (debug) | `/apercu-theme` | `lib/coeur/theme/apercu_theme.dart` | ✅ Debug |
 | 17–34 | Sourate, Lecteur, Tafsir, Recherche, Favoris, Invocations… | — | — | ⬜ À venir |
 
