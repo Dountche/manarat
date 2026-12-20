@@ -11,6 +11,33 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    /**
+     * Bip du tasbih : un seul générateur gardé ouvert (en recréer un à chaque
+     * objectif échoue par moments sur certains téléphones). Flux « médias » :
+     * suit le volume des médias, pas le mode silencieux des notifications.
+     */
+    private var tonalite: ToneGenerator? = null
+
+    private fun bip() {
+        for (essai in 0..1) {
+            try {
+                val t = tonalite ?: ToneGenerator(AudioManager.STREAM_MUSIC, 90).also { tonalite = it }
+                t.stopTone()
+                if (t.startTone(ToneGenerator.TONE_PROP_BEEP, 180)) return
+            } catch (_: RuntimeException) {
+                // Générateur indisponible : on en recrée un une fois.
+            }
+            tonalite?.release()
+            tonalite = null
+        }
+    }
+
+    override fun onDestroy() {
+        tonalite?.release()
+        tonalite = null
+        super.onDestroy()
+    }
+
     private var canalWidgets: MethodChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -19,14 +46,7 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "manarat/ecran")
             .setMethodCallHandler { appel, resultat ->
                 if (appel.method == "bip") {
-                    // Bip court synthétisé : aucun fichier audio embarqué.
-                    try {
-                        val tonalite = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80)
-                        tonalite.startTone(ToneGenerator.TONE_PROP_BEEP, 150)
-                        android.os.Handler(mainLooper).postDelayed({ tonalite.release() }, 400)
-                    } catch (_: RuntimeException) {
-                        // Pas de son disponible : la vibration suffit.
-                    }
+                    bip()
                     resultat.success(null)
                     return@setMethodCallHandler
                 }

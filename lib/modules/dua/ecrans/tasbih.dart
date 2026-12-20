@@ -108,19 +108,28 @@ class _EcranTasbihState extends State<EcranTasbih> with WidgetsBindingObserver {
     final t = serviceTasbih;
     final r = t.toucher();
     if (r == ToucherTasbih.objectifAtteint) {
-      if (t.vibration) unawaited(HapticFeedback.heavyImpact());
-      if (t.son) unawaited(_bip());
-      // Une annonce à l'objectif seulement, jamais à chaque comptage.
-      unawaited(
-        SemanticsService.sendAnnouncement(
-          View.of(context),
-          s.tasbihObjectifAtteint(t.compteur),
-          Directionality.of(context),
-        ),
-      );
+      _signalerObjectif(s);
     } else if (t.vibration) {
       unawaited(HapticFeedback.selectionClick());
     }
+  }
+
+  /// Cercle doré : vibration forte, bip, annonce (jamais à chaque comptage).
+  void _signalerObjectif(S s) {
+    final t = serviceTasbih;
+    if (t.vibration) unawaited(HapticFeedback.heavyImpact());
+    if (t.son) unawaited(_bip());
+    unawaited(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        s.tasbihObjectifAtteint(t.compteur),
+        Directionality.of(context),
+      ),
+    );
+  }
+
+  void _choisirObjectif(S s, int? objectif) {
+    if (serviceTasbih.choisirObjectif(objectif)) _signalerObjectif(s);
   }
 
   Future<void> _remettreAZero(S s) async {
@@ -258,12 +267,12 @@ class _EcranTasbihState extends State<EcranTasbih> with WidgetsBindingObserver {
                     ChoiceChip(
                       label: Text('$o'),
                       selected: objectif == o,
-                      onSelected: (_) => t.choisirObjectif(o),
+                      onSelected: (_) => _choisirObjectif(s, o),
                     ),
                   ChoiceChip(
                     label: Text(s.tasbihLibre),
                     selected: objectif == null,
-                    onSelected: (_) => t.choisirObjectif(null),
+                    onSelected: (_) => _choisirObjectif(s, null),
                   ),
                 ],
               ),

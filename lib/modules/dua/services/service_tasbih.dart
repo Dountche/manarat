@@ -279,14 +279,18 @@ class ServiceTasbih extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Objectif de l'étape en cours et de toutes les suivantes.
-  void choisirObjectif(int? objectif) {
+  /// Objectif de l'étape en cours et de toutes les suivantes. Renvoie vrai
+  /// si le compteur atteint déjà le nouvel objectif (à signaler comme un
+  /// objectif atteint en comptant).
+  bool choisirObjectif(int? objectif) {
+    final avant = objectifAtteint;
     _serie = [
       for (var i = 0; i < _serie.length; i++)
         i < _etape ? _serie[i] : _serie[i].avecObjectif(objectif),
     ];
     _planifier();
     notifyListeners();
+    return !avant && objectifAtteint;
   }
 
   void changerVibration(bool valeur) {
