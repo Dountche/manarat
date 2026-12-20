@@ -243,5 +243,8 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `tasbihDefilerAide` | Fais glisser vers le haut ou le bas pour changer de dhikr | Swipe up or down to change dhikr | Fais glisser vers le haut ou le bas pour changer de dhikr | repli |
 | `priereSoubh` | Soubh | Subh | Soubh | repli (nom de la prière, distinct du temps Fajr) |
 | `priereAbrevSoubh` | S | S | S | à vérifier (lettre latine) |
+| `profilNiveauArabe` | Niveau d'arabe | Arabic level | Niveau d'arabe | repli |
+| `profilBadges` | Badges | Badges | Badges | repli |
+| `profilFavoris` | Favoris | Favourites | Favoris | repli |
 
 Les formats sans mot (`{degrees}° {direction}`, `{fait} / {total}`, coordonnées, `{priere} · {heure}`) n'ont rien à traduire.

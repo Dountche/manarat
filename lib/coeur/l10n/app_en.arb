@@ -560,5 +560,8 @@
   "tasbihCompterSuivant": "Goal reached, {n}. Tap for the next dhikr",
   "tasbihDefilerAide": "Swipe up or down to change dhikr",
   "priereSoubh": "Subh",
-  "priereAbrevSoubh": "S"
+  "priereAbrevSoubh": "S",
+  "profilNiveauArabe": "Arabic level",
+  "profilBadges": "Badges",
+  "profilFavoris": "Favourites"
 }

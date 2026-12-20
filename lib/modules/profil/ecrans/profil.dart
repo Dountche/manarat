@@ -42,6 +42,14 @@ class EcranProfil extends StatelessWidget {
           Card(
             child: Column(
               children: [
+                // Maquette : niveau d'arabe, badges et favoris arrivent avec
+                // les cours et le Coran ; grisés d'ici là, comme à l'Accueil.
+                _LigneBientot(titre: s.profilNiveauArabe),
+                const Divider(),
+                _LigneBientot(titre: s.profilBadges),
+                const Divider(),
+                _LigneBientot(titre: s.profilFavoris),
+                const Divider(),
                 LigneCarte(
                   titre: s.profilSuivi,
                   fin: chevron,
@@ -279,4 +287,34 @@ Future<void> effacerDonneesLocales() async {
   await reglages.charger();
   await serviceTasbih.charger();
   localisation.reinitialiser();
+}
+
+/// Ligne prévue par la maquette mais pas encore disponible : grisée,
+/// rien ne se passe au toucher, « Bientôt » annoncé.
+class _LigneBientot extends StatelessWidget {
+  const _LigneBientot({required this.titre});
+
+  final String titre;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final couleurs = theme.extension<CouleursManarat>()!;
+    return Semantics(
+      enabled: false,
+      label: '$titre, ${s.bientotDisponible}',
+      excludeSemantics: true,
+      child: LigneCarte(
+        titre: titre,
+        couleurTitre: couleurs.texteSecondaire,
+        fin: Text(
+          s.bientot,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: couleurs.texteSecondaire,
+          ),
+        ),
+      ),
+    );
+  }
 }

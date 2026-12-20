@@ -560,5 +560,8 @@
   "tasbihCompterSuivant": "Objectif atteint, {n}. Toucher pour le dhikr suivant",
   "tasbihDefilerAide": "Fais glisser vers le haut ou le bas pour changer de dhikr",
   "priereSoubh": "Soubh",
-  "priereAbrevSoubh": "S"
+  "priereAbrevSoubh": "S",
+  "profilNiveauArabe": "Niveau d'arabe",
+  "profilBadges": "Badges",
+  "profilFavoris": "Favoris"
 }
