@@ -1,13 +1,26 @@
 package com.dountche.manarat.widgets
 
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.content.Intent
+import android.graphics.Typeface
+import android.net.Uri
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.View
 import android.widget.RemoteViews
 import com.dountche.manarat.R
+import org.json.JSONObject
 
-/** Widget « Calendrier et suivi » : date hégirienne, prières et jeûne du jour. */
+/**
+ * Widget « Calendrier et suivi » : prières du jour cochées d'un toucher,
+ * calendrier hégirien du mois coloré selon les prières, jeûne noté en
+ * touchant une date. Seul l'en-tête ouvre l'appli.
+ */
 class WidgetSuivi : AppWidgetProvider() {
     override fun onUpdate(contexte: Context, gestionnaire: AppWidgetManager, ids: IntArray) {
         val vue = construire(contexte)
@@ -25,10 +38,22 @@ class WidgetSuivi : AppWidgetProvider() {
             R.id.w_s0_pastille, R.id.w_s1_pastille, R.id.w_s2_pastille, R.id.w_s3_pastille, R.id.w_s4_pastille
         )
         private val noms = intArrayOf(R.id.w_s0_nom, R.id.w_s1_nom, R.id.w_s2_nom, R.id.w_s3_nom, R.id.w_s4_nom)
+        private val entetes = intArrayOf(R.id.w_e0, R.id.w_e1, R.id.w_e2, R.id.w_e3, R.id.w_e4, R.id.w_e5, R.id.w_e6)
+        private val rangs = intArrayOf(R.id.w_rang0, R.id.w_rang1, R.id.w_rang2, R.id.w_rang3, R.id.w_rang4, R.id.w_rang5)
+        private val cases = intArrayOf(
+            R.id.w_c0, R.id.w_c1, R.id.w_c2, R.id.w_c3, R.id.w_c4, R.id.w_c5, R.id.w_c6,
+            R.id.w_c7, R.id.w_c8, R.id.w_c9, R.id.w_c10, R.id.w_c11, R.id.w_c12, R.id.w_c13,
+            R.id.w_c14, R.id.w_c15, R.id.w_c16, R.id.w_c17, R.id.w_c18, R.id.w_c19, R.id.w_c20,
+            R.id.w_c21, R.id.w_c22, R.id.w_c23, R.id.w_c24, R.id.w_c25, R.id.w_c26, R.id.w_c27,
+            R.id.w_c28, R.id.w_c29, R.id.w_c30, R.id.w_c31, R.id.w_c32, R.id.w_c33, R.id.w_c34,
+            R.id.w_c35, R.id.w_c36, R.id.w_c37, R.id.w_c38, R.id.w_c39, R.id.w_c40, R.id.w_c41,
+        )
 
         fun construire(contexte: Context): RemoteViews {
             val vue = RemoteViews(contexte.packageName, R.layout.widget_suivi)
-            vue.setOnClickPendingIntent(R.id.w_racine, DonneesWidgets.ouvrir(contexte, "/profil/suivi", 2))
+            val ouvrir = DonneesWidgets.ouvrir(contexte, "/profil/suivi", 2)
+            vue.setOnClickPendingIntent(R.id.w_entete, ouvrir)
+            vue.setOnClickPendingIntent(R.id.w_message, ouvrir)
             val donnees = DonneesWidgets.lire(contexte)
                 ?: return message(vue, contexte.getString(R.string.widget_ouvrir))
             vue.setInt(R.id.w_racine, "setLayoutDirection",
@@ -38,6 +63,7 @@ class WidgetSuivi : AppWidgetProvider() {
             val indice = DonneesWidgets.indiceDuJour(donnees, maintenant)
             if (indice < 0) return message(vue, DonneesWidgets.libelle(donnees, "aOuvrir"))
             val jour = DonneesWidgets.jours(donnees).getJSONObject(indice)
+            val date = jour.optString("date")
 
             vue.setViewVisibility(R.id.w_contenu, View.VISIBLE)
             vue.setViewVisibility(R.id.w_message, View.GONE)
@@ -47,21 +73,8 @@ class WidgetSuivi : AppWidgetProvider() {
             vue.setTextViewText(R.id.w_mois_arabe, arabe ?: "")
             vue.setTextViewText(R.id.w_gregorien, jour.optString("gregorien"))
 
-            // Sans position, pas d'horaires : la ligne des prières est masquée.
-            val prieres = jour.optJSONArray("prieres")
-            val avecPrieres = prieres != null && prieres.length() >= colonnes.size
-            vue.setViewVisibility(R.id.w_ligne_prieres, if (avecPrieres) View.VISIBLE else View.GONE)
-            if (avecPrieres) {
-                for (i in colonnes.indices) {
-                    val p = prieres!!.getJSONObject(i)
-                    val faite = p.optBoolean("faite")
-                    vue.setTextViewText(noms[i], p.optString("abrevSuivi", p.optString("abrev")))
-                    vue.setTextViewText(pastilles[i], if (faite) "✓" else "")
-                    vue.setInt(pastilles[i], "setBackgroundResource",
-                        if (faite) R.drawable.widget_pastille_faite else R.drawable.widget_pastille_vide)
-                    vue.setContentDescription(colonnes[i], p.optString("description"))
-                }
-            }
+            prieres(contexte, vue, jour, date, maintenant)
+            calendrier(contexte, vue, DonneesWidgets.calendrierDuJour(donnees, date))
 
             vue.setTextViewText(R.id.w_jeune_titre, DonneesWidgets.libelle(donnees, "jeune"))
             vue.setTextViewText(
@@ -69,6 +82,112 @@ class WidgetSuivi : AppWidgetProvider() {
                 DonneesWidgets.texte(jour, "jeune") ?: DonneesWidgets.libelle(donnees, "pasDeJeune")
             )
             return vue
+        }
+
+        /** Un toucher coche ou décoche ; jamais une prière dont l'heure n'est pas venue. */
+        private fun prieres(contexte: Context, vue: RemoteViews, jour: JSONObject, date: String, maintenant: Long) {
+            // Sans position, pas d'horaires : la ligne des prières est masquée.
+            val prieres = jour.optJSONArray("prieres")
+            val avecPrieres = prieres != null && prieres.length() >= colonnes.size
+            vue.setViewVisibility(R.id.w_ligne_prieres, if (avecPrieres) View.VISIBLE else View.GONE)
+            if (!avecPrieres) return
+            for (i in colonnes.indices) {
+                val p = prieres!!.getJSONObject(i)
+                val faite = p.optBoolean("faite")
+                val cle = p.optString("cle")
+                vue.setTextViewText(noms[i], p.optString("abrevSuivi", p.optString("abrev")))
+                vue.setTextViewText(pastilles[i], if (faite) "✓" else "")
+                vue.setInt(pastilles[i], "setBackgroundResource",
+                    if (faite) R.drawable.widget_pastille_faite else R.drawable.widget_pastille_vide)
+                vue.setContentDescription(colonnes[i], p.optString("description"))
+                val arrivee = p.optLong("instant") <= maintenant
+                val intention = if (arrivee) {
+                    PendingIntent.getBroadcast(
+                        contexte, 10 + i,
+                        Intent(contexte, RecepteurWidgets::class.java)
+                            .setAction(DonneesWidgets.ACTION_PRIERE)
+                            .setData(Uri.parse("manarat://widget/priere/$date/$cle/${!faite}"))
+                            .putExtra(DonneesWidgets.EXTRA_DATE, date)
+                            .putExtra(DonneesWidgets.EXTRA_CLE, cle)
+                            .putExtra(DonneesWidgets.EXTRA_VALEUR, !faite),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                } else {
+                    null
+                }
+                vue.setOnClickPendingIntent(colonnes[i], intention)
+            }
+        }
+
+        /** Mois hégirien : fond selon les prières (1–2, 3–4, 5), point or si jeûne. */
+        private fun calendrier(contexte: Context, vue: RemoteViews, calendrier: JSONObject?) {
+            vue.setViewVisibility(R.id.w_grille, if (calendrier == null) View.GONE else View.VISIBLE)
+            if (calendrier == null) return
+            val titres = calendrier.optJSONArray("entetes")
+            for (i in entetes.indices) vue.setTextViewText(entetes[i], titres?.optString(i) ?: "")
+            val debut = calendrier.optInt("debut")
+            val jours = calendrier.optJSONArray("cases")
+            val nombre = jours?.length() ?: 0
+            vue.setViewVisibility(rangs[5], if (debut + nombre > 35) View.VISIBLE else View.GONE)
+
+            val or = contexte.getColor(R.color.widget_texte_or)
+            val encre = contexte.getColor(R.color.widget_encre)
+            val secondaire = contexte.getColor(R.color.widget_texte_secondaire)
+            val surPrimaire = contexte.getColor(R.color.widget_sur_primaire)
+            for (i in cases.indices) {
+                val n = i - debut
+                val c = if (jours != null && n in 0 until nombre) jours.getJSONObject(n) else null
+                if (c == null) {
+                    vue.setTextViewText(cases[i], "")
+                    vue.setInt(cases[i], "setBackgroundResource", 0)
+                    vue.setContentDescription(cases[i], "")
+                    vue.setOnClickPendingIntent(cases[i], null)
+                    continue
+                }
+                val prieres = c.optInt("prieres")
+                val aujourdhui = c.optBoolean("aujourdhui")
+                val futur = c.optBoolean("futur")
+                val jeune = !c.isNull("jeune")
+                val numero = c.optInt("numero").toString()
+                val texte = SpannableString(if (jeune) "$numero•" else numero)
+                val couleur = when {
+                    prieres >= 5 -> surPrimaire
+                    futur -> secondaire
+                    else -> encre
+                }
+                texte.setSpan(ForegroundColorSpan(couleur), 0, numero.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                if (aujourdhui) {
+                    texte.setSpan(StyleSpan(Typeface.BOLD), 0, numero.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                if (jeune) {
+                    texte.setSpan(ForegroundColorSpan(or), numero.length, texte.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                vue.setTextViewText(cases[i], texte)
+                val fond = when {
+                    prieres >= 5 -> if (aujourdhui) R.drawable.widget_case_5_auj else R.drawable.widget_case_5
+                    prieres >= 3 -> if (aujourdhui) R.drawable.widget_case_3_auj else R.drawable.widget_case_3
+                    prieres >= 1 -> if (aujourdhui) R.drawable.widget_case_1_auj else R.drawable.widget_case_1
+                    else -> if (aujourdhui) R.drawable.widget_case_0_auj else 0
+                }
+                vue.setInt(cases[i], "setBackgroundResource", fond)
+                vue.setContentDescription(cases[i], c.optString("description"))
+                // Jeûne : jamais pour un jour à venir (comme dans l'appli).
+                val intention = if (futur) {
+                    null
+                } else {
+                    val date = c.optString("date")
+                    PendingIntent.getActivity(
+                        contexte, 100 + i,
+                        Intent(contexte, ActiviteJeuneWidget::class.java)
+                            .setData(Uri.parse("manarat://widget/jeune/$date"))
+                            .putExtra(DonneesWidgets.EXTRA_DATE, date)
+                            .putExtra(DonneesWidgets.EXTRA_RAMADAN, c.optBoolean("ramadan"))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    )
+                }
+                vue.setOnClickPendingIntent(cases[i], intention)
+            }
         }
 
         private fun message(vue: RemoteViews, texte: String): RemoteViews {

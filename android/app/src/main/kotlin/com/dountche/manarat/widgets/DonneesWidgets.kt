@@ -22,13 +22,100 @@ import java.util.Locale
 object DonneesWidgets {
     private const val PREFERENCES = "manarat_widgets"
     private const val CLE = "donnees"
+    private const val CLE_ACTIONS = "actions"
     const val ACTION_MAJ = "com.dountche.manarat.MAJ_WIDGETS"
+    const val ACTION_PRIERE = "com.dountche.manarat.WIDGET_PRIERE"
     const val EXTRA_ROUTE = "route"
+    const val EXTRA_DATE = "date"
+    const val EXTRA_CLE = "cle"
+    const val EXTRA_VALEUR = "valeur"
+    const val EXTRA_RAMADAN = "ramadan"
 
+    private val verrou = Any()
+
+    /**
+     * Nouvelles données envoyées par l'appli. Les actions faites depuis le
+     * widget et pas encore lues par l'appli y sont réappliquées : l'affichage
+     * ne revient jamais en arrière.
+     */
     fun enregistrer(contexte: Context, json: String) {
-        contexte.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
-            .edit().putString(CLE, json).apply()
+        synchronized(verrou) {
+            val texte = try {
+                val donnees = JSONObject(json)
+                val actions = actions(contexte)
+                for (i in 0 until actions.length()) appliquer(donnees, actions.getJSONObject(i))
+                donnees.toString()
+            } catch (e: Exception) {
+                json
+            }
+            preferences(contexte).edit().putString(CLE, texte).apply()
+        }
         mettreAJourTous(contexte)
+    }
+
+    private fun preferences(contexte: Context) =
+        contexte.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+
+    private fun actions(contexte: Context): JSONArray = try {
+        JSONArray(preferences(contexte).getString(CLE_ACTIONS, "[]"))
+    } catch (e: Exception) {
+        JSONArray()
+    }
+
+    /**
+     * Action faite dans le widget (prière cochée, jeûne noté), sans ouvrir
+     * l'appli : affichée tout de suite, gardée en file jusqu'à ce que
+     * l'appli l'inscrive dans sa base (lib/modules/widgets/services/service_widgets.dart).
+     */
+    fun ajouterAction(contexte: Context, action: JSONObject) {
+        synchronized(verrou) {
+            val file = actions(contexte).put(action)
+            val editeur = preferences(contexte).edit().putString(CLE_ACTIONS, file.toString())
+            lire(contexte)?.let {
+                appliquer(it, action)
+                editeur.putString(CLE, it.toString())
+            }
+            editeur.apply()
+        }
+        mettreAJourTous(contexte)
+    }
+
+    /** Renvoie les actions en attente et vide la file (lu par l'appli). */
+    fun lireEtViderActions(contexte: Context): String = synchronized(verrou) {
+        val texte = actions(contexte).toString()
+        preferences(contexte).edit().putString(CLE_ACTIONS, "[]").apply()
+        texte
+    }
+
+    private fun appliquer(donnees: JSONObject, action: JSONObject) {
+        val date = action.optString("date")
+        val jours = jours(donnees)
+        val jour = (0 until jours.length()).map { jours.getJSONObject(it) }
+            .firstOrNull { it.optString("date") == date }
+        val case = caseDuJour(donnees, date)
+        when (action.optString("type")) {
+            "priere" -> {
+                val valeur = action.optBoolean("valeur")
+                val priere = jour?.optJSONArray("prieres")?.let { p ->
+                    (0 until p.length()).map { p.getJSONObject(it) }
+                        .firstOrNull { it.optString("cle") == action.optString("cle") }
+                }
+                val avant = priere?.optBoolean("faite")
+                priere?.put("faite", valeur)
+                if (case != null && avant != null && avant != valeur) {
+                    val n = case.optInt("prieres") + if (valeur) 1 else -1
+                    case.put("prieres", n.coerceIn(0, 5))
+                }
+            }
+            "jeune" -> {
+                val type = if (action.isNull("valeur")) null else action.optString("valeur")
+                val libelle = type?.let {
+                    donnees.optJSONObject("jeune")?.optJSONObject("libelles")?.optString(it)
+                }
+                jour?.put("jeune", libelle ?: JSONObject.NULL)
+                case?.put("jeune", type ?: JSONObject.NULL)
+            }
+        }
     }
 
     fun lire(contexte: Context): JSONObject? {
@@ -39,6 +126,25 @@ object DonneesWidgets {
         } catch (e: Exception) {
             null
         }
+    }
+
+    /** Mois hégirien (parmi ceux envoyés) qui contient la date ISO donnée. */
+    fun calendrierDuJour(donnees: JSONObject, date: String): JSONObject? {
+        val calendriers = donnees.optJSONArray("calendriers") ?: return null
+        for (i in 0 until calendriers.length()) {
+            val c = calendriers.getJSONObject(i)
+            val cases = c.optJSONArray("cases") ?: continue
+            for (j in 0 until cases.length()) {
+                if (cases.getJSONObject(j).optString("date") == date) return c
+            }
+        }
+        return null
+    }
+
+    fun caseDuJour(donnees: JSONObject, date: String): JSONObject? {
+        val cases = calendrierDuJour(donnees, date)?.optJSONArray("cases") ?: return null
+        return (0 until cases.length()).map { cases.getJSONObject(it) }
+            .firstOrNull { it.optString("date") == date }
     }
 
     fun jours(donnees: JSONObject): JSONArray = donnees.optJSONArray("jours") ?: JSONArray()
