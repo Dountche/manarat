@@ -2330,6 +2330,12 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Favoris'**
   String get profilFavoris;
+
+  /// No description provided for @suiviBarreJour.
+  ///
+  /// In fr, this message translates to:
+  /// **'{jour} : {fait} prières sur 5'**
+  String suiviBarreJour(String jour, int fait);
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

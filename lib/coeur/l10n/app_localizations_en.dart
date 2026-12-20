@@ -1258,4 +1258,9 @@ class SEn extends S {
 
   @override
   String get profilFavoris => 'Favourites';
+
+  @override
+  String suiviBarreJour(String jour, int fait) {
+    return '$jour: $fait of 5 prayers';
+  }
 }

@@ -52,6 +52,9 @@ class _VueSuiviState extends State<VueSuivi> {
   late DateTime _jourSelectionne;
 
   Map<DateTime, int> _comptes = const {};
+
+  /// Prières accomplies autour d'aujourd'hui (± 7 jours), pour « Cette semaine ».
+  Map<DateTime, int> _comptesSemaine = const {};
   Map<DateTime, String> _jeunes = const {};
   Map<String, bool> _prieresDuJour = const {};
   String? _jeuneDuJour;
@@ -97,6 +100,10 @@ class _VueSuiviState extends State<VueSuivi> {
     final fin = _lendemain(jours.last);
 
     final comptes = await depotSuivi.compteurPrieresEntre(debut, fin);
+    final comptesSemaine = await depotSuivi.compteurPrieresEntre(
+      DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day - 7),
+      DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day + 7),
+    );
     final jeunes = await depotSuivi.jeunesEntre(debut, fin);
     final prieresDuJour = await depotSuivi.prieresParJour(_jourSelectionne);
     final jeuneDuJour = (await depotSuivi.jeunesEntre(
@@ -128,6 +135,7 @@ class _VueSuiviState extends State<VueSuivi> {
     if (!mounted || jeton != _jeton) return;
     setState(() {
       _comptes = comptes;
+      _comptesSemaine = comptesSemaine;
       _jeunes = jeunes;
       _prieresDuJour = prieresDuJour;
       _jeuneDuJour = jeuneDuJour;
@@ -275,6 +283,8 @@ class _VueSuiviState extends State<VueSuivi> {
         _carteJeune(s, theme, couleurs),
         ..._evenements(s, theme, couleurs),
         const SizedBox(height: 16),
+        _carteSemaine(s, theme, couleurs),
+        const SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
@@ -287,6 +297,100 @@ class _VueSuiviState extends State<VueSuivi> {
         ),
         const SizedBox(height: 8),
       ],
+    );
+  }
+
+  /// Maquette « Cette semaine » : une barre par jour, hauteur = prières
+  /// accomplies sur 5. Les jours à venir restent vides.
+  Widget _carteSemaine(S s, ThemeData theme, CouleursManarat couleurs) {
+    final aujourdhui = _aujourdhui;
+    // Premier jour de la semaine selon la langue (lundi en français).
+    final premier = MaterialLocalizations.of(context).firstDayOfWeekIndex;
+    final decalage = (aujourdhui.weekday % 7 - premier) % 7;
+    final debut = DateTime(
+      aujourdhui.year,
+      aujourdhui.month,
+      aujourdhui.day - decalage,
+    );
+    final jours = [
+      for (var i = 0; i < 7; i++)
+        DateTime(debut.year, debut.month, debut.day + i),
+    ];
+    final lettre = DateFormat('EEEEE', s.localeName);
+    final nomJour = DateFormat('EEEE', s.localeName);
+    final hauteur = MediaQuery.textScalerOf(context).scale(80);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              s.suiviCetteSemaine,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final jour in jours)
+                  Expanded(
+                    child: Semantics(
+                      label: s.suiviBarreJour(
+                        nomJour.format(jour),
+                        _comptesSemaine[jour] ?? 0,
+                      ),
+                      excludeSemantics: true,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: hauteur,
+                              child: Align(
+                                alignment: Alignment.bottomCenter,
+                                child: FractionallySizedBox(
+                                  heightFactor: jour.isAfter(aujourdhui)
+                                      ? 0
+                                      : ((_comptesSemaine[jour] ?? 0) / 5)
+                                            .clamp(0.04, 1),
+                                  widthFactor: 1,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: jour == aujourdhui
+                                          ? couleurs.texteOr
+                                          : theme.colorScheme.primary,
+                                      borderRadius: const BorderRadius.vertical(
+                                        top: Radius.circular(6),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              lettre.format(jour),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: couleurs.texteSecondaire,
+                                fontWeight: jour == aujourdhui
+                                    ? FontWeight.w700
+                                    : null,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 

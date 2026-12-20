@@ -563,5 +563,6 @@
   "priereAbrevSoubh": "S",
   "profilNiveauArabe": "Arabic level",
   "profilBadges": "Badges",
-  "profilFavoris": "Favourites"
+  "profilFavoris": "Favourites",
+  "suiviBarreJour": "{jour}: {fait} of 5 prayers"
 }

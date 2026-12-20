@@ -646,5 +646,16 @@
   "priereAbrevSoubh": "S",
   "profilNiveauArabe": "Niveau d'arabe",
   "profilBadges": "Badges",
-  "profilFavoris": "Favoris"
+  "profilFavoris": "Favoris",
+  "suiviBarreJour": "{jour} : {fait} prières sur 5",
+  "@suiviBarreJour": {
+    "placeholders": {
+      "jour": {
+        "type": "String"
+      },
+      "fait": {
+        "type": "int"
+      }
+    }
+  }
 }
