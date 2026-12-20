@@ -40,21 +40,36 @@
 
 ### 4. Tasbih
 1. Accueil → raccourci Tasbih : l'écran s'ouvre. Onglet Du'a : Tasbih + « Invocations — Bientôt disponible ».
-2. Taper vite une trentaine de fois : chaque tap compte et vibre légèrement.
-3. À 33 : cercle or, vibration plus forte, « 1 tour ». Continuer : le comptage reprend.
-4. Fermer complètement l'app (balayer dans les apps récentes), rouvrir le Tasbih : compteur et totaux conservés.
-5. « Annuler le dernier » retire 1 ; « Remettre à zéro » demande confirmation ; Aujourd'hui et Total restent.
-6. Pastilles 99, 100, Libre : l'objectif affiché change ; en Libre, pas de tour.
-7. Toucher la phrase → choisir « Istighfar » : nouvelle phrase, compteur à 0, totaux propres à la phrase.
-8. Réglages (roue dentée) : couper la vibration → plus de vibration. Activer « Garder l'écran allumé » et attendre plus que le délai de mise en veille : l'écran reste allumé ; quitter le Tasbih : la veille normale revient.
-9. TalkBack : le bouton se lit « Compter, 17 » ; une seule annonce à l'objectif, pas à chaque tap.
-10. Le lendemain : « Aujourd'hui » repart de 0, « Total » garde la somme.
+2. Série par défaut : Subḥān Allāh, Al-ḥamdu lillāh, Allāhu akbar, 33 fois chacun (« 1 / 3 »).
+3. Taper vite : chaque tap compte et vibre légèrement.
+4. À 33 : cercle doré, vibration forte **et bip court**, texte « Touche le cercle pour passer au dhikr suivant ». Un tap : la phrase **défile** vers Al-ḥamdu lillāh, compteur à 0, cercle vert, « 2 / 3 ».
+5. Après le 3e : « Série terminée — touche le cercle pour recommencer » ; un tap revient au 1er, « 1 série terminée ».
+6. Pendant le 2e dhikr, choisir 99 : l'objectif vaut 99 pour celui-ci et le suivant (le 1er garde 33).
+7. Faire glisser la phrase vers le haut / le bas : on saute un dhikr ou on revient en arrière, compteur à 0.
+8. « Choisir les dhikr » : cocher Istighfar seul → Valider : série d'un seul dhikr. Cocher « Sans phrase (libre) » décoche les autres.
+9. Fermer complètement l'app au milieu du 2e dhikr, rouvrir : même dhikr, même compteur, mêmes totaux.
+10. « Annuler le dernier » retire 1 ; « Remettre à zéro » demande confirmation et revient au 1er dhikr ; Aujourd'hui et Total restent.
+11. Réglages (roue dentée) : couper « Bip à l'objectif » → plus de bip ; couper la vibration → plus de vibration ; « Garder l'écran allumé » : l'écran ne se met pas en veille ; en quittant le Tasbih, la veille revient.
+12. Si le téléphone est en mode silencieux, le bip peut ne pas sonner (volume des notifications) : c'est normal.
+13. TalkBack : le bouton se lit « Compter, 17 », puis « Objectif atteint, 33. Toucher pour le dhikr suivant ».
 
 ### 5. Widgets Android
-1. Appui long sur l'écran d'accueil → Widgets → Manārat : ajouter « Horaires de prière » et « Calendrier et suivi ».
-2. Horaires : prochaine prière et compte à rebours ; il passe à la prière suivante à l'heure.
-3. Toucher un widget ouvre l'app sur le bon écran.
-4. Cocher une prière dans l'app : le widget Calendrier et suivi se met à jour.
+1. Retirer puis reposer les deux widgets (appui long sur l'écran d'accueil → Widgets → Manārat) : la nouvelle taille du widget de suivi (4 × 4) ne s'applique qu'à un widget reposé.
+2. **Horaires** : il doit être bas (environ 2 rangées), contenu centré. S'il reste trop haut sur ton lanceur, appui long sur le widget → poignées → réduire la hauteur (descend jusqu'à une rangée). Dis-moi la hauteur obtenue par défaut.
+3. Horaires : prochaine prière et compte à rebours ; il passe à la prière suivante à l'heure ; un toucher ouvre l'onglet Prière.
+4. **Calendrier et suivi** : on voit le mois hégirien en grille, les jours colorés selon les prières (clair 1–2, moyen 3–4, plein 5), aujourd'hui entouré d'or.
+5. Toucher le rond d'une prière déjà passée : il se remplit **sans ouvrir l'appli**, et la couleur du jour dans le calendrier change. Re-toucher : il se vide. Une prière dont l'heure n'est pas venue ne réagit pas.
+6. Toucher une date passée (ou aujourd'hui) : une petite fenêtre « As-tu jeûné ce jour ? » s'ouvre par-dessus l'écran d'accueil ; choisir Surérogatoire → un point or apparaît sur la date. En Ramadan, le choix est « Jeûné / Non jeûné ». Une date à venir ne réagit pas.
+7. Toucher l'en-tête (date) : l'appli s'ouvre sur le Suivi, et les coches faites depuis le widget y sont (Soubh, jours, jeûne).
+8. Cocher une prière dans l'appli : le widget suit.
 
-### 6. Accueil
-1. Tous les raccourcis réagissent : Tasbih, Coran, Du'a, Cours et Découvrir (ces derniers ouvrent leur onglet, encore vide).
+### 6. Suivi
+1. Prière → Suivi : les prières du jour s'écrivent S D A M I (Soubh) ; les horaires et les notifications gardent « Fajr » (le temps).
+2. En bas du Suivi : carte « Cette semaine », une barre par jour (hauteur = prières sur 5), aujourd'hui en or, jours à venir vides. Cocher une prière : la barre du jour monte.
+3. Profil → Suivi du jeûne & des prières : même écran, même carte.
+
+### 7. Profil (ajouts)
+1. Niveau d'arabe, Badges, Favoris : grisés avec « Bientôt », rien ne se passe au toucher.
+
+### 8. Accueil
+1. Tasbih et Du'a ouvrent leur écran ; Coran, Cours et Découvrir sont grisés avec « Bientôt » (contenu pas encore là).
