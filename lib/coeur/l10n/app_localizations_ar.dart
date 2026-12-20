@@ -1252,4 +1252,13 @@ class SAr extends S {
 
   @override
   String get priereAbrevSoubh => 'S';
+
+  @override
+  String get profilNiveauArabe => 'Niveau d\'arabe';
+
+  @override
+  String get profilBadges => 'Badges';
+
+  @override
+  String get profilFavoris => 'Favoris';
 }

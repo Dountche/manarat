@@ -2312,6 +2312,24 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'S'**
   String get priereAbrevSoubh;
+
+  /// No description provided for @profilNiveauArabe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Niveau d\'arabe'**
+  String get profilNiveauArabe;
+
+  /// No description provided for @profilBadges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badges'**
+  String get profilBadges;
+
+  /// No description provided for @profilFavoris.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get profilFavoris;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

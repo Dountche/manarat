@@ -1249,4 +1249,13 @@ class SEn extends S {
 
   @override
   String get priereAbrevSoubh => 'S';
+
+  @override
+  String get profilNiveauArabe => 'Arabic level';
+
+  @override
+  String get profilBadges => 'Badges';
+
+  @override
+  String get profilFavoris => 'Favourites';
 }
