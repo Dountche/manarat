@@ -248,5 +248,8 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `profilFavoris` | Favoris | Favourites | Favoris | repli |
 | `suiviCetteSemaine` | Cette semaine | This week | Cette semaine | repli |
 | `suiviBarreJour` | {jour} : {fait} prières sur 5 | {jour}: {fait} of 5 prayers | {jour} : {fait} prières sur 5 | repli |
+| `profilFaq` | Questions fréquentes | Frequently asked questions | Questions fréquentes | repli |
 
 Les formats sans mot (`{degrees}° {direction}`, `{fait} / {total}`, coordonnées, `{priere} · {heure}`) n'ont rien à traduire.
+
+La FAQ de l'appli (`assets/content/faq_appli.json`) n'existe qu'en français et en anglais : l'interface arabe affiche le français.

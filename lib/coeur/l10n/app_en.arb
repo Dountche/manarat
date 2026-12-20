@@ -564,5 +564,6 @@
   "profilNiveauArabe": "Arabic level",
   "profilBadges": "Badges",
   "profilFavoris": "Favourites",
-  "suiviBarreJour": "{jour}: {fait} of 5 prayers"
+  "suiviBarreJour": "{jour}: {fait} of 5 prayers",
+  "profilFaq": "Frequently asked questions"
 }

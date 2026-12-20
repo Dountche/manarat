@@ -63,6 +63,12 @@ class EcranProfil extends StatelessWidget {
                 ),
                 const Divider(),
                 LigneCarte(
+                  titre: s.profilFaq,
+                  fin: chevron,
+                  auToucher: () => context.push('/profil/faq'),
+                ),
+                const Divider(),
+                LigneCarte(
                   titre: s.reglages,
                   fin: chevron,
                   auToucher: () => context.push('/profil/reglages'),

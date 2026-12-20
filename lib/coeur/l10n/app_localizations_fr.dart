@@ -1271,4 +1271,7 @@ class SFr extends S {
   String suiviBarreJour(String jour, int fait) {
     return '$jour : $fait prières sur 5';
   }
+
+  @override
+  String get profilFaq => 'Questions fréquentes';
 }

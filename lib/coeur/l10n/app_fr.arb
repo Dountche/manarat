@@ -657,5 +657,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "profilFaq": "Questions fréquentes"
 }

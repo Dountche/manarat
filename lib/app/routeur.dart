@@ -9,6 +9,7 @@ import 'package:manarat/modules/dua/ecrans/dua.dart';
 import 'package:manarat/modules/dua/ecrans/tasbih.dart';
 import 'package:manarat/modules/apprendre/ecrans/apprendre.dart';
 import 'package:manarat/modules/profil/ecrans/profil.dart';
+import 'package:manarat/modules/profil/ecrans/faq.dart';
 import 'package:manarat/modules/profil/ecrans/parametres.dart';
 import 'package:manarat/modules/profil/ecrans/telechargements.dart';
 import 'package:manarat/modules/a_propos/ecrans/a_propos.dart';
@@ -122,6 +123,10 @@ final GoRouter routeur = GoRouter(
           path: 'plan-lecture',
           parentNavigatorKey: _cleNavigateurRacine,
           builder: (context, state) => const EcranPlanLecture(),
+        ),
+        GoRoute(
+          path: 'faq',
+          builder: (context, state) => const EcranFaq(),
         ),
         GoRoute(
           path: 'reglages',
