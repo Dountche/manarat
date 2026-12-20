@@ -1,0 +1,935 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class SEn extends S {
+  SEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get nomApp => 'Manārat';
+
+  @override
+  String get navAccueil => 'Home';
+
+  @override
+  String get navCoran => 'Quran';
+
+  @override
+  String get navPriere => 'Prayer';
+
+  @override
+  String get navDua => 'Du\'a';
+
+  @override
+  String get navApprendre => 'Learn';
+
+  @override
+  String get accueilSalutation => 'As Salamou\'alaykoum';
+
+  @override
+  String get accueilProchainePriere => 'Next prayer';
+
+  @override
+  String get accueilHadithDuJour => 'Hadith of the day';
+
+  @override
+  String get accueilReprendre => 'Resume';
+
+  @override
+  String get profil => 'Profile';
+
+  @override
+  String get reglages => 'Settings';
+
+  @override
+  String get themeClair => 'Light';
+
+  @override
+  String get themeSombre => 'Dark';
+
+  @override
+  String get themeLecture => 'Reading';
+
+  @override
+  String get themeSysteme => 'System';
+
+  @override
+  String get themeLibelle => 'Theme';
+
+  @override
+  String get langueLibelle => 'Language';
+
+  @override
+  String get rechercher => 'Search';
+
+  @override
+  String get favoris => 'Favorites';
+
+  @override
+  String get telecharger => 'Download';
+
+  @override
+  String get partager => 'Share';
+
+  @override
+  String get annuler => 'Cancel';
+
+  @override
+  String get confirmer => 'Confirm';
+
+  @override
+  String get reessayer => 'Retry';
+
+  @override
+  String get fermer => 'Close';
+
+  @override
+  String get suivant => 'Next';
+
+  @override
+  String get precedent => 'Previous';
+
+  @override
+  String get voirTout => 'See all';
+
+  @override
+  String get bientotDisponible => 'Coming soon';
+
+  @override
+  String get bientot => 'Soon';
+
+  @override
+  String get oui => 'Yes';
+
+  @override
+  String get non => 'No';
+
+  @override
+  String get coranSourate => 'Surah';
+
+  @override
+  String get coranJuz => 'Juz';
+
+  @override
+  String get coranPage => 'Page';
+
+  @override
+  String get coranModeMushaf => 'Mushaf';
+
+  @override
+  String get coranModeVerset => 'Verse by verse';
+
+  @override
+  String get coranPointArret => 'Bookmark';
+
+  @override
+  String get coranTafsir => 'Tafsir';
+
+  @override
+  String get coranRecitateur => 'Reciter';
+
+  @override
+  String get coranTraduction => 'Translation';
+
+  @override
+  String get priereHoraires => 'Prayer times';
+
+  @override
+  String get priereFajr => 'Fajr';
+
+  @override
+  String get priereChourouq => 'Sunrise';
+
+  @override
+  String get priereDhuhr => 'Dhuhr';
+
+  @override
+  String get priereAsr => 'Asr';
+
+  @override
+  String get priereMaghrib => 'Maghrib';
+
+  @override
+  String get priereIsha => 'Isha';
+
+  @override
+  String get priereAbrevFajr => 'F';
+
+  @override
+  String get priereAbrevDhuhr => 'D';
+
+  @override
+  String get priereAbrevAsr => 'A';
+
+  @override
+  String get priereAbrevMaghrib => 'M';
+
+  @override
+  String get priereAbrevIsha => 'I';
+
+  @override
+  String get priereQibla => 'Qibla';
+
+  @override
+  String get priereCalendrier => 'Hijri calendar';
+
+  @override
+  String get priereReglages => 'Settings';
+
+  @override
+  String priereProchaineDans(String name) {
+    return '$name in';
+  }
+
+  @override
+  String priereCompteAReboursH(int h, String m) {
+    return '${h}h ${m}min';
+  }
+
+  @override
+  String priereCompteAReboursM(int m) {
+    return '${m}min';
+  }
+
+  @override
+  String get priereLocalisationAuto => 'Auto or manual location';
+
+  @override
+  String get priereCalcul => 'Prayer time calculation';
+
+  @override
+  String get priereMethodeCalcul => 'Calculation method';
+
+  @override
+  String get priereEcoleAsr => 'School (Asr)';
+
+  @override
+  String get priereEcoleStandard => 'Standard';
+
+  @override
+  String get priereEcoleStandardDetail =>
+      'Standard (Shafi\'i, Maliki, Hanbali)';
+
+  @override
+  String get priereEcoleHanafi => 'Hanafi';
+
+  @override
+  String get priereReglagesAdhan => 'Adhan settings';
+
+  @override
+  String get priereRappelAvant => 'Remind before';
+
+  @override
+  String priereDirectionQibla(String degrees, String direction) {
+    return '$degrees° $direction';
+  }
+
+  @override
+  String get priereInstructionQibla => 'Hold your phone flat';
+
+  @override
+  String get methodeLigueIslamique => 'Muslim World League';
+
+  @override
+  String get methodeEgypte => 'Egyptian General Authority';
+
+  @override
+  String get methodeKarachi => 'University of Karachi';
+
+  @override
+  String get methodeUmmAlQura => 'Umm al-Qura (Makkah)';
+
+  @override
+  String get methodeDubai => 'Dubai';
+
+  @override
+  String get methodeQatar => 'Qatar';
+
+  @override
+  String get methodeKoweit => 'Kuwait';
+
+  @override
+  String get methodeMoonsighting => 'Moonsighting Committee';
+
+  @override
+  String get methodeSingapour => 'Singapore';
+
+  @override
+  String get methodeTurquie => 'Turkey (Diyanet)';
+
+  @override
+  String get methodeTeheran => 'Institute of Geophysics, Tehran';
+
+  @override
+  String get methodeAmeriqueNord => 'ISNA (North America)';
+
+  @override
+  String get moisHegirien1 => 'Muharram';
+
+  @override
+  String get moisHegirien2 => 'Safar';
+
+  @override
+  String get moisHegirien3 => 'Rabi\' al-Awwal';
+
+  @override
+  String get moisHegirien4 => 'Rabi\' al-Thani';
+
+  @override
+  String get moisHegirien5 => 'Jumada al-Ula';
+
+  @override
+  String get moisHegirien6 => 'Jumada al-Thani';
+
+  @override
+  String get moisHegirien7 => 'Rajab';
+
+  @override
+  String get moisHegirien8 => 'Sha\'ban';
+
+  @override
+  String get moisHegirien9 => 'Ramadan';
+
+  @override
+  String get moisHegirien10 => 'Shawwal';
+
+  @override
+  String get moisHegirien11 => 'Dhu al-Qi\'dah';
+
+  @override
+  String get moisHegirien12 => 'Dhu al-Hijjah';
+
+  @override
+  String get dirN => 'N';
+
+  @override
+  String get dirNE => 'NE';
+
+  @override
+  String get dirE => 'E';
+
+  @override
+  String get dirSE => 'SE';
+
+  @override
+  String get dirS => 'S';
+
+  @override
+  String get dirSO => 'SW';
+
+  @override
+  String get dirO => 'W';
+
+  @override
+  String get dirNO => 'NW';
+
+  @override
+  String get abrevNord => 'N';
+
+  @override
+  String get abrevSud => 'S';
+
+  @override
+  String get abrevEst => 'E';
+
+  @override
+  String get abrevOuest => 'W';
+
+  @override
+  String get localisationTitre => 'Your location';
+
+  @override
+  String get localisationExplication =>
+      'Manārat needs your approximate location to calculate prayer times and the Qibla direction. It stays on your phone and is never sent.';
+
+  @override
+  String get localisationAutoriser => 'Allow location';
+
+  @override
+  String get localisationRecherche => 'Finding your location…';
+
+  @override
+  String get localisationRefusee =>
+      'You denied location access. Allow it or choose a city.';
+
+  @override
+  String get localisationBloquee =>
+      'Location access is blocked. Allow it in your phone settings or choose a city.';
+
+  @override
+  String get localisationOuvrirReglages => 'Open settings';
+
+  @override
+  String get localisationGpsCoupe =>
+      'Location is turned off on your phone. Turn it on or choose a city.';
+
+  @override
+  String get localisationActiver => 'Turn on location';
+
+  @override
+  String get localisationEchec =>
+      'Location not found for now. Try again or choose a city.';
+
+  @override
+  String get localisationChoisirVille => 'Choose a city';
+
+  @override
+  String get localisationDernierePosition => 'Using last known location.';
+
+  @override
+  String get localisationUtiliserMaPosition => 'Use my location';
+
+  @override
+  String get localisationRechercherVille => 'Search for a city';
+
+  @override
+  String get localisationAucuneVille => 'No city found.';
+
+  @override
+  String get localisationRequiseHoraires =>
+      'Set your location to see prayer times';
+
+  @override
+  String get localisationRequiseQibla =>
+      'Set your location to find the Qibla direction.';
+
+  @override
+  String get localisationNonDefinie => 'Location not set';
+
+  @override
+  String get localisationModeAuto => 'Automatic location';
+
+  @override
+  String get localisationModeManuel => 'Chosen city';
+
+  @override
+  String get localisationChanger => 'Change';
+
+  @override
+  String lieuPresDe(String lieu) {
+    return 'Near $lieu';
+  }
+
+  @override
+  String lieuCoordonnees(String lat, String ns, String lon, String eo) {
+    return '$lat° $ns · $lon° $eo';
+  }
+
+  @override
+  String get qiblaDepuisNord => 'from true north';
+
+  @override
+  String get qiblaOuvrirBoussole => 'Open the compass';
+
+  @override
+  String get qiblaFaceA => 'You are facing the Qibla';
+
+  @override
+  String qiblaTournerDroite(int degres) {
+    return 'Turn $degres° to the right';
+  }
+
+  @override
+  String qiblaTournerGauche(int degres) {
+    return 'Turn $degres° to the left';
+  }
+
+  @override
+  String get qiblaCalibrer =>
+      'Calibrate your compass: slowly draw a figure 8 with your phone, away from metal objects and electrical devices.';
+
+  @override
+  String get qiblaCommentCalibrer => 'How to calibrate the compass?';
+
+  @override
+  String qiblaDirectionStatique(String degres) {
+    return 'The Qibla is $degres° from true north, clockwise.';
+  }
+
+  @override
+  String get qiblaLectureBoussole => 'Reading the compass…';
+
+  @override
+  String qiblaFiabilite(String niveau) {
+    return 'Reliability: $niveau';
+  }
+
+  @override
+  String get qiblaFiabiliteHaute => 'high';
+
+  @override
+  String get qiblaFiabiliteMoyenne => 'medium';
+
+  @override
+  String get qiblaFiabiliteFaible => 'low';
+
+  @override
+  String get qiblaFiabiliteInconnue => 'unknown';
+
+  @override
+  String get suiviTitre => 'Tracking';
+
+  @override
+  String get suiviJeune => 'Fasting';
+
+  @override
+  String get suiviJeuneEnregistre => 'Fasting day recorded';
+
+  @override
+  String get suiviToucherPourMarquer => 'Tap to mark fasting';
+
+  @override
+  String get suiviJourAVenir => 'Upcoming day';
+
+  @override
+  String get suiviAujourdhui => 'Today';
+
+  @override
+  String get suiviSerie => 'Streak';
+
+  @override
+  String suiviJours(int n) {
+    return '$n d';
+  }
+
+  @override
+  String get suiviPositionRequise =>
+      'Set your location to check off today\'s prayers.';
+
+  @override
+  String get suiviEvenementsMois => 'This month\'s events';
+
+  @override
+  String get contenuBrouillon => 'draft';
+
+  @override
+  String get duaThemes => 'Supplication themes';
+
+  @override
+  String get duaMatinSoir => 'Morning & evening';
+
+  @override
+  String get duaTasbih => 'Tasbih';
+
+  @override
+  String get duaNomsDAllah => '99 names of Allah';
+
+  @override
+  String get duaDhikr => 'Dhikr';
+
+  @override
+  String get apprendreCours => 'Courses';
+
+  @override
+  String get apprendreFiqh => 'Fiqh';
+
+  @override
+  String get apprendreAqida => 'Creed';
+
+  @override
+  String get apprendreHistoire => 'History';
+
+  @override
+  String get apprendreArabe => 'Arabic';
+
+  @override
+  String get apprendreSunnah => 'Sunnah';
+
+  @override
+  String get apprendreQuiz => 'Assessment';
+
+  @override
+  String get apprendreProgression => 'Progress';
+
+  @override
+  String get apprendreDecouvrir => 'Discover';
+
+  @override
+  String get apprendreVerrouille => 'Locked';
+
+  @override
+  String get apprendreValide => 'Validated';
+
+  @override
+  String get apprendreEnCours => 'In progress';
+
+  @override
+  String get profilTitre => 'My profile';
+
+  @override
+  String get profilInvite => 'Guest';
+
+  @override
+  String get profilCreerCompte => 'Create an account';
+
+  @override
+  String get profilExporterDonnees => 'Export my data';
+
+  @override
+  String get profilSupprimerCompte => 'Delete my account';
+
+  @override
+  String get profilSuivi => 'Fasting & prayer tracking';
+
+  @override
+  String get profilPlanLecture => 'Reading plan';
+
+  @override
+  String get suiviPrieresDuJour => 'Today\'s prayers';
+
+  @override
+  String suiviPrieresSur(int fait, int total) {
+    return '$fait / $total';
+  }
+
+  @override
+  String get suiviJeuneRamadan => 'Ramadan';
+
+  @override
+  String get suiviJeuneSurerogatoires => 'Supererogatory';
+
+  @override
+  String get suiviJeuneARattraper => 'To make up';
+
+  @override
+  String get suiviCetteSemaine => 'This week';
+
+  @override
+  String get suiviPlanLectureTitre => 'Reading plan';
+
+  @override
+  String get reglagesLangue => 'Language';
+
+  @override
+  String get reglagesTheme => 'Theme';
+
+  @override
+  String get reglagesTailleTexte => 'Text size';
+
+  @override
+  String get reglagesNotifications => 'Notifications';
+
+  @override
+  String get reglagesContrasteEleve => 'High contrast';
+
+  @override
+  String get reglagesAPropos => 'About';
+
+  @override
+  String get reglagesAProposSousTitre =>
+      'Open source · licences · report a bug';
+
+  @override
+  String get reglagesLecteurEcran => 'Screen reader';
+
+  @override
+  String get priereChangerLieu => 'Change location';
+
+  @override
+  String get priereCalendrierNote =>
+      'Hijri dates are calculated and may differ by ±1 day from local moon sighting.';
+
+  @override
+  String get priereEvenementNouvelAn => 'Islamic New Year';
+
+  @override
+  String get priereEvenementRamadan => 'Start of Ramadan';
+
+  @override
+  String get priereEvenementAidFitr => 'Eid al-Fitr';
+
+  @override
+  String get priereEvenementAidAdha => 'Eid al-Adha';
+
+  @override
+  String get priereEvenementAchoura => 'Ashura';
+
+  @override
+  String get priereEvenementMawlid => 'Mawlid';
+
+  @override
+  String get priereMoisPrecedent => 'Previous month';
+
+  @override
+  String get priereMoisSuivant => 'Next month';
+
+  @override
+  String get priereNotificationsActives => 'Prayer notifications enabled';
+
+  @override
+  String get priereNotificationsDesactivees => 'Notifications disabled';
+
+  @override
+  String get priereAucunRappel => 'No reminder';
+
+  @override
+  String priereRappelMinutes(int m) {
+    return '$m min before';
+  }
+
+  @override
+  String get priereAdhanDefaut => 'Default';
+
+  @override
+  String get priereNotifParPriere => 'Per-prayer notification';
+
+  @override
+  String get priereChourouqNote => 'Sunrise';
+
+  @override
+  String get priereQiblaNonDisponible => 'Compass not available on this device';
+
+  @override
+  String get priereAjustements => 'Manual adjustment ± minutes';
+
+  @override
+  String priereAjustementValeur(String valeur) {
+    return '$valeur min';
+  }
+
+  @override
+  String get ajustementMoins => 'Decrease';
+
+  @override
+  String get ajustementPlus => 'Increase';
+
+  @override
+  String get notifSonAdhan => 'Adhan sound';
+
+  @override
+  String get sonAdhanSysteme => 'Phone\'s default sound';
+
+  @override
+  String get sonAdhanSilencieux => 'Silent (vibration)';
+
+  @override
+  String get notifAutresAdhans => 'More adhan voices will be added later.';
+
+  @override
+  String get notifTest => 'Send a test notification';
+
+  @override
+  String get notifTestTitre => 'Test notification';
+
+  @override
+  String get notifTestCorps => 'Adhan notifications work on this phone.';
+
+  @override
+  String notifTitreAdhan(String priere, String heure) {
+    return '$priere · $heure';
+  }
+
+  @override
+  String get notifCorpsAdhan => 'It is time for prayer.';
+
+  @override
+  String notifTitreRappel(String priere, int minutes) {
+    return '$priere in $minutes min';
+  }
+
+  @override
+  String notifCorpsRappel(String heure) {
+    return 'At $heure';
+  }
+
+  @override
+  String notifCanalAdhan(String son) {
+    return 'Adhan — $son';
+  }
+
+  @override
+  String get notifCanalAdhanDescription =>
+      'Notification at the time of each prayer';
+
+  @override
+  String get notifCanalRappel => 'Reminders before prayer';
+
+  @override
+  String get notifCanalRappelDescription =>
+      'Reminder a few minutes before each prayer';
+
+  @override
+  String get notifIndisponibles => 'Notifications not available on this device';
+
+  @override
+  String get notifNonAutorisees => 'Notifications not allowed';
+
+  @override
+  String get notifPermissionTitre => 'Adhan notifications';
+
+  @override
+  String get notifPermissionExplication =>
+      'Allow notifications to be alerted at the time of each prayer, even when your phone is locked.';
+
+  @override
+  String get notifAutoriser => 'Allow notifications';
+
+  @override
+  String get notifRefusees =>
+      'Notifications denied. You can allow them in your phone settings.';
+
+  @override
+  String get notifModeExact => 'Exact alarms: on the minute';
+
+  @override
+  String get notifModeInexact =>
+      'Exact alarms not allowed: notifications may arrive a few minutes late';
+
+  @override
+  String get notifAlarmesExactesExplication =>
+      'For notifications on the minute, allow \"Alarms & reminders\" for Manārat.';
+
+  @override
+  String get notifAutoriserAlarmes => 'Allow exact alarms';
+
+  @override
+  String get notifFiabiliteTitre => 'Notification reliability';
+
+  @override
+  String get notifFiabiliteSuggestion =>
+      'On some phones, battery saving blocks scheduled notifications.';
+
+  @override
+  String get notifFiabiliteVoir => 'Tips';
+
+  @override
+  String get notifFiabiliteIntro =>
+      'On some phones (Xiaomi, Redmi, POCO, Huawei, Oppo, Vivo…), battery saving removes scheduled notifications. To receive the adhan on time:';
+
+  @override
+  String get notifFiabiliteEtape1 =>
+      'Allow Manārat to start automatically (autostart).';
+
+  @override
+  String get notifFiabiliteEtape2 =>
+      'Battery: choose \"No restrictions\" for Manārat.';
+
+  @override
+  String get notifFiabiliteEtape3 =>
+      'Lock Manārat in recent apps (padlock icon).';
+
+  @override
+  String get notifFiabiliteOuvrir => 'Open app settings';
+
+  @override
+  String get notifFiabiliteNote =>
+      'The exact name of these settings varies by phone. Autostart is often found in the Security app.';
+
+  @override
+  String get notifDiagnostic => 'Notification diagnostics';
+
+  @override
+  String get notifDiagDisponible => 'Notifications available';
+
+  @override
+  String get notifDiagAutorisees => 'Notifications allowed';
+
+  @override
+  String get notifDiagExactes => 'Exact alarms';
+
+  @override
+  String notifDiagEnAttente(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pending notifications on the device',
+      one: '1 pending notification on the device',
+      zero: 'No pending notification on the device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifDiagDerniere(String date) {
+    return 'Last scheduled: $date';
+  }
+
+  @override
+  String notifPlanifieesNombre(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n scheduled notifications',
+      one: '1 scheduled notification',
+      zero: 'No scheduled notification',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifAucunePlanifiee => 'No scheduled notification.';
+
+  @override
+  String get jeuneQuestion => 'Did you fast this day?';
+
+  @override
+  String get jeuneRamadan => 'Ramadan';
+
+  @override
+  String get jeuneSurerogatoire => 'Supererogatory';
+
+  @override
+  String get jeuneRattrapage => 'Make-up';
+
+  @override
+  String get jeuneNon => 'Not fasted';
+
+  @override
+  String get jeuneOui => 'Fasted';
+
+  @override
+  String get jeuneSupprimer => 'Remove';
+
+  @override
+  String get jeuneARattraper => 'To make up';
+
+  @override
+  String get jeuneDecalageRamadan => 'Ramadan start offset';
+
+  @override
+  String jeuneDecalageJour(int n) {
+    return '$n day';
+  }
+
+  @override
+  String get calendrierChangeDateMaghrib => 'Hijri date changes at Maghrib';
+
+  @override
+  String get calendrierChangeDateMinuit => 'Hijri date changes at midnight';
+
+  @override
+  String suiviSerieJours(int n) {
+    return '$n d';
+  }
+
+  @override
+  String get suiviPrieresEtJeune => 'Fasting & prayer tracking';
+
+  @override
+  String get suiviPriereFuture => 'Not yet time';
+
+  @override
+  String get profilEffacerDonnees => 'Erase my local data';
+
+  @override
+  String get profilEffacerConfirmation =>
+      'All local data (prayers, fasting, settings) will be deleted. This action cannot be undone.';
+
+  @override
+  String get profilEffacerBouton => 'Erase';
+
+  @override
+  String get hadithNiyyahIntro => 'The Prophet ﷺ said:';
+
+  @override
+  String get hadithNiyyahTexte =>
+      '\"Actions are but by intentions, and every person will have only what they intended.\"';
+
+  @override
+  String get hadithNiyyahSource =>
+      'Reported by Al-Bukhārī & Muslim — Book of Revelation, hadith no. 1';
+}
