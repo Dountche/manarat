@@ -28,7 +28,11 @@ object DonneesWidgets {
     const val ACTION_SELECTION = "com.dountche.manarat.WIDGET_SELECTION"
     const val ACTION_JEUNE = "com.dountche.manarat.WIDGET_JEUNE"
     const val ACTION_FERMER = "com.dountche.manarat.WIDGET_FERMER"
+    const val ACTION_MOIS = "com.dountche.manarat.WIDGET_MOIS"
+    const val EXTRA_DELTA = "delta"
     private const val CLE_SELECTION = "selection"
+    private const val CLE_MOIS = "decalage_mois"
+    private const val CLE_JOUR_NAVIGATION = "jour_navigation"
     const val EXTRA_ROUTE = "route"
     const val EXTRA_DATE = "date"
     const val EXTRA_CLE = "cle"
@@ -88,9 +92,46 @@ object DonneesWidgets {
     fun selection(contexte: Context): String? =
         preferences(contexte).getString(CLE_SELECTION, null)
 
+    /** Toucher une date la choisit ; la retoucher revient à aujourd'hui. */
     fun choisirSelection(contexte: Context, date: String?) {
-        preferences(contexte).edit().putString(CLE_SELECTION, date).apply()
+        val nouvelle = if (date != null && date == selection(contexte)) null else date
+        preferences(contexte).edit().putString(CLE_SELECTION, nouvelle).apply()
         mettreAJourTous(contexte)
+    }
+
+    /**
+     * Mois affiché, en écart au mois d'aujourd'hui (0 = mois en cours). La
+     * navigation et la date touchée ne valent que pour la journée : le
+     * lendemain, le widget revient de lui-même à aujourd'hui.
+     */
+    fun decalageMois(contexte: Context, aujourdhui: String): Int {
+        val p = preferences(contexte)
+        if (p.getString(CLE_JOUR_NAVIGATION, null) != aujourdhui) {
+            p.edit().remove(CLE_MOIS).remove(CLE_SELECTION).putString(CLE_JOUR_NAVIGATION, aujourdhui).apply()
+            return 0
+        }
+        return p.getInt(CLE_MOIS, 0)
+    }
+
+    fun changerMois(contexte: Context, delta: Int) {
+        val p = preferences(contexte)
+        p.edit()
+            .putInt(CLE_MOIS, p.getInt(CLE_MOIS, 0) + delta)
+            .remove(CLE_SELECTION)
+            .apply()
+        mettreAJourTous(contexte)
+    }
+
+    /** Indice du mois qui contient la date ISO dans « calendriers », ou -1. */
+    fun indiceCalendrier(donnees: JSONObject, date: String): Int {
+        val calendriers = donnees.optJSONArray("calendriers") ?: return -1
+        for (i in 0 until calendriers.length()) {
+            val cases = calendriers.getJSONObject(i).optJSONArray("cases") ?: continue
+            for (j in 0 until cases.length()) {
+                if (cases.getJSONObject(j).optString("date") == date) return i
+            }
+        }
+        return -1
     }
 
     /** Jeûne choisi dans le panneau : noté, puis le panneau se referme. */

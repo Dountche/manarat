@@ -27,6 +27,7 @@
             android:paddingStart="4dp"
             android:paddingEnd="4dp">
             <LinearLayout
+                android:id="@+id/w_entete_textes"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -57,6 +58,22 @@
                 android:maxLines="1"
                 android:textColor="@color/widget_texte_or"
                 android:textSize="14sp" />
+            <!-- Mois précédent / suivant (flèches inversées en arabe par le code). -->
+            <TextView
+                android:id="@+id/w_mois_prec"
+                android:layout_width="36dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:textColor="@color/widget_encre"
+                android:textSize="20sp" />
+            <TextView
+                android:id="@+id/w_mois_suiv"
+                android:layout_width="36dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:textColor="@color/widget_encre"
+                android:textSize="20sp" />
         </LinearLayout>
 
         <LinearLayout

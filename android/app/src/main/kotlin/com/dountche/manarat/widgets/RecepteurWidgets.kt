@@ -27,6 +27,8 @@ class RecepteurWidgets : BroadcastReceiver() {
             }
             DonneesWidgets.ACTION_SELECTION -> DonneesWidgets.choisirSelection(contexte, date)
             DonneesWidgets.ACTION_FERMER -> DonneesWidgets.choisirSelection(contexte, null)
+            DonneesWidgets.ACTION_MOIS ->
+                DonneesWidgets.changerMois(contexte, intention.getIntExtra(DonneesWidgets.EXTRA_DELTA, 0))
             DonneesWidgets.ACTION_JEUNE -> DonneesWidgets.noterJeune(
                 contexte,
                 date ?: return,

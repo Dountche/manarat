@@ -125,16 +125,20 @@ void main() {
 
     // Calendrier : mois en cours puis suivant, aujourd'hui avec 1 prière.
     final calendriers = (envois.last['calendriers']! as List).cast<Map<String, Object?>>();
-    expect(calendriers, hasLength(2));
+    expect(calendriers, hasLength(7));
     final aujourdhui = DateTime.now();
     final iso =
         '${aujourdhui.year}-${aujourdhui.month.toString().padLeft(2, '0')}-${aujourdhui.day.toString().padLeft(2, '0')}';
-    final cases = (calendriers.first['cases']! as List).cast<Map<String, Object?>>();
+    // Le mois en cours est au milieu : trois avant, trois après.
+    final cases = (calendriers[3]['cases']! as List).cast<Map<String, Object?>>();
     final caseDuJour = cases.singleWhere((c) => c['date'] == iso);
     expect(caseDuJour['prieres'], 1);
     expect(caseDuJour['aujourdhui'], isTrue);
     expect(calendriers.first['entetes'], hasLength(7));
     expect(calendriers.first['debut'], inInclusiveRange(0, 6));
+    expect(calendriers[3]['periode'], contains('–'));
+    expect(caseDuJour['hijri'], contains('${caseDuJour['numero']} '));
+    expect(caseDuJour['gregorien'], isNotEmpty);
 
     // Actions faites dans le widget, appli fermée : inscrites au retour.
     final hier = DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day - 1);
