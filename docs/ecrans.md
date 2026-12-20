@@ -15,8 +15,9 @@
 | 11 | Du'a (hub) | `/dua` | `lib/modules/dua/ecrans/dua.dart` | ✅ Module 2 : entrée Tasbih + « Invocations — Bientôt disponible » (seul « bientôt » prévu) |
 | 11b | Tasbih | `/dua/tasbih` | `lib/modules/dua/ecrans/tasbih.dart` | ✅ Module 2 : série de dhikr (par défaut 3 × 33), défilement visible et manuel, bip et cercle doré à l'objectif, toucher pour le suivant, objectifs 33/99/100/libre, annulation, remise à zéro, vibration, son, écran allumé (Android), Aujourd'hui/Total |
 | 12 | Apprendre | `/apprendre` | `lib/modules/apprendre/ecrans/apprendre.dart` | 🟡 Bientôt disponible |
-| 13 | Mon profil | `/profil` | `lib/modules/profil/ecrans/profil.dart` | ✅ Module 2 : prénom, série, niveau d'arabe / badges / favoris (grisés « Bientôt »), raccourcis, export JSON (partage), effacement des données locales |
+| 13 | Mon profil | `/profil` | `lib/modules/profil/ecrans/profil.dart` | ✅ Module 2 : prénom, série, niveau d'arabe / badges / favoris (grisés « Bientôt »), raccourcis (dont FAQ avant Paramètres), export JSON (partage), effacement des données locales |
 | 14 | Plan de lecture | `/profil/plan-lecture` | `lib/modules/suivi/ecrans/plan_lecture.dart` | 🟡 Bientôt disponible |
+| 13b | Questions fréquentes (FAQ de l'appli) | `/profil/faq` | `lib/modules/profil/ecrans/faq.dart` | ✅ Module 2 : 10 questions sur l'utilisation (fr/en, `assets/content/faq_appli.json`), aucun contenu religieux ; la FAQ « L'islam en 10 minutes » reste prévue dans Découvrir |
 | 15 | Paramètres | `/profil/reglages` | `lib/modules/profil/ecrans/parametres.dart` | ✅ Module 2 : thème, taille du texte, contraste élevé, langue, notifications, téléchargements, À propos |
 | 15b | Téléchargements | `/profil/reglages/telechargements` | `lib/modules/profil/ecrans/telechargements.dart` | ✅ État vide expliqué |
 | 15c | À propos | `/profil/reglages/a-propos` | `lib/modules/a_propos/ecrans/a_propos.dart` | ✅ Module 2 : version, slogan ; contact et code source masqués tant que non renseignés |

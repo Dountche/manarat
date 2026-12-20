@@ -50,7 +50,7 @@
 9. Fermer complètement l'app au milieu du 2e dhikr, rouvrir : même dhikr, même compteur, mêmes totaux.
 10. « Annuler le dernier » retire 1 ; « Remettre à zéro » demande confirmation et revient au 1er dhikr ; Aujourd'hui et Total restent.
 11. Réglages (roue dentée) : couper « Bip à l'objectif » → plus de bip ; couper la vibration → plus de vibration ; « Garder l'écran allumé » : l'écran ne se met pas en veille ; en quittant le Tasbih, la veille revient.
-12. Si le téléphone est en mode silencieux, le bip peut ne pas sonner (volume des notifications) : c'est normal.
+12. Le bip suit le **volume des médias** : s'il est à zéro, pas de bip. Changer d'objectif en cours (33 puis 99, 99 puis 33…) : le bip sonne à chaque objectif atteint, sans exception. Choisir un objectif déjà dépassé par le compteur (40 comptés, puis 33) : cercle doré et bip tout de suite.
 13. TalkBack : le bouton se lit « Compter, 17 », puis « Objectif atteint, 33. Toucher pour le dhikr suivant ».
 
 ### 5. Widgets Android
@@ -70,6 +70,7 @@
 
 ### 7. Profil (ajouts)
 1. Niveau d'arabe, Badges, Favoris : grisés avec « Bientôt », rien ne se passe au toucher.
+2. « Questions fréquentes », juste avant Paramètres : 10 questions ; toucher une question l'ouvre, retoucher la ferme. En anglais, le texte est en anglais ; en arabe, il reste en français (de gauche à droite).
 
 ### 8. Accueil
 1. Tasbih et Du'a ouvrent leur écran ; Coran, Cours et Découvrir sont grisés avec « Bientôt » (contenu pas encore là).
