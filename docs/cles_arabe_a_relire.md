@@ -246,5 +246,7 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `profilNiveauArabe` | Niveau d'arabe | Arabic level | Niveau d'arabe | repli |
 | `profilBadges` | Badges | Badges | Badges | repli |
 | `profilFavoris` | Favoris | Favourites | Favoris | repli |
+| `suiviCetteSemaine` | Cette semaine | This week | Cette semaine | repli |
+| `suiviBarreJour` | {jour} : {fait} prières sur 5 | {jour}: {fait} of 5 prayers | {jour} : {fait} prières sur 5 | repli |
 
 Les formats sans mot (`{degrees}° {direction}`, `{fait} / {total}`, coordonnées, `{priere} · {heure}`) n'ont rien à traduire.

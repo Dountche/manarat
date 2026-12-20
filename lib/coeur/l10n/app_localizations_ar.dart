@@ -603,7 +603,7 @@ class SAr extends S {
   String get suiviJeuneARattraper => 'قضاء';
 
   @override
-  String get suiviCetteSemaine => 'هذا الأسبوع';
+  String get suiviCetteSemaine => 'Cette semaine';
 
   @override
   String get suiviPlanLectureTitre => 'خطة القراءة';
@@ -1261,4 +1261,9 @@ class SAr extends S {
 
   @override
   String get profilFavoris => 'Favoris';
+
+  @override
+  String suiviBarreJour(String jour, int fait) {
+    return '$jour : $fait prières sur 5';
+  }
 }

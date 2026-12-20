@@ -5,7 +5,7 @@ import 'package:manarat/coeur/bd/base.dart';
 
 class DepotSuivi {
   DepotSuivi(this._bd, {DateTime Function()? horloge})
-      : _horloge = horloge ?? DateTime.now;
+    : _horloge = horloge ?? DateTime.now;
 
   final BaseDonnees _bd;
   final DateTime Function() _horloge;
@@ -17,37 +17,45 @@ class DepotSuivi {
 
   Future<void> basculerPriere(DateTime date, String clePriere) async {
     final jour = _jourDe(date);
-    final existant = await (_bd.select(_bd.journalPrieres)
-          ..where((t) => t.date.equals(jour) & t.clePriere.equals(clePriere)))
-        .getSingleOrNull();
+    final existant =
+        await (_bd.select(_bd.journalPrieres)..where(
+              (t) => t.date.equals(jour) & t.clePriere.equals(clePriere),
+            ))
+            .getSingleOrNull();
 
     if (existant != null && existant.accomplie) {
-      await (_bd.delete(_bd.journalPrieres)
-            ..where((t) => t.id.equals(existant.id)))
-          .go();
+      await (_bd.delete(
+        _bd.journalPrieres,
+      )..where((t) => t.id.equals(existant.id))).go();
     } else if (existant != null) {
-      await (_bd.update(_bd.journalPrieres)
-            ..where((t) => t.id.equals(existant.id)))
-          .write(JournalPrieresCompanion(
-        accomplie: const Value(true),
-        valideeA: Value(_horloge()),
-      ));
+      await (_bd.update(
+        _bd.journalPrieres,
+      )..where((t) => t.id.equals(existant.id))).write(
+        JournalPrieresCompanion(
+          accomplie: const Value(true),
+          valideeA: Value(_horloge()),
+        ),
+      );
     } else {
-      await _bd.into(_bd.journalPrieres).insert(JournalPrieresCompanion.insert(
-            date: jour,
-            clePriere: clePriere,
-            accomplie: const Value(true),
-            valideeA: Value(_horloge()),
-          ));
+      await _bd
+          .into(_bd.journalPrieres)
+          .insert(
+            JournalPrieresCompanion.insert(
+              date: jour,
+              clePriere: clePriere,
+              accomplie: const Value(true),
+              valideeA: Value(_horloge()),
+            ),
+          );
     }
     modifications.value++;
   }
 
   Future<Map<String, bool>> prieresParJour(DateTime date) async {
     final jour = _jourDe(date);
-    final lignes = await (_bd.select(_bd.journalPrieres)
-          ..where((t) => t.date.equals(jour)))
-        .get();
+    final lignes = await (_bd.select(
+      _bd.journalPrieres,
+    )..where((t) => t.date.equals(jour))).get();
     return {for (final l in lignes) l.clePriere: l.accomplie};
   }
 
@@ -56,12 +64,14 @@ class DepotSuivi {
     DateTime debut,
     DateTime fin,
   ) async {
-    final lignes = await (_bd.select(_bd.journalPrieres)
-          ..where((t) =>
-              t.date.isBiggerOrEqualValue(_jourDe(debut)) &
-              t.date.isSmallerThanValue(_jourDe(fin)) &
-              t.accomplie.equals(true)))
-        .get();
+    final lignes =
+        await (_bd.select(_bd.journalPrieres)..where(
+              (t) =>
+                  t.date.isBiggerOrEqualValue(_jourDe(debut)) &
+                  t.date.isSmallerThanValue(_jourDe(fin)) &
+                  t.accomplie.equals(true),
+            ))
+            .get();
     final compteur = <DateTime, int>{};
     for (final l in lignes) {
       final jour = _jourDe(l.date);
@@ -76,9 +86,9 @@ class DepotSuivi {
   /// Jours consécutifs à 5/5. La journée en cours ne casse pas la série tant
   /// qu'elle n'est pas terminée.
   Future<int> serieActuelle({DateTime? aujourdhui}) async {
-    final lignes = await (_bd.select(_bd.journalPrieres)
-          ..where((t) => t.accomplie.equals(true)))
-        .get();
+    final lignes = await (_bd.select(
+      _bd.journalPrieres,
+    )..where((t) => t.accomplie.equals(true))).get();
     final compteur = <DateTime, int>{};
     for (final l in lignes) {
       final jour = _jourDe(l.date);
@@ -99,19 +109,19 @@ class DepotSuivi {
 
   Future<void> basculerJeune(DateTime date, String type) async {
     final jour = _jourDe(date);
-    final existant = await (_bd.select(_bd.journalJeunes)
-          ..where((t) => t.date.equals(jour) & t.type.equals(type)))
-        .getSingleOrNull();
+    final existant =
+        await (_bd.select(_bd.journalJeunes)
+              ..where((t) => t.date.equals(jour) & t.type.equals(type)))
+            .getSingleOrNull();
 
     if (existant != null) {
-      await (_bd.delete(_bd.journalJeunes)
-            ..where((t) => t.id.equals(existant.id)))
-          .go();
+      await (_bd.delete(
+        _bd.journalJeunes,
+      )..where((t) => t.id.equals(existant.id))).go();
     } else {
-      await _bd.into(_bd.journalJeunes).insert(JournalJeunesCompanion.insert(
-            date: jour,
-            type: type,
-          ));
+      await _bd
+          .into(_bd.journalJeunes)
+          .insert(JournalJeunesCompanion.insert(date: jour, type: type));
     }
     modifications.value++;
   }
@@ -119,24 +129,29 @@ class DepotSuivi {
   /// Un seul type par jour ; `null` = non jeûné.
   Future<void> definirJeune(DateTime date, String? type) async {
     final jour = _jourDe(date);
-    await (_bd.delete(_bd.journalJeunes)..where((t) => t.date.equals(jour)))
-        .go();
+    await (_bd.delete(
+      _bd.journalJeunes,
+    )..where((t) => t.date.equals(jour))).go();
     if (type != null) {
-      await _bd.into(_bd.journalJeunes).insert(JournalJeunesCompanion.insert(
-            date: jour,
-            type: type,
-          ));
+      await _bd
+          .into(_bd.journalJeunes)
+          .insert(JournalJeunesCompanion.insert(date: jour, type: type));
     }
     modifications.value++;
   }
 
   /// Type de jeûne par jour, sur [debut, fin).
-  Future<Map<DateTime, String>> jeunesEntre(DateTime debut, DateTime fin) async {
-    final lignes = await (_bd.select(_bd.journalJeunes)
-          ..where((t) =>
-              t.date.isBiggerOrEqualValue(_jourDe(debut)) &
-              t.date.isSmallerThanValue(_jourDe(fin))))
-        .get();
+  Future<Map<DateTime, String>> jeunesEntre(
+    DateTime debut,
+    DateTime fin,
+  ) async {
+    final lignes =
+        await (_bd.select(_bd.journalJeunes)..where(
+              (t) =>
+                  t.date.isBiggerOrEqualValue(_jourDe(debut)) &
+                  t.date.isSmallerThanValue(_jourDe(fin)),
+            ))
+            .get();
     return {for (final l in lignes) _jourDe(l.date): l.type};
   }
 
@@ -146,13 +161,12 @@ class DepotSuivi {
   Future<Map<DateTime, String>> joursJeuneParMoisAvecType(
     int annee,
     int mois,
-  ) =>
-      jeunesEntre(DateTime(annee, mois), DateTime(annee, mois + 1));
+  ) => jeunesEntre(DateTime(annee, mois), DateTime(annee, mois + 1));
 
   Future<int> compteurJeuneParType(String type) async {
-    final lignes = await (_bd.select(_bd.journalJeunes)
-          ..where((t) => t.type.equals(type)))
-        .get();
+    final lignes = await (_bd.select(
+      _bd.journalJeunes,
+    )..where((t) => t.type.equals(type))).get();
     return lignes.length;
   }
 
@@ -166,7 +180,11 @@ class DepotSuivi {
     final h = HijriCalendar();
     final longueur = h.getDaysInMonth(anneeHegirienne, 9);
     final premier = h.hijriToGregorian(anneeHegirienne, 9, 1);
-    final dernier = HijriCalendar().hijriToGregorian(anneeHegirienne, 9, longueur);
+    final dernier = HijriCalendar().hijriToGregorian(
+      anneeHegirienne,
+      9,
+      longueur,
+    );
     return (
       debut: DateTime(premier.year, premier.month, premier.day + decalage),
       fin: DateTime(dernier.year, dernier.month, dernier.day + 1 + decalage),
@@ -196,8 +214,7 @@ class DepotSuivi {
   Future<Set<DateTime>> _joursJeunesDansPeriode(
     DateTime debut,
     DateTime fin,
-  ) async =>
-      (await jeunesEntre(debut, fin)).keys.toSet();
+  ) async => (await jeunesEntre(debut, fin)).keys.toSet();
 
   Future<int> joursManquesRamadan({
     required DateTime aujourdhui,
@@ -253,8 +270,7 @@ class DepotSuivi {
   int longueurRamadan({
     required DateTime aujourdhui,
     required int decalageRamadan,
-  }) =>
-      infoRamadan(aujourdhui, decalageRamadan).longueur;
+  }) => infoRamadan(aujourdhui, decalageRamadan).longueur;
 
   Future<void> effacerToutesDonnees() async {
     await _bd.delete(_bd.journalPrieres).go();
@@ -266,5 +282,6 @@ class DepotSuivi {
 
   DateTime _jourDe(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
 
-  DateTime _veille(DateTime jour) => DateTime(jour.year, jour.month, jour.day - 1);
+  DateTime _veille(DateTime jour) =>
+      DateTime(jour.year, jour.month, jour.day - 1);
 }

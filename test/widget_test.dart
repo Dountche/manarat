@@ -138,6 +138,12 @@ void main() {
     await tester.scrollUntilVisible(find.text('Appuyer pour marquer le jeûne'), 200,
         scrollable: listeSuivi);
     expect(find.text('Appuyer pour marquer le jeûne'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Cette semaine'), 200,
+        scrollable: listeSuivi);
+    expect(
+      find.byWidgetPredicate((w) => w is Semantics && (w.properties.label ?? '').endsWith('prières sur 5')),
+      findsNWidgets(7),
+    );
 
     await arreter(tester);
   });

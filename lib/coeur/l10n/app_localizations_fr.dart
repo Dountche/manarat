@@ -1266,4 +1266,9 @@ class SFr extends S {
 
   @override
   String get profilFavoris => 'Favoris';
+
+  @override
+  String suiviBarreJour(String jour, int fait) {
+    return '$jour : $fait prières sur 5';
+  }
 }

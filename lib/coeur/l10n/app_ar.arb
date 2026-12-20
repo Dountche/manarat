@@ -288,7 +288,7 @@
   "suiviJeuneRamadan": "رمضان",
   "suiviJeuneSurerogatoires": "نوافل",
   "suiviJeuneARattraper": "قضاء",
-  "suiviCetteSemaine": "هذا الأسبوع",
+  "suiviCetteSemaine": "Cette semaine",
   "suiviPlanLectureTitre": "خطة القراءة",
   "reglagesLangue": "اللغة",
   "reglagesTheme": "المظهر",
@@ -563,5 +563,6 @@
   "priereAbrevSoubh": "S",
   "profilNiveauArabe": "Niveau d'arabe",
   "profilBadges": "Badges",
-  "profilFavoris": "Favoris"
+  "profilFavoris": "Favoris",
+  "suiviBarreJour": "{jour} : {fait} prières sur 5"
 }
