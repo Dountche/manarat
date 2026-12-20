@@ -23,9 +23,17 @@ import org.json.JSONObject
  */
 class WidgetSuivi : AppWidgetProvider() {
     override fun onUpdate(contexte: Context, gestionnaire: AppWidgetManager, ids: IntArray) {
-        val vue = construire(contexte)
-        ids.forEach { gestionnaire.updateAppWidget(it, vue) }
+        ids.forEach { gestionnaire.updateAppWidget(it, construire(contexte, DonneesWidgets.hauteurDp(gestionnaire, it))) }
         DonneesWidgets.planifier(contexte)
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        contexte: Context,
+        gestionnaire: AppWidgetManager,
+        id: Int,
+        options: android.os.Bundle,
+    ) {
+        gestionnaire.updateAppWidget(id, construire(contexte, DonneesWidgets.hauteurDp(gestionnaire, id)))
     }
 
     override fun onDisabled(contexte: Context) {
@@ -49,8 +57,16 @@ class WidgetSuivi : AppWidgetProvider() {
             R.id.w_c35, R.id.w_c36, R.id.w_c37, R.id.w_c38, R.id.w_c39, R.id.w_c40, R.id.w_c41,
         )
 
-        fun construire(contexte: Context): RemoteViews {
+        private val options = intArrayOf(R.id.w_opt0, R.id.w_opt1, R.id.w_opt2)
+
+        /** En dessous, la ligne « Jeûne » est masquée : le point or du calendrier suffit. */
+        private const val HAUTEUR_LIGNE_JEUNE_DP = 270
+
+        fun construire(contexte: Context, hauteurDp: Int = 0): RemoteViews {
             val vue = RemoteViews(contexte.packageName, R.layout.widget_suivi)
+            vue.setViewVisibility(R.id.w_panneau, View.GONE)
+            vue.setViewVisibility(R.id.w_ligne_jeune,
+                if (hauteurDp in 1 until HAUTEUR_LIGNE_JEUNE_DP) View.GONE else View.VISIBLE)
             val ouvrir = DonneesWidgets.ouvrir(contexte, "/profil/suivi", 2)
             vue.setOnClickPendingIntent(R.id.w_entete, ouvrir)
             vue.setOnClickPendingIntent(R.id.w_message, ouvrir)
@@ -74,7 +90,10 @@ class WidgetSuivi : AppWidgetProvider() {
             vue.setTextViewText(R.id.w_gregorien, jour.optString("gregorien"))
 
             prieres(contexte, vue, jour, date, maintenant)
-            calendrier(contexte, vue, DonneesWidgets.calendrierDuJour(donnees, date))
+            val selection = DonneesWidgets.selection(contexte)
+            val calendrier = DonneesWidgets.calendrierDuJour(donnees, date)
+            calendrier(contexte, vue, calendrier, selection)
+            panneau(contexte, vue, donnees, selection?.let { DonneesWidgets.caseDuJour(donnees, it) })
 
             vue.setTextViewText(R.id.w_jeune_titre, DonneesWidgets.libelle(donnees, "jeune"))
             vue.setTextViewText(
@@ -119,8 +138,60 @@ class WidgetSuivi : AppWidgetProvider() {
             }
         }
 
+        private fun diffuser(contexte: Context, code: Int, action: String, uri: String, remplir: Intent.() -> Unit) =
+            PendingIntent.getBroadcast(
+                contexte, code,
+                Intent(contexte, RecepteurWidgets::class.java).setAction(action).setData(Uri.parse(uri)).apply(remplir),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+
+        /** Panneau du bas : « As-tu jeûné ce jour ? », mêmes choix que dans l'appli. */
+        private fun panneau(contexte: Context, vue: RemoteViews, donnees: JSONObject, case: JSONObject?) {
+            val textes = donnees.optJSONObject("jeune")
+            if (case == null || textes == null || case.optBoolean("futur")) return
+            val date = case.optString("date")
+            vue.setViewVisibility(R.id.w_panneau, View.VISIBLE)
+            vue.setTextViewText(R.id.w_panneau_titre, textes.optString("question"))
+            vue.setTextViewText(R.id.w_panneau_date, case.optString("description").split(", ").take(2).joinToString(" · "))
+            vue.setOnClickPendingIntent(R.id.w_panneau_fermer,
+                diffuser(contexte, 300, DonneesWidgets.ACTION_FERMER, "manarat://widget/fermer") {})
+            vue.setContentDescription(R.id.w_panneau_fermer, DonneesWidgets.libelle(donnees, "fermer"))
+
+            val choix = textes.optJSONArray(if (case.optBoolean("ramadan")) "ramadan" else "autres")
+            val valeurs = mutableListOf<String?>()
+            val libelles = mutableListOf<String>()
+            for (i in 0 until (choix?.length() ?: 0)) {
+                val o = choix!!.getJSONArray(i)
+                valeurs += o.optString(0)
+                libelles += o.optString(1)
+            }
+            valeurs += null
+            libelles += textes.optString("non")
+            val actuel = if (case.isNull("jeune")) null else case.optString("jeune")
+            val choisie = contexte.getColor(R.color.widget_sur_primaire)
+            val normale = contexte.getColor(R.color.widget_encre)
+            for (i in options.indices) {
+                if (i >= valeurs.size) {
+                    vue.setViewVisibility(options[i], View.GONE)
+                    continue
+                }
+                val estActuel = valeurs[i] == actuel
+                vue.setViewVisibility(options[i], View.VISIBLE)
+                vue.setTextViewText(options[i], if (estActuel) "✓ ${libelles[i]}" else libelles[i])
+                vue.setTextColor(options[i], if (estActuel) choisie else normale)
+                vue.setInt(options[i], "setBackgroundResource",
+                    if (estActuel) R.drawable.widget_option_choisie else R.drawable.widget_option)
+                val valeur = valeurs[i]
+                vue.setOnClickPendingIntent(options[i],
+                    diffuser(contexte, 310 + i, DonneesWidgets.ACTION_JEUNE, "manarat://widget/jeune/$date/${valeur ?: "non"}") {
+                        putExtra(DonneesWidgets.EXTRA_DATE, date)
+                        if (valeur != null) putExtra(DonneesWidgets.EXTRA_VALEUR, valeur)
+                    })
+            }
+        }
+
         /** Mois hégirien : fond selon les prières (1–2, 3–4, 5), point or si jeûne. */
-        private fun calendrier(contexte: Context, vue: RemoteViews, calendrier: JSONObject?) {
+        private fun calendrier(contexte: Context, vue: RemoteViews, calendrier: JSONObject?, selection: String?) {
             vue.setViewVisibility(R.id.w_grille, if (calendrier == null) View.GONE else View.VISIBLE)
             if (calendrier == null) return
             val titres = calendrier.optJSONArray("entetes")
@@ -164,6 +235,7 @@ class WidgetSuivi : AppWidgetProvider() {
                 }
                 vue.setTextViewText(cases[i], texte)
                 val fond = when {
+                    c.optString("date") == selection -> R.drawable.widget_case_selection
                     prieres >= 5 -> if (aujourdhui) R.drawable.widget_case_5_auj else R.drawable.widget_case_5
                     prieres >= 3 -> if (aujourdhui) R.drawable.widget_case_3_auj else R.drawable.widget_case_3
                     prieres >= 1 -> if (aujourdhui) R.drawable.widget_case_1_auj else R.drawable.widget_case_1
@@ -172,19 +244,13 @@ class WidgetSuivi : AppWidgetProvider() {
                 vue.setInt(cases[i], "setBackgroundResource", fond)
                 vue.setContentDescription(cases[i], c.optString("description"))
                 // Jeûne : jamais pour un jour à venir (comme dans l'appli).
+                val date = c.optString("date")
                 val intention = if (futur) {
                     null
                 } else {
-                    val date = c.optString("date")
-                    PendingIntent.getActivity(
-                        contexte, 100 + i,
-                        Intent(contexte, ActiviteJeuneWidget::class.java)
-                            .setData(Uri.parse("manarat://widget/jeune/$date"))
-                            .putExtra(DonneesWidgets.EXTRA_DATE, date)
-                            .putExtra(DonneesWidgets.EXTRA_RAMADAN, c.optBoolean("ramadan"))
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                    )
+                    diffuser(contexte, 100 + i, DonneesWidgets.ACTION_SELECTION, "manarat://widget/jour/$date") {
+                        putExtra(DonneesWidgets.EXTRA_DATE, date)
+                    }
                 }
                 vue.setOnClickPendingIntent(cases[i], intention)
             }

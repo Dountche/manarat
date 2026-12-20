@@ -12,9 +12,18 @@ import org.json.JSONObject
 /** Widget « Horaires de prière » : compte à rebours et horaires du jour. */
 class WidgetHoraires : AppWidgetProvider() {
     override fun onUpdate(contexte: Context, gestionnaire: AppWidgetManager, ids: IntArray) {
-        val vue = construire(contexte)
-        ids.forEach { gestionnaire.updateAppWidget(it, vue) }
+        ids.forEach { gestionnaire.updateAppWidget(it, construire(contexte, DonneesWidgets.hauteurDp(gestionnaire, it))) }
         DonneesWidgets.planifier(contexte)
+    }
+
+    /** Taille changée par l'utilisateur : version compacte sur une seule rangée. */
+    override fun onAppWidgetOptionsChanged(
+        contexte: Context,
+        gestionnaire: AppWidgetManager,
+        id: Int,
+        options: android.os.Bundle,
+    ) {
+        gestionnaire.updateAppWidget(id, construire(contexte, DonneesWidgets.hauteurDp(gestionnaire, id)))
     }
 
     override fun onDisabled(contexte: Context) {
@@ -27,8 +36,14 @@ class WidgetHoraires : AppWidgetProvider() {
         private val heures =
             intArrayOf(R.id.w_p0_heure, R.id.w_p1_heure, R.id.w_p2_heure, R.id.w_p3_heure, R.id.w_p4_heure)
 
-        fun construire(contexte: Context): RemoteViews {
+        /** En dessous, on masque lieu, date et « Prochaine prière » pour tenir sur une rangée. */
+        private const val HAUTEUR_COMPACTE_DP = 110
+
+        fun construire(contexte: Context, hauteurDp: Int = 0): RemoteViews {
             val vue = RemoteViews(contexte.packageName, R.layout.widget_horaires)
+            val compact = hauteurDp in 1 until HAUTEUR_COMPACTE_DP
+            vue.setViewVisibility(R.id.w_ligne_haut, if (compact) View.GONE else View.VISIBLE)
+            vue.setViewVisibility(R.id.w_prochaine_libelle, if (compact) View.GONE else View.VISIBLE)
             vue.setOnClickPendingIntent(R.id.w_racine, DonneesWidgets.ouvrir(contexte, "/priere", 1))
             val donnees = DonneesWidgets.lire(contexte)
                 ?: return message(vue, contexte.getString(R.string.widget_ouvrir))

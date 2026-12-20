@@ -12,4 +12,6 @@
     <color name="widget_case_3">#663FB59E</color>
     <color name="widget_case_5">#C03FB59E</color>
     <color name="widget_or">#FFD9A441</color>
+    <!-- Panneau du jeûne, un ton au-dessus du fond du widget. -->
+    <color name="widget_panneau">#FF194040</color>
 </resources>
