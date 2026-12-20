@@ -72,6 +72,29 @@ void main() {
     expect(s.serie.map((e) => e.objectif), [33, 99, 99]);
   });
 
+  test('33 atteint puis objectif passé à 99 : le 99e déclenche encore le signal', () async {
+    final s = await ouvrir();
+    for (var i = 0; i < 33; i++) {
+      s.toucher();
+    }
+    expect(s.objectifAtteint, isTrue);
+    expect(s.choisirObjectif(99), isFalse);
+    expect(s.objectifAtteint, isFalse);
+    var r = ToucherTasbih.compte;
+    for (var i = 0; i < 66; i++) {
+      r = s.toucher();
+    }
+    expect(s.compteur, 99);
+    expect(r, ToucherTasbih.objectifAtteint);
+    // Objectif abaissé sous le compteur : atteint aussitôt, signalé.
+    await s.allerA(1);
+    for (var i = 0; i < 40; i++) {
+      s.toucher();
+    }
+    expect(s.choisirObjectif(33), isTrue);
+    expect(s.objectifAtteint, isTrue);
+  });
+
   test('libre : jamais doré ; défilement manuel', () async {
     final s = await ouvrir();
     s.choisirObjectif(null);
