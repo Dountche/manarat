@@ -5,11 +5,15 @@ import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:manarat/coeur/appli.dart';
 import 'package:manarat/coeur/l10n/app_localizations.dart';
 import 'package:manarat/modules/priere/services/calcul_priere.dart';
 import 'package:manarat/modules/priere/services/libelles_priere.dart';
+import 'package:manarat/modules/suivi/services/depot_suivi.dart';
 
 /// Nombre de jours d'avance transmis aux widgets : ils restent justes une
 /// semaine sans que l'appli soit ouverte.
@@ -30,6 +34,37 @@ class JourWidget {
   final String? jeune;
 }
 
+/// Mois hégirien affiché par le widget de suivi (comme le calendrier du Suivi).
+class CalendrierWidget {
+  const CalendrierWidget({
+    required this.annee,
+    required this.mois,
+    required this.jours,
+    required this.comptes,
+    required this.jeunes,
+    required this.aujourdhui,
+    required this.premierJourSemaine,
+    required this.entetes,
+    required this.decalageRamadan,
+  });
+
+  final int annee;
+  final int mois;
+
+  /// Jours civils du mois hégirien, du 1er au dernier.
+  final List<DateTime> jours;
+  final Map<DateTime, int> comptes;
+  final Map<DateTime, String> jeunes;
+  final DateTime aujourdhui;
+
+  /// 0 = dimanche (convention de MaterialLocalizations).
+  final int premierJourSemaine;
+
+  /// Sept initiales, dans l'ordre d'affichage.
+  final List<String> entetes;
+  final int decalageRamadan;
+}
+
 /// Construit le contenu JSON lu par les widgets Android. Tous les textes
 /// sont déjà traduits : le code natif ne fait qu'afficher.
 Map<String, Object?> construireDonneesWidgets({
@@ -37,6 +72,7 @@ Map<String, Object?> construireDonneesWidgets({
   required List<JourWidget> jours,
   required bool changeAuMaghrib,
   String? lieu,
+  List<CalendrierWidget> calendriers = const [],
 }) {
   String typeJeune(String type) => switch (type) {
     'ramadan' => s.jeuneRamadan,
@@ -66,6 +102,26 @@ Map<String, Object?> construireDonneesWidgets({
       'jeune': s.widgetJeune,
       'pasDeJeune': s.widgetPasDeJeune,
     },
+    'jeune': {
+      'question': s.jeuneQuestion,
+      'ramadan': [
+        ['ramadan', s.jeuneOui],
+      ],
+      'autres': [
+        ['surerogatoire', s.jeuneSurerogatoire],
+        ['rattrapage', s.jeuneRattrapage],
+      ],
+      'non': s.jeuneNon,
+      'libelles': {
+        'ramadan': s.jeuneRamadan,
+        'surerogatoire': s.jeuneSurerogatoire,
+        'rattrapage': s.jeuneRattrapage,
+      },
+    },
+    // Mois en cours et suivant : le widget passe seul au mois suivant.
+    'calendriers': [
+      for (final c in calendriers) _calendrierJson(s, c, typeJeune),
+    ],
     'jours': [
       for (final j in jours)
         () {
@@ -105,6 +161,43 @@ Map<String, Object?> construireDonneesWidgets({
   };
 }
 
+Map<String, Object?> _calendrierJson(
+  S s,
+  CalendrierWidget c,
+  String Function(String) typeJeune,
+) {
+  final premier = c.jours.first;
+  return {
+    'titre': '${nomMoisHegirien(s, c.mois)} ${c.annee}',
+    'entetes': c.entetes,
+    // Cases vides avant le 1er du mois.
+    'debut': (premier.weekday % 7 - c.premierJourSemaine + 7) % 7,
+    'cases': [
+      for (var i = 0; i < c.jours.length; i++)
+        () {
+          final jour = c.jours[i];
+          final fait = c.comptes[jour] ?? 0;
+          final jeune = c.jeunes[jour];
+          return {
+            'numero': i + 1,
+            'date': _dateIso(jour),
+            'prieres': fait,
+            'jeune': jeune,
+            'futur': jour.isAfter(c.aujourdhui),
+            'aujourdhui': jour == c.aujourdhui,
+            'ramadan': DepotSuivi.estJourRamadan(jour, c.decalageRamadan),
+            'description': [
+              '${i + 1} ${nomMoisHegirien(s, c.mois)}',
+              formaterDateGregorienne(s, jour),
+              s.suiviPrieresSur(fait, 5),
+              ?(jeune == null ? null : typeJeune(jeune)),
+            ].join(', '),
+          };
+        }(),
+    ],
+  };
+}
+
 String _dateIso(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -126,7 +219,14 @@ class ServiceWidgets {
   Object? _derniersHoraires;
   Future<void> _file = Future.value();
 
+  AppLifecycleListener? _cycle;
+
   void demarrer() {
+    // Coches faites depuis le widget, appli fermée : appliquées au retour.
+    _cycle = AppLifecycleListener(
+      onResume: () => unawaited(appliquerActions()),
+    );
+    unawaited(appliquerActions());
     serviceHoraires.addListener(_horairesChanges);
     reglages.addListener(_demander);
     depotSuivi.modifications.addListener(_demander);
@@ -212,10 +312,57 @@ class ServiceWidgets {
           );
         }(),
     ];
+    final materiel = await GlobalMaterialLocalizations.delegate.load(
+      Locale(reglages.langue),
+    );
+    final premierJour = materiel.firstDayOfWeekIndex;
+    final entetes = [
+      for (var i = 0; i < 7; i++)
+        materiel.narrowWeekdays[(premierJour + i) % 7],
+    ];
+    final hijri = HijriCalendar.fromDate(aujourdhui);
+    final calendriers = <CalendrierWidget>[];
+    for (final (annee, mois) in [
+      (hijri.hYear, hijri.hMonth),
+      hijri.hMonth == 12
+          ? (hijri.hYear + 1, 1)
+          : (hijri.hYear, hijri.hMonth + 1),
+    ]) {
+      final outil = HijriCalendar();
+      final joursMois = [
+        for (var n = 1; n <= outil.getDaysInMonth(annee, mois); n++)
+          () {
+            final g = outil.hijriToGregorian(annee, mois, n);
+            return DateTime(g.year, g.month, g.day);
+          }(),
+      ];
+      final finMois = DateTime(
+        joursMois.last.year,
+        joursMois.last.month,
+        joursMois.last.day + 1,
+      );
+      calendriers.add(
+        CalendrierWidget(
+          annee: annee,
+          mois: mois,
+          jours: joursMois,
+          comptes: await depotSuivi.compteurPrieresEntre(
+            joursMois.first,
+            finMois,
+          ),
+          jeunes: await depotSuivi.jeunesEntre(joursMois.first, finMois),
+          aujourdhui: aujourdhui,
+          premierJourSemaine: premierJour,
+          entetes: entetes,
+          decalageRamadan: reglages.decalageRamadan,
+        ),
+      );
+    }
     final donnees = jsonEncode(
       construireDonneesWidgets(
         s: s,
         jours: jours,
+        calendriers: calendriers,
         changeAuMaghrib: reglages.dateChangeMaghrib,
         lieu: position == null
             ? null
@@ -231,10 +378,51 @@ class ServiceWidgets {
     }
   }
 
+  /// Prières cochées et jeûnes notés depuis le widget de suivi : le code
+  /// natif les garde en file, l'appli les inscrit dans la base.
+  Future<void> appliquerActions() async {
+    String? json;
+    try {
+      json = await _canal.invokeMethod<String>('lireActions');
+    } on MissingPluginException {
+      return;
+    } on PlatformException catch (e) {
+      debugPrint('Widgets : $e');
+      return;
+    }
+    if (json == null || json.isEmpty) return;
+    await appliquerActionsWidget(json);
+  }
+
   void dispose() {
+    _cycle?.dispose();
     _minuterie?.cancel();
     serviceHoraires.removeListener(_horairesChanges);
     reglages.removeListener(_demander);
     depotSuivi.modifications.removeListener(_demander);
+  }
+}
+
+/// Inscrit dans la base les actions faites depuis le widget (valeurs
+/// absolues : rejouer une action ne change rien).
+Future<void> appliquerActionsWidget(String json) async {
+  final actions = jsonDecode(json) as List;
+  for (final a in actions.cast<Map<String, Object?>>()) {
+    final date = DateTime.tryParse(a['date'] as String? ?? '');
+    if (date == null) continue;
+    final jour = DateTime(date.year, date.month, date.day);
+    switch (a['type']) {
+      case 'priere':
+        final cle = a['cle'] as String?;
+        final valeur = a['valeur'] == true;
+        if (cle == null || !clesPrieres.contains(cle)) continue;
+        final actuel = (await depotSuivi.prieresParJour(jour))[cle] ?? false;
+        if (actuel != valeur) await depotSuivi.basculerPriere(jour, cle);
+      case 'jeune':
+        final type = a['valeur'] as String?;
+        const types = ['ramadan', 'surerogatoire', 'rattrapage'];
+        if (type != null && !types.contains(type)) continue;
+        await depotSuivi.definirJeune(jour, type);
+    }
   }
 }

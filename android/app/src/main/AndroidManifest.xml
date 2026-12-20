@@ -78,6 +78,14 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_suivi_info" />
         </receiver>
+        <!-- Choix du jeûne depuis une date du widget de suivi : petite fenêtre, sans ouvrir l'appli. -->
+        <activity
+            android:name=".widgets.ActiviteJeuneWidget"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity="com.dountche.manarat.jeune"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <!-- Rafraîchissement à l'heure de prière, à minuit, au démarrage et au changement d'heure. -->
         <receiver
             android:name=".widgets.RecepteurWidgets"

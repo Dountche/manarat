@@ -55,6 +55,7 @@ class MainActivity : FlutterActivity() {
                             resultat.success(null)
                         }
                     }
+                    "lireActions" -> resultat.success(DonneesWidgets.lireEtViderActions(applicationContext))
                     "routeInitiale" -> {
                         val route = intent?.getStringExtra(DonneesWidgets.EXTRA_ROUTE)
                         intent?.removeExtra(DonneesWidgets.EXTRA_ROUTE)

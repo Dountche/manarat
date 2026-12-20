@@ -123,10 +123,44 @@ void main() {
     final prieres = ((envois.last['jours']! as List).first as Map)['prieres'] as List;
     expect((prieres.first as Map)['faite'], isTrue);
 
+    // Calendrier : mois en cours puis suivant, aujourd'hui avec 1 prière.
+    final calendriers = (envois.last['calendriers']! as List).cast<Map<String, Object?>>();
+    expect(calendriers, hasLength(2));
+    final aujourdhui = DateTime.now();
+    final iso =
+        '${aujourdhui.year}-${aujourdhui.month.toString().padLeft(2, '0')}-${aujourdhui.day.toString().padLeft(2, '0')}';
+    final cases = (calendriers.first['cases']! as List).cast<Map<String, Object?>>();
+    final caseDuJour = cases.singleWhere((c) => c['date'] == iso);
+    expect(caseDuJour['prieres'], 1);
+    expect(caseDuJour['aujourdhui'], isTrue);
+    expect(calendriers.first['entetes'], hasLength(7));
+    expect(calendriers.first['debut'], inInclusiveRange(0, 6));
+
+    // Actions faites dans le widget, appli fermée : inscrites au retour.
+    final hier = DateTime(aujourdhui.year, aujourdhui.month, aujourdhui.day - 1);
+    final isoHier =
+        '${hier.year}-${hier.month.toString().padLeft(2, '0')}-${hier.day.toString().padLeft(2, '0')}';
+    await appliquerActionsWidget(jsonEncode([
+      {'type': 'priere', 'date': isoHier, 'cle': 'asr', 'valeur': true},
+      {'type': 'priere', 'date': isoHier, 'cle': 'asr', 'valeur': true},
+      {'type': 'jeune', 'date': isoHier, 'valeur': 'surerogatoire'},
+      {'type': 'priere', 'date': isoHier, 'cle': 'inconnue', 'valeur': true},
+    ]));
+    expect((await depotSuivi.prieresParJour(hier))['asr'], isTrue);
+    expect((await depotSuivi.jeunesEntre(hier, aujourdhui)).values, ['surerogatoire']);
+    await appliquerActionsWidget(jsonEncode([
+      {'type': 'priere', 'date': isoHier, 'cle': 'asr', 'valeur': false},
+      {'type': 'jeune', 'date': isoHier, 'valeur': null},
+    ]));
+    expect((await depotSuivi.prieresParJour(hier))['asr'] ?? false, isFalse);
+    expect(await depotSuivi.jeunesEntre(hier, aujourdhui), isEmpty);
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    final avant = envois.length;
+
     // Même contenu : rien n'est renvoyé.
     await reglages.changerLangue('fr');
     await Future<void>.delayed(const Duration(milliseconds: 900));
-    expect(envois, hasLength(2));
+    expect(envois, hasLength(avant));
 
     serviceWidgets.dispose();
     serviceHoraires.dispose();

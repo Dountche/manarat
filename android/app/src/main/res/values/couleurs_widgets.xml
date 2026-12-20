@@ -15,4 +15,9 @@
     <color name="widget_sur_primaire">#FFFFFFFF</color>
     <color name="widget_texte_or">#FF76560F</color>
     <color name="widget_contour">#FF7E7360</color>
+    <!-- Calendrier du widget : intensité selon les prières accomplies (1–2, 3–4, 5), comme dans l'appli. -->
+    <color name="widget_case_1">#231F7A6B</color>
+    <color name="widget_case_3">#501F7A6B</color>
+    <color name="widget_case_5">#B41F7A6B</color>
+    <color name="widget_or">#FFD9A441</color>
 </resources>
