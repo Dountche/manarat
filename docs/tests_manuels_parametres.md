@@ -54,13 +54,13 @@
 13. TalkBack : le bouton se lit « Compter, 17 », puis « Objectif atteint, 33. Toucher pour le dhikr suivant ».
 
 ### 5. Widgets Android
-1. Retirer puis reposer les deux widgets (appui long sur l'écran d'accueil → Widgets → Manārat) : la nouvelle taille du widget de suivi (4 × 4) ne s'applique qu'à un widget reposé.
-2. **Horaires** : il doit être bas (environ 2 rangées), contenu centré. S'il reste trop haut sur ton lanceur, appui long sur le widget → poignées → réduire la hauteur (descend jusqu'à une rangée). Dis-moi la hauteur obtenue par défaut.
-3. Horaires : prochaine prière et compte à rebours ; il passe à la prière suivante à l'heure ; un toucher ouvre l'onglet Prière.
-4. **Calendrier et suivi** : on voit le mois hégirien en grille, les jours colorés selon les prières (clair 1–2, moyen 3–4, plein 5), aujourd'hui entouré d'or.
-5. Toucher le rond d'une prière déjà passée : il se remplit **sans ouvrir l'appli**, et la couleur du jour dans le calendrier change. Re-toucher : il se vide. Une prière dont l'heure n'est pas venue ne réagit pas.
-6. Toucher une date passée (ou aujourd'hui) : une petite fenêtre « As-tu jeûné ce jour ? » s'ouvre par-dessus l'écran d'accueil ; choisir Surérogatoire → un point or apparaît sur la date. En Ramadan, le choix est « Jeûné / Non jeûné ». Une date à venir ne réagit pas.
-7. Toucher l'en-tête (date) : l'appli s'ouvre sur le Suivi, et les coches faites depuis le widget y sont (Soubh, jours, jeûne).
+1. Retirer puis reposer les deux widgets (appui long sur l'écran d'accueil → Widgets → Manārat) : la taille par défaut ne s'applique qu'à un widget reposé.
+2. **Horaires** : il occupe une seule rangée ; on y voit le nom et l'heure de la prochaine prière, le compte à rebours et les 5 horaires (lieu et date hégirienne masqués pour gagner la place). Agrandi à deux rangées (appui long → poignées), lieu, date et « Prochaine prière » réapparaissent.
+3. Horaires : il passe à la prière suivante à l'heure ; un toucher ouvre l'onglet Prière.
+4. **Calendrier et suivi** : même taille qu'avant (3 × 2), le mois hégirien en grille, cases compactes et régulières ; jours colorés selon les prières (clair 1–2, moyen 3–4, plein 5), aujourd'hui entouré d'or. Selon la hauteur, la ligne « Jeûne » du bas peut être masquée : le point or du calendrier la remplace.
+5. Toucher le rond d'une prière déjà passée : il se remplit **sans ouvrir l'appli**, et la couleur du jour change. Re-toucher : il se vide. Une prière dont l'heure n'est pas venue ne réagit pas.
+6. Toucher une date passée (ou aujourd'hui) : la date est entourée en vert et un **panneau monte du bas du widget** : « As-tu jeûné ce jour ? », la date, puis les choix (Surérogatoire / Rattrapage / Non jeûné, ou Jeûné / Non jeûné en Ramadan), le choix actuel en vert. Toucher un choix : le panneau se ferme et un point or apparaît sur la date. ✕ ferme sans rien changer. Toucher une autre date change le jour du panneau. Une date à venir ne réagit pas.
+7. Toucher l'en-tête (date) : l'appli s'ouvre sur le Suivi, avec les coches et jeûnes faits depuis le widget.
 8. Cocher une prière dans l'appli : le widget suit.
 
 ### 6. Suivi
