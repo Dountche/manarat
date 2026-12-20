@@ -59,9 +59,11 @@
 3. Horaires : il passe à la prière suivante à l'heure ; un toucher ouvre l'onglet Prière.
 4. **Calendrier et suivi** : même taille qu'avant (3 × 2), le mois hégirien en grille, cases compactes et régulières ; jours colorés selon les prières (clair 1–2, moyen 3–4, plein 5), aujourd'hui entouré d'or. Selon la hauteur, la ligne « Jeûne » du bas peut être masquée : le point or du calendrier la remplace.
 5. Toucher le rond d'une prière déjà passée : il se remplit **sans ouvrir l'appli**, et la couleur du jour change. Re-toucher : il se vide. Une prière dont l'heure n'est pas venue ne réagit pas.
-6. Toucher une date passée (ou aujourd'hui) : la date est entourée en vert et un **panneau monte du bas du widget** : « As-tu jeûné ce jour ? », la date, puis les choix (Surérogatoire / Rattrapage / Non jeûné, ou Jeûné / Non jeûné en Ramadan), le choix actuel en vert. Toucher un choix : le panneau se ferme et un point or apparaît sur la date. ✕ ferme sans rien changer. Toucher une autre date change le jour du panneau. Une date à venir ne réagit pas.
-7. Toucher l'en-tête (date) : l'appli s'ouvre sur le Suivi, avec les coches et jeûnes faits depuis le widget.
-8. Cocher une prière dans l'appli : le widget suit.
+6. Toucher une date passée (ou aujourd'hui) : la date est entourée en vert et un **panneau monte du bas du widget** : « As-tu jeûné ce jour ? », la date, puis les choix (Surérogatoire / Rattrapage / Non jeûné, ou Jeûné / Non jeûné en Ramadan), le choix actuel en vert. Toucher un choix : le panneau se ferme et un point or apparaît sur la date. ✕ ferme sans rien changer. Toucher une autre date change le jour du panneau.
+7. Flèches ‹ › de l'en-tête : mois précédent / suivant (trois mois de chaque côté) ; l'en-tête affiche alors le mois parcouru et ses dates grégoriennes (« 10 déc. – 8 janv. 2027 »). Au bout, la flèche s'éteint. Le lendemain, le widget revient seul au mois en cours.
+8. Toucher **n'importe quelle date**, même à venir (ex. 2 Chawwal) : l'en-tête affiche cette date (« 2 Chawwal 1448 », « jeudi 7 janvier 2027 »). Pour une date passée ou aujourd'hui, le panneau du jeûne s'ouvre aussi ; pour une date à venir, non. Retoucher la même date revient à aujourd'hui.
+9. Toucher le texte de l'en-tête (pas les flèches) : l'appli s'ouvre sur le Suivi, avec les coches et jeûnes faits depuis le widget.
+10. Cocher une prière dans l'appli : le widget suit.
 
 ### 6. Suivi
 1. Prière → Suivi : les prières du jour s'écrivent S D A M I (Soubh) ; les horaires et les notifications gardent « Fajr » (le temps).
