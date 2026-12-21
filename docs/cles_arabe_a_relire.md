@@ -249,6 +249,8 @@ Pour valider une clé : remplacer la valeur arabe dans `app_ar.arb`, lancer `flu
 | `suiviCetteSemaine` | Cette semaine | This week | Cette semaine | repli |
 | `suiviBarreJour` | {jour} : {fait} prières sur 5 | {jour}: {fait} of 5 prayers | {jour} : {fait} prières sur 5 | repli |
 | `profilFaq` | Questions fréquentes | Frequently asked questions | Questions fréquentes | repli |
+| `lancementPromesse` | Un phare pour chaque pas | A beacon for every step | Un phare pour chaque pas | repli |
+| `lancementEngagements` | Gratuit · Sans pub · Open source | Free · No ads · Open source | Gratuit · Sans pub · Open source | repli |
 
 Les formats sans mot (`{degrees}° {direction}`, `{fait} / {total}`, coordonnées, `{priere} · {heure}`) n'ont rien à traduire.
 

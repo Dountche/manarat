@@ -38,7 +38,7 @@ void main() {
       langueSysteme: () => 'fr',
     );
     final poignee = tester.ensureSemantics();
-    await tester.pumpWidget(const AppManarat());
+    await tester.pumpWidget(const AppManarat(animerLancement: false));
     routeur.go('/dua/tasbih');
     await attendre(tester);
 

@@ -2,6 +2,7 @@
 
 | # | Maquette | Route | Fichier | Statut |
 |---|----------|-------|---------|--------|
+| 0 | Écran de lancement | — (au-dessus de l'appli, chaque démarrage à froid) | `lib/modules/demarrage/ecrans/ecran_lancement.dart` | ✅ Module 3 (D1) : relaie le splash natif (fond #0F3D3E, logo), logo animé (échelle, halo or), nom, promesse, engagements ; ≈ 1,15 s puis fondu sur l'écran demandé, déjà construit dessous ; image fixe si animations réduites |
 | 1 | Accueil | `/accueil` | `lib/modules/accueil/ecrans/accueil.dart` | ✅ Modules 1–2 : salutation avec prénom, prochaine prière, raccourcis Tasbih → `/dua/tasbih` et Du'a → `/dua` ; Coran, Cours, Découvrir grisés « Bientôt » tant que vides, hadith |
 | 2 | Coran | `/coran` | `lib/modules/coran/ecrans/coran.dart` | 🟡 Bientôt disponible |
 | 3 | Prière (onglets Horaires / Suivi) | `/priere` | `lib/modules/priere/ecrans/priere.dart` | ✅ Module 1 |

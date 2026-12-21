@@ -565,5 +565,7 @@
   "profilBadges": "Badges",
   "profilFavoris": "Favoris",
   "suiviBarreJour": "{jour} : {fait} prières sur 5",
-  "profilFaq": "Questions fréquentes"
+  "profilFaq": "Questions fréquentes",
+  "lancementPromesse": "Un phare pour chaque pas",
+  "lancementEngagements": "Gratuit · Sans pub · Open source"
 }

@@ -2342,6 +2342,18 @@ abstract class S {
   /// In fr, this message translates to:
   /// **'Questions fréquentes'**
   String get profilFaq;
+
+  /// Promesse de l’écran de lancement
+  ///
+  /// In fr, this message translates to:
+  /// **'Un phare pour chaque pas'**
+  String get lancementPromesse;
+
+  /// Ligne dorée de l’écran de lancement
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit · Sans pub · Open source'**
+  String get lancementEngagements;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

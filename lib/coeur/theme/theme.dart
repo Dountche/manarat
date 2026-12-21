@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ui/icone.dart';
@@ -21,6 +22,21 @@ class ThemeManarat {
       _construire(PaletteManarat.sombreContraste, Brightness.dark, CouleursCoran.sombre);
   static ThemeData lectureContraste =
       _construire(PaletteManarat.lectureContraste, Brightness.light, CouleursCoran.lecture);
+
+  /// Barres système transparentes (affichage bord à bord), icônes claires
+  /// sur fond sombre et sombres sur fond clair.
+  static SystemUiOverlayStyle barresSysteme(Brightness fond) {
+    final iconesClaires = fond == Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: iconesClaires ? Brightness.light : Brightness.dark,
+      statusBarBrightness: fond, // iOS
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarDividerColor: Colors.transparent,
+      systemNavigationBarIconBrightness: iconesClaires ? Brightness.light : Brightness.dark,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
 
   static ThemeData _construire(PaletteManarat p, Brightness brightness, CouleursCoran couleursCoran) {
     final colorScheme = ColorScheme(
@@ -74,6 +90,7 @@ class ThemeManarat {
         scrolledUnderElevation: 1,
         surfaceTintColor: p.primary,
         titleTextStyle: text.titleLarge?.copyWith(color: p.encre),
+        systemOverlayStyle: barresSysteme(brightness),
       ),
 
       navigationBarTheme: NavigationBarThemeData(

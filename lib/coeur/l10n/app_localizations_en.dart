@@ -1266,4 +1266,10 @@ class SEn extends S {
 
   @override
   String get profilFaq => 'Frequently asked questions';
+
+  @override
+  String get lancementPromesse => 'A beacon for every step';
+
+  @override
+  String get lancementEngagements => 'Free · No ads · Open source';
 }

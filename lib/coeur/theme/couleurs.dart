@@ -207,6 +207,24 @@ class CouleursManarat extends ThemeExtension<CouleursManarat> {
     colors: [Color(0xFF0F3D3E), Color(0xFF1F7A6B)],
   );
 
+  /// Écran de lancement (identique dans tous les thèmes, comme le splash
+  /// natif #0F3D3E) : vert nuit vers l'encre, 160° comme la maquette.
+  static const gradientLancement = LinearGradient(
+    begin: Alignment(-0.34, -0.94),
+    end: Alignment(0.34, 0.94),
+    colors: [Color(0xFF0F3D3E), Color(0xFF0B1F20)],
+  );
+
+  /// Tuile du logo sur l'écran de lancement.
+  static const gradientTuileLogo = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF1F7A6B), Color(0xFF0B2B2C)],
+  );
+
+  /// Texte sur l'écran de lancement (sable) ; l'or reste [gold].
+  static const surLancement = Color(0xFFF4EBDD);
+
   /// Plus sombre : le texte clair y garde au moins 7:1.
   static const _gradientContraste = LinearGradient(
     begin: Alignment.topLeft,

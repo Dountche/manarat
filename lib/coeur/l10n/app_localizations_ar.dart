@@ -1269,4 +1269,10 @@ class SAr extends S {
 
   @override
   String get profilFaq => 'Questions fréquentes';
+
+  @override
+  String get lancementPromesse => 'Un phare pour chaque pas';
+
+  @override
+  String get lancementEngagements => 'Gratuit · Sans pub · Open source';
 }

@@ -658,5 +658,13 @@
       }
     }
   },
-  "profilFaq": "Questions fréquentes"
+  "profilFaq": "Questions fréquentes",
+  "lancementPromesse": "Un phare pour chaque pas",
+  "@lancementPromesse": {
+    "description": "Promesse de l’écran de lancement"
+  },
+  "lancementEngagements": "Gratuit · Sans pub · Open source",
+  "@lancementEngagements": {
+    "description": "Ligne dorée de l’écran de lancement"
+  }
 }
