@@ -34,6 +34,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   drift_dev: ^2.35.3
   build_runner: ^2.17.1
+  flutter_launcher_icons: 0.14.4
+  flutter_native_splash: 2.4.8
 
 flutter:
   generate: true
@@ -79,3 +81,35 @@ flutter:
           weight: 400
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
+
+# Icône de l'appli : `dart run flutter_launcher_icons` (sources dans
+# assets/app_icons/, volontairement hors des assets embarqués).
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/app_icons/ios_app_icon_1024.png"
+  adaptive_icon_background: "assets/app_icons/android_background_432.png"
+  adaptive_icon_foreground: "assets/app_icons/android_foreground_432.png"
+  adaptive_icon_monochrome: "assets/app_icons/android_monochrome_432.png"
+  # Les calques 432 px sont déjà dessinés sur la grille adaptative de 108 dp
+  # (logo dans la zone sûre) : pas de marge supplémentaire.
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 21
+
+# Splash natif : `dart run flutter_native_splash:create`. Même rendu en
+# thème clair et sombre ; Android 12+ : le premier plan de l'icône, conçu
+# pour tenir dans le cercle du splash système.
+flutter_native_splash:
+  color: "#0F3D3E"
+  image: "assets/app_icons/splash_logo.png"
+  color_dark: "#0F3D3E"
+  image_dark: "assets/app_icons/splash_logo.png"
+  android_12:
+    color: "#0F3D3E"
+    image: "assets/app_icons/android_foreground_432.png"
+    color_dark: "#0F3D3E"
+    image_dark: "assets/app_icons/android_foreground_432.png"
+  ios_content_mode: center
+  web: false
+  fullscreen: false
